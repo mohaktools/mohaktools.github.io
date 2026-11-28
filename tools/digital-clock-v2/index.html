@@ -54,723 +54,105 @@
     <style>
 
 :root { color-scheme: light dark; }
-
-.time-tool-page {
-    width: min(1400px, calc(100% - 32px));
-    margin: 0 auto;
-    padding: 24px 0 56px;
-    color: var(--color-text);
-    box-sizing: border-box;
-}
-
-.time-tool-page *,
-.time-tool-page *::before,
-.time-tool-page *::after {
-    box-sizing: border-box;
-}
-
-.time-breadcrumb {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 7px;
-    margin: 0 0 20px;
-    color: var(--color-text-secondary);
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.time-breadcrumb a {
-    color: var(--color-primary);
-    text-decoration: none;
-}
-
-.time-breadcrumb a:hover {
-    color: var(--color-primary-hover);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.time-intro {
-    margin-bottom: 24px;
-}
-
-.time-intro h1 {
-    margin: 0 0 10px;
-    color: var(--color-text);
-    font-size: clamp(27px, 4vw, 36px);
-    line-height: 1.25;
-    letter-spacing: -.6px;
-    overflow-wrap: anywhere;
-}
-
-.time-intro p {
-    max-width: 760px;
-    margin: 0;
-    color: var(--color-text-secondary);
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-/* Main layout */
-.time-tool-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: 18px;
-}
-
-.time-tool-main,
-.time-card,
-.time-info {
-    min-width: 0;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg, 16px);
-    box-shadow: 0 6px 22px var(--color-card-shadow);
-}
-
-.time-tool-main {
-    padding: 18px;
-}
-
-.time-tool-main > h2 {
-    margin: 0 0 7px;
-    font-size: 20px;
-}
-
-.time-tool-main > p {
-    color: var(--color-text-secondary);
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.time-tool-stack {
-    display: grid;
-    gap: 16px;
-}
-
-.time-card {
-    padding: 20px;
-    box-shadow: none;
-}
-
-.time-card h2,
-.time-info h2 {
-    margin: 0 0 14px;
-    color: var(--color-text);
-    font-size: 19px;
-    line-height: 1.4;
-}
-
-.time-info {
-    padding: 18px;
-}
-
-.time-info h3 {
-    margin: 20px 0 8px;
-    color: var(--color-text);
-    font-size: 15px;
-}
-
-.time-info p,
-.time-info li {
-    color: var(--color-text-secondary);
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.time-info p {
-    margin: 0 0 12px;
-}
-
-.time-info ul {
-    padding-left: 19px;
-}
-
-/* Form elements */
-.tool-form {
-    display: grid;
-    gap: 14px;
-}
-
-.field {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.field label {
-    color: var(--color-text);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.field input,
-.field select {
-    width: 100%;
-    min-height: 43px;
-    padding: 10px 12px;
-    color: var(--color-text);
-    background: var(--color-input-bg);
-    border: 1px solid var(--color-input-border);
-    border-radius: var(--radius-sm, 7px);
-    font: inherit;
-    font-size: 14px;
-}
-
-.field input:focus-visible,
-.field select:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-}
-
-/* Buttons */
-.tool-button {
-    display: inline-flex;
-    min-height: 42px;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 16px;
-    color: var(--color-primary-text);
-    background: var(--color-primary);
-    border: 1px solid var(--color-primary);
-    border-radius: var(--radius-sm, 7px);
-    font: inherit;
-    font-size: 13px;
-    font-weight: 650;
-    text-align: center;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition: background-color 160ms ease,
-                border-color 160ms ease,
-                transform 120ms ease;
-}
-
-.tool-button:hover {
-    background: var(--color-primary-hover);
-    border-color: var(--color-primary-hover);
-}
-
-.tool-button:active {
-    transform: scale(.98);
-}
-
-.tool-button:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 3px;
-}
-
-.tool-button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-    transform: none;
-}
-
-.tool-button.secondary {
-    color: var(--color-text);
-    background: var(--color-surface-secondary);
-    border-color: var(--color-border);
-}
-
-.tool-button.secondary:hover {
-    border-color: var(--color-primary);
-}
-
-.tool-button.small-button {
-    min-height: 34px;
-    padding: 7px 11px;
-}
-
-.button-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-top: 14px;
-}
-
-.large-time {
-    margin: 12px 0 18px;
-    color: var(--color-primary);
-    font-size: clamp(32px, 7vw, 54px);
-    font-weight: 750;
-    letter-spacing: -1.5px;
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
-    overflow-wrap: anywhere;
-}
-
-.status-box {
-    margin: 16px 0 0;
-    padding: 12px 14px;
-    color: var(--color-text-secondary);
-    background: var(--color-surface-secondary);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm, 8px);
-    font-size: 13px;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-}
-
-.status-box.alert {
-    border-color: var(--color-danger);
-    color: var(--color-text);
-}
-
-.muted {
-    color: var(--color-text-secondary);
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.duration-fields {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.section-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-.section-row h2 {
-    margin-bottom: 0;
-}
-
-.lap-list {
-    display: grid;
-    gap: 8px;
-    padding-left: 28px;
-}
-
-.lap-list li {
-    padding: 10px 12px;
-    border-bottom: 1px solid var(--color-border);
-    color: var(--color-text);
-}
-
-.lap-list li:not(.empty-laps) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-}
-
-.lap-list strong {
-    font-variant-numeric: tabular-nums;
-}
-
-.world-clock-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-}
-
-.world-clock-card {
-    min-width: 0;
-    padding: 18px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg, 16px);
-    box-shadow: 0 6px 22px var(--color-card-shadow);
-}
-
-.world-clock-card h2 {
-    margin: 0 0 4px;
-    font-size: 18px;
-}
-
-.world-clock-card .large-time {
-    margin: 14px 0 8px;
-    font-size: clamp(28px, 5vw, 40px);
-}
-
-.world-date {
-    color: var(--color-text);
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.world-clock-card .tool-button {
-    margin-top: 8px;
-}
-
-/* Digital clock */
-.digital-clock-card {
-    text-align: center;
-    padding: clamp(22px, 5vw, 48px);
-}
-
-.digital-display {
-    margin: 18px 0 4px;
-    color: var(--color-primary);
-    font-size: clamp(42px, 10vw, 90px);
-    font-weight: 800;
-    letter-spacing: -2px;
-    line-height: 1.1;
-    font-variant-numeric: tabular-nums;
-}
-
-.digital-period {
-    min-height: 20px;
-    margin: 8px 0;
-    color: var(--color-text-secondary);
-    font-size: 14px;
-    font-weight: 650;
-    letter-spacing: 2px;
-}
-
-.digital-date {
-    margin: 12px 0 28px;
-    color: var(--color-text);
-    font-size: clamp(15px, 3vw, 20px);
-}
-
-.clock-format {
-    max-width: 260px;
-    margin: 0 auto 20px;
-    text-align: left;
-}
-
-.mode-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 7px;
-    margin-bottom: 22px;
-}
-
-.mode-button {
-    min-height: 40px;
-    padding: 8px 10px;
-    color: var(--color-text);
-    background: var(--color-surface-secondary);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm, 7px);
-    font: inherit;
-    font-size: 12px;
-    font-weight: 650;
-    cursor: pointer;
-}
-
-.mode-button.active {
-    color: var(--color-primary-text);
-    background: var(--color-primary);
-    border-color: var(--color-primary);
-}
-
-.pomodoro-card {
-    text-align: center;
-}
-
-.pomodoro-card .large-time {
-    font-size: clamp(50px, 9vw, 76px);
-}
-
-.session-count {
-    margin: 18px 0 0;
-    color: var(--color-text-secondary);
-    font-size: 14px;
-}
-
-.session-count strong {
-    color: var(--color-text);
-}
-
-/* Calendar */
-.calendar-toolbar {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
-    align-items: center;
-    gap: 12px;
-}
-
-.calendar-toolbar h2 {
-    margin: 0;
-    text-align: center;
-}
-
-.calendar-toolbar .tool-button {
-    min-width: 44px;
-    padding: 8px;
-    font-size: 23px;
-}
-
-.calendar-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    gap: 12px;
-    margin: 18px 0;
-}
-
-.calendar-jump {
-    width: min(230px, 100%);
-}
-
-.calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 5px;
-}
-
-.calendar-weekday {
-    padding: 9px 0;
-    color: var(--color-text-secondary);
-    text-align: center;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.calendar-day {
-    min-width: 0;
-    min-height: 44px;
-    padding: 6px 2px;
-    color: var(--color-text);
-    background: var(--color-surface-secondary);
-    border: 1px solid transparent;
-    border-radius: 7px;
-    font: inherit;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.calendar-day:hover {
-    border-color: var(--color-primary);
-}
-
-.calendar-day.outside-month {
-    opacity: .42;
-}
-
-.calendar-day.is-today {
-    border-color: var(--color-primary);
-    font-weight: 800;
-}
-
-.calendar-day.is-selected {
-    color: var(--color-primary-text);
-    background: var(--color-primary);
-    border-color: var(--color-primary);
-}
-
-/* SEO and content */
-.time-seo {
-    margin-top: 36px;
-    padding-top: 24px;
-    border-top: 1px solid var(--color-border);
-}
-
-.time-seo h2 {
-    margin: 0 0 12px;
-    color: var(--color-text);
-    font-size: 22px;
-}
-
-.time-seo h3 {
-    margin: 22px 0 8px;
-    color: var(--color-text);
-    font-size: 17px;
-}
-
-.time-seo p {
-    max-width: 850px;
-    color: var(--color-text-secondary);
-    font-size: 14px;
-    line-height: 1.85;
-}
-
-.mt-prose p {
-    font-size: 14px;
-    color: var(--color-text-secondary);
-    line-height: 1.75;
-    margin: 0 0 12px;
-}
-
-.mt-prose p:last-child {
-    margin-bottom: 0;
-}
-
-.mt-faq {
-    padding: 14px 0;
-    border-bottom: 1px solid var(--color-border);
-}
-
-.mt-faq:first-of-type {
-    padding-top: 0;
-}
-
-.mt-faq:last-of-type {
-    padding-bottom: 0;
-    border-bottom: none;
-}
-
-.mt-faq h3 {
-    margin: 0 0 6px;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--color-text);
-    line-height: 1.5;
-}
-
-.mt-faq p {
-    margin: 0;
-    font-size: 14px;
-    color: var(--color-text-secondary);
-    line-height: 1.75;
-}
-
-@media (max-width: 600px) {
-    .mt-panel {
-        padding: 16px;
-    }
-
-    .mt-prose p,
-    .mt-faq p {
-        font-size: 13.5px;
-    }
-}
-
-@media (max-width: 800px) {
-    .time-tool-page {
-        width: min(640px, calc(100% - 28px));
-        padding-top: 22px;
-        padding-bottom: 44px;
-    }
-
-    .time-tool-layout {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-    }
-
-    .time-tool-main,
-    .time-info {
-        padding: 16px;
-    }
-
-    .time-intro {
-        margin-bottom: 20px;
-    }
-}
-
-@media (max-width: 520px) {
-    .time-tool-page {
-        width: calc(100% - 22px);
-        padding-top: 18px;
-        padding-bottom: 36px;
-    }
-
-    .time-breadcrumb {
-        margin-bottom: 16px;
-        font-size: 12px;
-    }
-
-    .time-intro h1 {
-        font-size: clamp(25px, 7vw, 31px);
-        letter-spacing: -.4px;
-    }
-
-    .time-intro p {
-        font-size: 14px;
-        line-height: 1.7;
-    }
-
-    .time-tool-main,
-    .time-info,
-    .time-card {
-        padding: 13px;
-        border-radius: 12px;
-    }
-
-    .time-tool-layout {
-        gap: 14px;
-    }
-
-    .duration-fields {
-        gap: 8px;
-    }
-
-    .field input,
-    .field select {
-        padding: 9px 8px;
-    }
-
-    .world-clock-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .world-clock-card {
-        padding: 15px;
-    }
-
-    .calendar-grid {
-        gap: 3px;
-    }
-
-    .calendar-day {
-        min-height: 38px;
-        font-size: 12px;
-    }
-
-    .calendar-weekday {
-        font-size: 11px;
-    }
-
-    .mode-tabs {
-        gap: 4px;
-    }
-
-    .mode-button {
-        padding: 8px 4px;
-        font-size: 11px;
-    }
-}
-
-@media (max-width: 360px) {
-    .time-tool-page {
-        width: calc(100% - 16px);
-    }
-
-    .duration-fields {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .large-time {
-        font-size: 30px;
-    }
-
-    .calendar-toolbar {
-        grid-template-columns: 38px minmax(0, 1fr) 38px;
-        gap: 5px;
-    }
-
-    .calendar-day {
-        min-height: 34px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .tool-button {
-        transition: none;
-    }
-
-    .tool-button:active {
-        transform: none;
-    }
-}
+.time-tool-page { width:min(1068px,calc(100% - 32px)); margin:0 auto; padding:24px 0 56px; color:var(--color-text); box-sizing:border-box; }
+.time-tool-page *, .time-tool-page *::before, .time-tool-page *::after { box-sizing:border-box; }
+.time-breadcrumb { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin:0 0 20px; color:var(--color-text-secondary); font-size:13px; line-height:1.6; }
+.time-breadcrumb a { color:var(--color-primary); text-decoration:none; }
+.time-breadcrumb a:hover { color:var(--color-primary-hover); text-decoration:underline; text-underline-offset:3px; }
+.time-intro { margin-bottom:24px; }
+.time-intro h1 { margin:0 0 10px; color:var(--color-text); font-size:clamp(27px,4vw,36px); line-height:1.25; letter-spacing:-.6px; overflow-wrap:anywhere; }
+.time-intro p { max-width:760px; margin:0; color:var(--color-text-secondary); font-size:15px; line-height:1.8; }
+.time-tool-layout { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:18px; }
+.time-tool-main, .time-card, .time-info { min-width:0; color:var(--color-text); background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-lg,16px); box-shadow:0 6px 22px var(--color-card-shadow); }
+.time-tool-main { padding:18px; }
+.time-tool-main > h2 { margin:0 0 7px; font-size:20px; }
+.time-tool-main > p { color:var(--color-text-secondary); font-size:13px; line-height:1.7; }
+.time-tool-stack { display:grid; gap:16px; }
+.time-card { padding:20px; box-shadow:none; }
+.time-card h2, .time-info h2 { margin:0 0 14px; color:var(--color-text); font-size:19px; line-height:1.4; }
+.time-info { padding:18px; }
+.time-info h3 { margin:20px 0 8px; color:var(--color-text); font-size:15px; }
+.time-info p, .time-info li { color:var(--color-text-secondary); font-size:13px; line-height:1.8; }
+.time-info p { margin:0 0 12px; }
+.time-info ul { padding-left:19px; }
+.tool-form { display:grid; gap:14px; }
+.field { display:flex; min-width:0; flex-direction:column; gap:7px; }
+.field label { color:var(--color-text); font-size:13px; font-weight:600; }
+.field input, .field select { width:100%; min-height:43px; padding:10px 12px; color:var(--color-text); background:var(--color-input-bg); border:1px solid var(--color-input-border); border-radius:var(--radius-sm,7px); font:inherit; font-size:14px; }
+.field input:focus-visible, .field select:focus-visible { outline:2px solid var(--color-primary); outline-offset:2px; }
+.tool-button { display:inline-flex; min-height:42px; align-items:center; justify-content:center; padding:10px 16px; color:var(--color-primary-text); background:var(--color-primary); border:1px solid var(--color-primary); border-radius:var(--radius-sm,7px); font:inherit; font-size:13px; font-weight:650; text-align:center; cursor:pointer; touch-action:manipulation; transition:background-color 160ms ease,border-color 160ms ease,transform 120ms ease; }
+.tool-button:hover { background:var(--color-primary-hover); border-color:var(--color-primary-hover); }
+.tool-button:active { transform:scale(.98); }
+.tool-button:focus-visible { outline:2px solid var(--color-primary); outline-offset:3px; }
+.tool-button:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+.tool-button.secondary { color:var(--color-text); background:var(--color-surface-secondary); border-color:var(--color-border); }
+.tool-button.secondary:hover { border-color:var(--color-primary); }
+.tool-button.small-button { min-height:34px; padding:7px 11px; }
+.button-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:14px; }
+.large-time { margin:12px 0 18px; color:var(--color-primary); font-size:clamp(32px,7vw,54px); font-weight:750; letter-spacing:-1.5px; line-height:1.2; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.status-box { margin:16px 0 0; padding:12px 14px; color:var(--color-text-secondary); background:var(--color-surface-secondary); border:1px solid var(--color-border); border-radius:var(--radius-sm,8px); font-size:13px; line-height:1.7; overflow-wrap:anywhere; }
+.status-box.alert { border-color:var(--color-danger); color:var(--color-text); }
+.muted { color:var(--color-text-secondary); font-size:13px; line-height:1.7; }
+.duration-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.section-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+.section-row h2 { margin-bottom:0; }
+.lap-list { display:grid; gap:8px; padding-left:28px; }
+.lap-list li { padding:10px 12px; border-bottom:1px solid var(--color-border); color:var(--color-text); }
+.lap-list li:not(.empty-laps) { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.lap-list strong { font-variant-numeric:tabular-nums; }
+.world-clock-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.world-clock-card { min-width:0; padding:18px; color:var(--color-text); background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-lg,16px); box-shadow:0 6px 22px var(--color-card-shadow); }
+.world-clock-card h2 { margin:0 0 4px; font-size:18px; }
+.world-clock-card .large-time { margin:14px 0 8px; font-size:clamp(28px,5vw,40px); }
+.world-date { color:var(--color-text); font-size:13px; line-height:1.6; }
+.world-clock-card .tool-button { margin-top:8px; }
+.digital-clock-card { text-align:center; padding:clamp(22px,5vw,48px); }
+.digital-display { margin:18px 0 4px; color:var(--color-primary); font-size:clamp(42px,10vw,90px); font-weight:800; letter-spacing:-2px; line-height:1.1; font-variant-numeric:tabular-nums; }
+.digital-period { min-height:20px; margin:8px 0; color:var(--color-text-secondary); font-size:14px; font-weight:650; letter-spacing:2px; }
+.digital-date { margin:12px 0 28px; color:var(--color-text); font-size:clamp(15px,3vw,20px); }
+.clock-format { max-width:260px; margin:0 auto 20px; text-align:left; }
+.mode-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-bottom:22px; }
+.mode-button { min-height:40px; padding:8px 10px; color:var(--color-text); background:var(--color-surface-secondary); border:1px solid var(--color-border); border-radius:var(--radius-sm,7px); font:inherit; font-size:12px; font-weight:650; cursor:pointer; }
+.mode-button.active { color:var(--color-primary-text); background:var(--color-primary); border-color:var(--color-primary); }
+.pomodoro-card { text-align:center; }
+.pomodoro-card .large-time { font-size:clamp(50px,9vw,76px); }
+.session-count { margin:18px 0 0; color:var(--color-text-secondary); font-size:14px; }
+.session-count strong { color:var(--color-text); }
+.calendar-toolbar { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center; gap:12px; }
+.calendar-toolbar h2 { margin:0; text-align:center; }
+.calendar-toolbar .tool-button { min-width:44px; padding:8px; font-size:23px; }
+.calendar-actions { display:flex; flex-wrap:wrap; align-items:end; gap:12px; margin:18px 0; }
+.calendar-jump { width:min(230px,100%); }
+.calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; }
+.calendar-weekday { padding:9px 0; color:var(--color-text-secondary); text-align:center; font-size:12px; font-weight:700; }
+.calendar-day { min-width:0; min-height:44px; padding:6px 2px; color:var(--color-text); background:var(--color-surface-secondary); border:1px solid transparent; border-radius:7px; font:inherit; font-size:13px; cursor:pointer; }
+.calendar-day:hover { border-color:var(--color-primary); }
+.calendar-day.outside-month { opacity:.42; }
+.calendar-day.is-today { border-color:var(--color-primary); font-weight:800; }
+.calendar-day.is-selected { color:var(--color-primary-text); background:var(--color-primary); border-color:var(--color-primary); }
+.time-seo { margin-top:36px; padding-top:24px; border-top:1px solid var(--color-border); }
+.time-seo h2 { margin:0 0 12px; color:var(--color-text); font-size:22px; }
+.time-seo h3 { margin:22px 0 8px; color:var(--color-text); font-size:17px; }
+.time-seo p { max-width:850px; color:var(--color-text-secondary); font-size:14px; line-height:1.85; }
+.mt-prose p{font-size:14px;color:var(--color-text-secondary);line-height:1.75;margin:0 0 12px}
+.mt-prose p:last-child{margin-bottom:0}
+.mt-faq{padding:14px 0;border-bottom:1px solid var(--color-border)}
+.mt-faq:first-of-type{padding-top:0}
+.mt-faq:last-of-type{padding-bottom:0;border-bottom:none}
+.mt-faq h3{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--color-text);line-height:1.5}
+.mt-faq p{margin:0;font-size:14px;color:var(--color-text-secondary);line-height:1.75}
+@media(max-width:600px){
+.mt-panel{padding:16px}
+.mt-prose p,.mt-faq p{font-size:13.5px}
+}
+@media(max-width:800px) { .time-tool-page { width:calc(100% - 28px); padding-top:18px; padding-bottom:44px; } .time-tool-layout { grid-template-columns:minmax(0,1fr); gap:16px; } .time-tool-main,.time-info { padding:16px; } .time-intro { margin-bottom:20px; } }
+@media(max-width:520px) { .time-tool-page { width:calc(100% - 22px); padding-top:18px; padding-bottom:36px; } .time-breadcrumb { margin-bottom:16px; font-size:12px; } .time-intro h1 { font-size:clamp(25px,7vw,31px); letter-spacing:-.4px; } .time-intro p { font-size:14px; line-height:1.7; } .time-tool-main,.time-info,.time-card { padding:13px; border-radius:12px; } .time-tool-layout { gap:14px; } .duration-fields { gap:8px; } .field input,.field select { padding:9px 8px; } .world-clock-grid { grid-template-columns:minmax(0,1fr); } .world-clock-card { padding:15px; } .calendar-grid { gap:3px; } .calendar-day { min-height:38px; font-size:12px; } .calendar-weekday { font-size:11px; } .mode-tabs { gap:4px; } .mode-button { padding:8px 4px; font-size:11px; } }
+@media(max-width:360px) { .time-tool-page { width:calc(100% - 16px); } .duration-fields { grid-template-columns:minmax(0,1fr); } .large-time { font-size:30px; } .calendar-toolbar { grid-template-columns:38px minmax(0,1fr) 38px; gap:5px; } .calendar-day { min-height:34px; } }
+@media(prefers-reduced-motion:reduce) { .tool-button { transition:none; } .tool-button:active { transform:none; } }
 
     </style>
-
-    <link rel="stylesheet" href="/assets/css/tool-page.css">
-
-    <style>
+  <link rel="stylesheet" href="/assets/css/tool-page.css">
+  <style>
 
 /* ========================================
    DIGITAL CLOCK - EXPANDED RESPONSIVE VIEW
@@ -944,8 +326,7 @@ body.digital-clock-fullscreen .digital-date {
     font-size: clamp(16px, 2.2vw, 25px);
 }
 
-body.digital-clock-fullscreen .clock-format,
-body.digital-clock-fullscreen .clock-actions,
+body.digital-clock-fullscreen .clock-controls,
 body.digital-clock-fullscreen .digital-clock-card > .muted:last-of-type {
     display: none !important;
 }
@@ -1088,296 +469,376 @@ body.digital-clock-fullscreen .digital-fullscreen-close {
     }
 }
 
-    </style>
+
+/* ========================================
+   DIGITAL CLOCK PAGE POLISH
+   All colours inherit the existing theme.
+======================================== */
+.time-tool-page {
+    padding-top: 18px;
+}
+
+.time-breadcrumb {
+    margin-bottom: 18px;
+}
+
+.time-tool-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.time-tool-main {
+    width: 100%;
+}
+
+.clock-controls {
+    display: flex;
+    width: min(520px, 100%);
+    align-items: flex-end;
+    justify-content: center;
+    gap: 12px;
+    margin: 4px auto 0;
+}
+
+.clock-format {
+    flex: 1 1 220px;
+    width: 100%;
+    max-width: 260px;
+    margin: 0;
+}
+
+.clock-controls > .tool-button {
+    flex: 0 0 auto;
+    min-height: 43px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.time-details-section {
+    margin-top: 24px;
+    padding: clamp(18px, 3vw, 28px);
+    border-top: 2px solid var(--color-primary);
+}
+
+.time-details-heading {
+    max-width: 820px;
+    margin-bottom: 24px;
+}
+
+.time-details-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: var(--color-primary);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .09em;
+}
+
+.time-details-heading h2 {
+    margin: 0 0 9px;
+    color: var(--color-text);
+    font-size: clamp(20px, 3vw, 25px);
+    line-height: 1.35;
+}
+
+.time-details-heading p,
+.time-how-to p,
+.time-faq-answer p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.time-how-to {
+    margin: 0 0 24px;
+    padding: 17px 18px;
+    background: var(--color-surface-secondary);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-primary);
+    border-radius: var(--radius-sm, 8px);
+}
+
+.time-how-to h3,
+.time-faq-wrap > h3 {
+    margin: 0 0 8px;
+    color: var(--color-text);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.time-faq-wrap > h3 {
+    margin-bottom: 10px;
+}
+
+.time-faq-item {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.time-faq-item:first-of-type {
+    border-top: 1px solid var(--color-border);
+}
+
+.time-faq-item summary {
+    position: relative;
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 15px 4px;
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.55;
+    cursor: pointer;
+    list-style: none;
+}
+
+.time-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.time-faq-item summary::after {
+    content: "";
+    flex: 0 0 9px;
+    width: 9px;
+    height: 9px;
+    margin-right: 4px;
+    border-right: 2px solid var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+    transform: rotate(45deg);
+    transition: transform 160ms ease;
+}
+
+.time-faq-item[open] summary::after {
+    transform: rotate(225deg);
+}
+
+.time-faq-item summary:hover {
+    color: var(--color-primary);
+}
+
+.time-faq-item summary:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.time-faq-answer {
+    padding: 0 30px 17px 4px;
+}
+
+@media (max-width: 520px) {
+    .time-tool-page {
+        width: calc(100% - 22px);
+        padding-top: 15px;
+    }
+
+    .clock-controls {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .clock-format {
+        width: 100%;
+        max-width: none;
+        flex-basis: auto;
+    }
+
+    .clock-controls > .tool-button {
+        width: 100%;
+    }
+
+    .time-details-section {
+        padding: 16px;
+    }
+
+    .time-faq-item summary {
+        min-height: 54px;
+        font-size: 13.5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .time-faq-item summary::after {
+        transition: none;
+    }
+}
+
+  </style>
 </head>
-
 <body>
-
     <script src="/assets/js/tools-registry.js" defer></script>
-
     <div id="site-header"></div>
 
     <main class="time-tool-page">
-
         <nav class="time-breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span aria-hidden="true">/</span>
-            <a href="/tools/?category=time-tools">Time & Productivity</a>
-            <span aria-hidden="true">/</span>
+            <a href="/">Home</a><span aria-hidden="true">/</span>
+            <a href="/tools/?category=time-tools">Time & Productivity</a><span aria-hidden="true">/</span>
             <span aria-current="page">Digital Clock</span>
         </nav>
-
-        <header class="time-intro">
-            <h1>Digital Clock</h1>
-            <p>Display the current local time and date in a clear digital format. Switch between 12-hour and 24-hour time.</p>
-        </header>
-
-        <div class="time-tool-layout">
-
+<div class="time-tool-layout">
             <section class="time-tool-main" aria-labelledby="time-tool-heading">
-
                 <h2 id="time-tool-heading">Digital Clock Tool</h2>
                 <p>Use the controls below. This tool runs directly in your browser.</p>
-
                 <div class="time-tool-stack">
-
                     <section class="time-card digital-clock-card">
-
                         <p class="muted">YOUR LOCAL TIME</p>
-
-                        <p
-                            id="digital-clock-display"
-                            class="digital-display"
-                            role="timer"
-                            aria-live="off">
-                            --:--:--
-                        </p>
-
+                        <p id="digital-clock-display" class="digital-display" role="timer" aria-live="off">--:--:--</p>
                         <p id="digital-clock-period" class="digital-period"></p>
-
                         <p id="digital-clock-date" class="digital-date"></p>
 
-                        <div class="field clock-format">
-                            <label for="digital-format">Time format</label>
+                        <div class="clock-controls">
+                            <div class="field clock-format">
+                                <label for="digital-format">Time format</label>
+                                <select id="digital-format">
+                                    <option value="12" selected>12-hour clock (AM/PM)</option>
+                                    <option value="24">24-hour clock</option>
+                                </select>
+                            </div>
 
-                            <select id="digital-format">
-                                <option value="12" selected>12-hour clock (AM/PM)</option>
-                                <option value="24">24-hour clock</option>
-                            </select>
-                        </div>
-
-                        <div class="clock-actions">
-                            <button
-                                type="button"
-                                class="tool-button"
-                                id="digital-fullscreen"
-                                aria-label="Enter full-screen clock">
-                                ⛶ Full Screen
+                            <button type="button" class="tool-button" id="digital-fullscreen" aria-label="Enter full-screen clock">
+                                <span aria-hidden="true">⛶</span>&nbsp; Full Screen
                             </button>
                         </div>
 
-                        <p class="muted">
-                            Time is based on your device clock and time zone.
-                        </p>
+                        <p class="muted">Time is based on your device clock and time zone.</p>
 
-                        <button
-                            type="button"
+                        <button type="button"
                             class="digital-fullscreen-close"
                             id="digital-fullscreen-close"
                             aria-label="Exit full-screen clock"
                             title="Exit full screen">
                             &times;
                         </button>
-
                     </section>
-
                 </div>
-
             </section>
+</div>
 
-            <aside class="time-info" aria-labelledby="time-info-heading">
+        <section class="mt-panel time-details-section" aria-labelledby="time-details-heading">
+            <div class="time-details-heading">
+                <span class="time-details-eyebrow">MOHAKTOOLS · TIME &amp; PRODUCTIVITY</span>
+                <h2 id="time-details-heading">About the Digital Clock</h2>
+                <p>Use a clear, live display of your device's local time, seconds, and date. Choose the 12-hour format with AM/PM or switch to the 24-hour clock whenever you need it.</p>
+            </div>
 
-                <h2 id="time-info-heading">About the Digital Clock</h2>
+            <div class="time-how-to">
+                <h3>How to use the clock</h3>
+                <p>The clock starts automatically when the page opens. Select your preferred time format below the display. Choose <strong>Full Screen</strong> to hide the website interface and focus only on the clock; use the × button or the Escape key to return.</p>
+            </div>
 
-                <p>The clock displays your device's current local time and date. It updates continuously and supports both common clock formats.</p>
+            <div class="time-faq-wrap">
+                <h3>Frequently asked questions</h3>
 
-                <h3>Helpful tips</h3>
+                <details class="time-faq-item">
+                    <summary>Where does the displayed time come from?</summary>
+                    <div class="time-faq-answer"><p>The clock reads the current date and time from your device and follows its configured time zone. It does not synchronise with a separate MohakTools time server.</p></div>
+                </details>
 
-                <ul>
-                    <li>12-hour format includes AM or PM where applicable.</li>
-                    <li>24-hour format runs from 00:00 to 23:59.</li>
-                    <li>Check your device's time and time-zone settings if the clock looks incorrect.</li>
-                </ul>
+                <details class="time-faq-item">
+                    <summary>Can I switch between 12-hour and 24-hour formats?</summary>
+                    <div class="time-faq-answer"><p>Yes. The 12-hour format is selected by default and shows AM or PM. Choose 24-hour clock from the format selector to display time from 00:00 to 23:59.</p></div>
+                </details>
 
-                <h3>Frequently Asked Question</h3>
+                <details class="time-faq-item">
+                    <summary>Does the clock display seconds?</summary>
+                    <div class="time-faq-answer"><p>Yes. The display includes hours, minutes, and seconds and refreshes continuously while the page is open.</p></div>
+                </details>
 
-                <h3>Does this clock synchronize with an online time server?</h3>
+                <details class="time-faq-item">
+                    <summary>Why might the clock appear to pause in another tab?</summary>
+                    <div class="time-faq-answer"><p>Browsers may reduce updates in background tabs to save resources. When you return to the page, the clock refreshes from your device's current time.</p></div>
+                </details>
 
-                <p>No. It uses the local date and time supplied by your device.</p>
+                <details class="time-faq-item">
+                    <summary>Can I display the time for another time zone?</summary>
+                    <div class="time-faq-answer"><p>This Digital Clock follows your device's time zone. To compare other locations, use a world clock or time-zone converter.</p></div>
+                </details>
 
-            </aside>
+                <details class="time-faq-item">
+                    <summary>What should I do if the displayed time is incorrect?</summary>
+                    <div class="time-faq-answer"><p>Check the date, time, and time-zone settings on your device. This page displays the time supplied by your device and cannot correct an inaccurate device clock.</p></div>
+                </details>
 
-        </div>
-
-        <section class="time-seo" aria-labelledby="time-seo-heading">
-
-            <h2 id="time-seo-heading">Digital Clock Online</h2>
-
-            <p>View a live digital clock with seconds, date, and optional 12-hour or 24-hour time format. MohakTools provides a simple, responsive interface that works on desktop and mobile browsers. The page uses your browser's built-in time and date features; no account is required.</p>
-
-            <h3>How to use this tool</h3>
-
-            <p>Open the tool, choose the available settings, and use the on-screen controls to start or update it. Results and time displays update in the page. For time-sensitive tasks, keep the page open and check your device's clock and browser settings.</p>
-
+                <details class="time-faq-item">
+                    <summary>Does the clock work without an internet connection?</summary>
+                    <div class="time-faq-answer"><p>The clock calculation itself uses your device's built-in date and time, so it does not need a live time-server connection. Loading the page and its website assets may still require an internet connection unless they are already cached by your browser.</p></div>
+                </details>
+            </div>
         </section>
 
-        <section class="mt-panel" style="margin-top:24px">
-
-            <h2 style="font-size:18px;font-weight:700;color:var(--color-text);margin:0 0 12px">
-                About the Digital Clock
-            </h2>
-
-            <div class="mt-prose">
-                <p>The Digital Clock shows the current time in a large, readable display, with a choice of 12-hour or 24-hour format. It is the page you leave open on a second screen or a phone propped up on a desk.</p>
-
-                <p>The time comes from your device's clock, which is normally synchronised over the network. If the displayed time is wrong, the device's own clock is wrong, and no web page can correct that.</p>
-
-                <p>12-hour format adds AM and PM and wraps at 12, so midnight is 12:00 AM and noon is 12:00 PM. 24-hour format counts from 00:00 to 23:59 and avoids the ambiguity entirely, which is why timetables and aviation use it.</p>
-            </div>
-
-        </section>
-
-        <section class="mt-panel" style="margin-top:16px">
-
-            <h2 style="font-size:18px;font-weight:700;color:var(--color-text);margin:0 0 12px">
-                Common questions about Digital Clock
-            </h2>
-
-            <div class="mt-faq">
-                <h3>Where does the time come from?</h3>
-                <p>Your device's clock. The page only displays it, so an incorrect device clock shows an incorrect time here.</p>
-            </div>
-
-            <div class="mt-faq">
-                <h3>Can I switch to 24-hour format?</h3>
-                <p>Yes, the format toggle switches between 12-hour and 24-hour display.</p>
-            </div>
-
-            <div class="mt-faq">
-                <h3>Does it show seconds?</h3>
-                <p>The display updates live and can show seconds depending on the format.</p>
-            </div>
-
-            <div class="mt-faq">
-                <h3>Does it keep running in a background tab?</h3>
-                <p>The clock keeps time, but browsers may throttle updates in background tabs, so it can look frozen until you return.</p>
-            </div>
-
-            <div class="mt-faq">
-                <h3>Can I change the time zone?</h3>
-                <p>The clock follows your device's time zone. For another zone, use the Time Zone Converter or World Clock.</p>
-            </div>
-
-            <div class="mt-faq">
-                <h3>Does it work offline?</h3>
-                <p>Yes.</p>
-            </div>
-
-        </section>
-
-        <!-- Suggested Time Tools -->
         <section class="mt-panel time-suggested-tools" aria-labelledby="suggested-tools-heading">
-
-            <h2
-                id="suggested-tools-heading"
-                style="font-size:20px;font-weight:700;color:var(--color-text);margin:0 0 8px">
+            <h2 id="suggested-tools-heading" style="font-size:20px;font-weight:700;color:var(--color-text);margin:0 0 8px">
                 Suggested Time Tools
             </h2>
-
             <p>Explore more free tools to manage your time, set reminders, and measure activities.</p>
 
             <div class="suggested-tools-grid">
-
                 <a class="suggested-tool-card" href="/tools/alarm-clock/">
-
                     <span class="suggested-tool-icon" aria-hidden="true">⏰</span>
-
                     <span class="suggested-tool-content">
                         <strong>Alarm Clock</strong>
                         <small>Set alarms and get reminders at the right time.</small>
                     </span>
-
                     <span class="suggested-tool-arrow" aria-hidden="true">→</span>
-
                 </a>
 
                 <a class="suggested-tool-card" href="/tools/countdown-timer/">
-
                     <span class="suggested-tool-icon" aria-hidden="true">⏳</span>
-
                     <span class="suggested-tool-content">
                         <strong>Countdown Timer</strong>
                         <small>Count down to a task, event, or special occasion.</small>
                     </span>
-
                     <span class="suggested-tool-arrow" aria-hidden="true">→</span>
-
                 </a>
 
                 <a class="suggested-tool-card" href="/tools/stopwatch/">
-
                     <span class="suggested-tool-icon" aria-hidden="true">⏱️</span>
-
                     <span class="suggested-tool-content">
                         <strong>Stopwatch</strong>
                         <small>Measure elapsed time with a simple stopwatch.</small>
                     </span>
-
                     <span class="suggested-tool-arrow" aria-hidden="true">→</span>
-
                 </a>
-
             </div>
-
         </section>
 
-    </main>
+</main>
 
     <div id="site-footer"></div>
 
     <script src="/assets/js/theme.js" defer></script>
     <script src="/assets/js/header.js" defer></script>
     <script src="/assets/js/footer.js" defer></script>
-
     <script>
-
     /* ========================================
        MohakTools — Digital Clock Logic
        File: /tools/digital-clock/index.html
        Page-specific functionality only
     ======================================== */
-
     (() => {
-
         "use strict";
 
-        const digitalDisplay =
-            document.getElementById("digital-clock-display");
+        const digitalDisplay = document.getElementById("digital-clock-display");
+        const digitalPeriod = document.getElementById("digital-clock-period");
+        const digitalDate = document.getElementById("digital-clock-date");
+        const digitalFormat = document.getElementById("digital-format");
+        const fullscreenButton = document.getElementById("digital-fullscreen");
+        const fullscreenClose = document.getElementById("digital-fullscreen-close");
 
-        const digitalPeriod =
-            document.getElementById("digital-clock-period");
-
-        const digitalDate =
-            document.getElementById("digital-clock-date");
-
-        const digitalFormat =
-            document.getElementById("digital-format");
-
-        const fullscreenButton =
-            document.getElementById("digital-fullscreen");
-
-        const fullscreenClose =
-            document.getElementById("digital-fullscreen-close");
-
-
-        if (
-            !digitalDisplay ||
-            !digitalPeriod ||
-            !digitalDate ||
-            !digitalFormat
-        ) {
+        if (!digitalDisplay || !digitalPeriod || !digitalDate || !digitalFormat) {
             return;
         }
-
 
         /* ========================================
            LIVE DIGITAL CLOCK
         ======================================== */
 
         function updateDigitalClock() {
-
             const now = new Date();
-
             const is12Hour = digitalFormat.value === "12";
 
             const timeFormatter = new Intl.DateTimeFormat(undefined, {
@@ -1388,12 +849,9 @@ body.digital-clock-fullscreen .digital-fullscreen-close {
             });
 
             const timeParts = timeFormatter.formatToParts(now);
+            const dayPeriod = timeParts.find(part => part.type === "dayPeriod");
 
-            const dayPeriod = timeParts.find(
-                part => part.type === "dayPeriod"
-            );
-
-            // Keep AM/PM separate so it is not duplicated in the main display.
+            // Keep AM/PM separate so it is not duplicated in the main time display.
             digitalDisplay.textContent = timeParts
                 .filter(part => part.type !== "dayPeriod")
                 .map(part => part.value)
@@ -1404,150 +862,91 @@ body.digital-clock-fullscreen .digital-fullscreen-close {
                 ? (dayPeriod ? dayPeriod.value.toUpperCase() : "")
                 : "24-HOUR FORMAT";
 
-            digitalDate.textContent =
-                new Intl.DateTimeFormat(undefined, {
-                    weekday: "long",
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric"
-                }).format(now);
-
+            digitalDate.textContent = new Intl.DateTimeFormat(undefined, {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            }).format(now);
         }
 
-
-        digitalFormat.addEventListener(
-            "change",
-            updateDigitalClock
-        );
+        digitalFormat.addEventListener("change", updateDigitalClock);
 
         updateDigitalClock();
-
         window.setInterval(updateDigitalClock, 250);
-
 
         // Refresh immediately when the visitor returns to this tab.
         document.addEventListener("visibilitychange", () => {
-
             if (!document.hidden) {
                 updateDigitalClock();
             }
-
         });
-
 
         /* ========================================
            FULLSCREEN MODE
         ======================================== */
 
         function setFullscreenClass(isActive) {
-
-            document.body.classList.toggle(
-                "digital-clock-fullscreen",
-                isActive
-            );
-
+            document.body.classList.toggle("digital-clock-fullscreen", isActive);
         }
 
-
         async function enterFullscreen() {
-
             setFullscreenClass(true);
 
-            // Use native fullscreen when supported.
-            // CSS fullscreen remains available as a fallback.
+            // Use native fullscreen when supported. The CSS fullscreen view
+            // remains available as a fallback on browsers that do not support it.
             if (document.documentElement.requestFullscreen) {
-
                 try {
-
                     await document.documentElement.requestFullscreen();
-
                 } catch (error) {
-
-                    // Keep CSS fullscreen active as a fallback.
-
+                    // Keep the CSS fullscreen mode active as a fallback.
                 }
-
             }
 
             if (fullscreenClose) {
                 fullscreenClose.focus();
             }
-
         }
 
-
         async function exitFullscreen() {
-
             setFullscreenClass(false);
 
-            if (
-                document.fullscreenElement &&
-                document.exitFullscreen
-            ) {
-
+            if (document.fullscreenElement && document.exitFullscreen) {
                 try {
-
                     await document.exitFullscreen();
-
                 } catch (error) {
-
                     // The CSS fullscreen class has already been removed.
-
                 }
-
             }
 
             if (fullscreenButton) {
                 fullscreenButton.focus();
             }
-
         }
-
 
         if (fullscreenButton && fullscreenClose) {
-
-            fullscreenButton.addEventListener(
-                "click",
-                enterFullscreen
-            );
-
-            fullscreenClose.addEventListener(
-                "click",
-                exitFullscreen
-            );
-
+            fullscreenButton.addEventListener("click", enterFullscreen);
+            fullscreenClose.addEventListener("click", exitFullscreen);
         }
 
-
-        // Keep the page in sync when fullscreen is exited with browser controls.
+        // Keep the page in sync when fullscreen is exited with the browser controls.
         document.addEventListener("fullscreenchange", () => {
-
             if (!document.fullscreenElement) {
                 setFullscreenClass(false);
             }
-
         });
 
-
-        // Escape also exits CSS-only fullscreen on mobile browsers.
+        // Escape also exits the CSS-only fallback on mobile browsers.
         document.addEventListener("keydown", event => {
-
             if (
                 event.key === "Escape" &&
                 document.body.classList.contains("digital-clock-fullscreen")
             ) {
-
                 exitFullscreen();
-
             }
-
         });
-
     })();
-
     </script>
-
     <script src="/assets/js/bookmark-prompt.js" defer></script>
-
 </body>
 </html>
