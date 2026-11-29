@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261116" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116" />
+  <link rel="shortcut icon" href="/favicon.ico?v=20261116" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261116" />
+  <meta name="apple-mobile-web-app-title" content="MohakTools" />
+  <link rel="manifest" href="/site.webmanifest?v=20261116" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <title>Text to Speech Reader: Listen to Any Text in Your Browser | MohakTools</title>
+  <meta name="description" content="Paste any text and have your browser read it aloud. Pick a voice, set the speed, and pause or stop whenever you like.">
+  <meta name="keywords" content="text to speech, read aloud, text to speech online, speech reader, listen to text">
+  <link rel="canonical" href="https://mohaktools.com/tools/text-to-speech-reader/">
+  <meta property="og:title" content="Text to Speech Reader: Listen to Any Text in Your Browser | MohakTools">
+  <meta property="og:description" content="Paste any text and have your browser read it aloud. Pick a voice, set the speed, and pause or stop whenever you like.">
+  <meta property="og:url" content="https://mohaktools.com/tools/text-to-speech-reader/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MohakTools">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Text to Speech Reader: Listen to Any Text in Your Browser | MohakTools">
+  <meta name="twitter:description" content="Paste any text and have your browser read it aloud. Pick a voice, set the speed, and pause or stop whenever you like.">
+  <script src="/assets/js/tools-registry.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/global.css">
+  <link rel="stylesheet" href="/assets/css/themes.css">
+  <link rel="stylesheet" href="/assets/css/tool-page.css">
+  <link rel="stylesheet" href="/assets/css/interactive-tools.css">
+  <style>
+.mt-page{max-width:1120px;margin:0 auto;padding:24px 18px 56px}
+.mt-crumb{font-size:.8125rem;color:var(--color-text-secondary);margin-bottom:18px}
+.mt-crumb a{color:var(--color-primary);text-decoration:none}
+.mt-hero{text-align:center;margin-bottom:28px}
+.mt-kicker{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.75rem;font-weight:700;color:var(--color-primary);background:color-mix(in srgb,var(--color-primary) 10%,var(--color-surface));border:1px solid color-mix(in srgb,var(--color-primary) 22%,var(--color-border));margin-bottom:12px}
+.mt-hero h1{margin:0 0 10px;font-size:clamp(1.75rem,4.5vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--color-text)}
+.mt-hero p{max-width:620px;margin:0 auto;color:var(--color-text-secondary);font-size:1rem;line-height:1.7}
+.mt-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.mt-narrow{max-width:720px;margin:0 auto 16px}
+.mt-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg,16px);padding:20px;margin-bottom:16px}
+.mt-grid .mt-card{margin-bottom:0}
+.mt-card h2{margin:0 0 12px;font-size:1.125rem;font-weight:700;color:var(--color-text)}
+.mt-field{margin-bottom:14px}
+.mt-field label{display:block;margin-bottom:6px;font-size:.8125rem;font-weight:650;color:var(--color-text)}
+.mt-card input:not([type=range]),.mt-card select,.mt-card textarea{display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--color-border);border-radius:var(--radius-md,10px);background:var(--color-surface);color:var(--color-text);font:inherit;font-size:.9375rem;outline:none;transition:border-color .18s}
+.mt-card input:focus,.mt-card select:focus,.mt-card textarea:focus{border-color:var(--color-primary)}
+.mt-card textarea{min-height:140px;resize:vertical}
+.mt-card input[type=range]{width:100%;accent-color:var(--color-primary)}
+.mt-help{margin:6px 0 0;font-size:.75rem;color:var(--color-text-secondary);line-height:1.5}
+.mt-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mt-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.mt-btn{min-height:42px;padding:10px 16px;border:1px solid var(--color-border);border-radius:var(--radius-md,10px);background:var(--color-surface);color:var(--color-text);font:inherit;font-size:.8125rem;font-weight:700;cursor:pointer;transition:transform .15s,opacity .15s}
+.mt-btn:hover{transform:translateY(-1px)}
+.mt-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.mt-btn-primary{background:var(--color-primary);color:var(--color-primary-text,#fff);border-color:var(--color-primary)}
+.mt-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.mt-stat{padding:14px;border-radius:var(--radius-md,10px);background:var(--color-surface-secondary);border:1px solid var(--color-border)}
+.mt-stat span{display:block;font-size:.75rem;color:var(--color-text-secondary);font-weight:600}
+.mt-stat strong{display:block;margin-top:4px;font-size:1.25rem;color:var(--color-text);font-variant-numeric:tabular-nums}
+.mt-status{min-height:20px;margin:10px 0 0;font-size:.8125rem;color:var(--color-text-secondary);line-height:1.5}
+.mt-info p{margin:0 0 12px;font-size:.9375rem;line-height:1.75;color:var(--color-text-secondary)}
+.mt-faq{border-bottom:1px solid var(--color-border)}
+.mt-faq:last-child{border-bottom:0}
+.mt-faq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;cursor:pointer;list-style:none;font-size:.9375rem;font-weight:700;color:var(--color-text)}
+.mt-faq summary::-webkit-details-marker{display:none}
+.mt-faq summary::after{content:"\25B8";color:var(--color-primary);transition:transform .2s;flex:0 0 auto}
+.mt-faq[open] summary::after{transform:rotate(90deg)}
+.mt-faq p{margin:0 0 14px;font-size:.875rem;line-height:1.7;color:var(--color-text-secondary)}
+.mt-related{margin-top:32px}
+.mt-related h2{margin:0 0 12px;font-size:.875rem;font-weight:700;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.5px}
+.mt-chips{display:flex;flex-wrap:wrap;gap:8px}
+.mt-chip{padding:7px 12px;border-radius:999px;border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-primary);text-decoration:none;font-size:.8125rem;font-weight:600}
+.mt-card .mt-out{background:var(--color-surface-secondary);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8125rem;line-height:1.6;min-height:180px}
+.mt-table{width:100%;border-collapse:collapse;font-size:.875rem}
+.mt-table th,.mt-table td{border:1px solid var(--color-border);padding:8px 10px;text-align:left;color:var(--color-text)}
+.mt-table th{background:var(--color-surface-secondary)}
+.mt-items-row{display:grid;grid-template-columns:2fr .7fr 1fr auto;gap:8px;margin-bottom:8px}
+.mt-rt-box{width:100%;min-height:220px;border:0;border-radius:var(--radius-lg,16px);font:inherit;font-size:1.25rem;font-weight:800;color:var(--color-text);background:var(--color-surface-secondary);cursor:pointer;transition:background .15s,color .15s;padding:16px}
+.mt-rt-box[data-state=wait]{background:#dc2626;color:#fff}
+.mt-rt-box[data-state=go]{background:#16a34a;color:#fff}
+@media(max-width:700px){.mt-grid,.mt-row{grid-template-columns:1fr}.mt-card{padding:16px}.mt-items-row{grid-template-columns:1fr 1fr}.mt-items-row input:first-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html.reduce-motion *,html.reduce-motion *::before,html.reduce-motion *::after{transition:none!important;animation:none!important}
+@media print{#site-header,#site-footer,.mt-crumb,.mt-hero,.mt-info,.mt-related,.mt-noprint,.mt-faq{display:none!important}.mt-card{border:0;box-shadow:none;padding:0}.mt-card input,.mt-card select{border:0;padding:4px 0}.mt-page{padding:0}}
+
+.mt-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.mt-dialog{border:0;padding:0;background:transparent;width:min(420px,92vw);max-width:92vw;color:var(--color-text)}
+.mt-dialog::backdrop{background:rgba(0,0,0,.45)}
+.mt-dialog-box{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg,16px);padding:20px}
+.mt-dialog-box h2{margin:0 0 12px;font-size:1.125rem;color:var(--color-text)}
+.mt-dialog-text{margin:0 0 10px;font-size:.9375rem;line-height:1.6;color:var(--color-text-secondary)}
+.mt-dialog-box .mt-btns{margin-top:14px}
+.mt-share-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.mt-share-grid a,.mt-share-grid .mt-btn{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--color-text);font-size:.8125rem;font-weight:700;text-align:center;min-height:42px}
+.mt-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--color-text);color:var(--color-surface);padding:10px 16px;border-radius:999px;font-size:.875rem;font-weight:600;z-index:1000;max-width:90vw;text-align:center;transition:opacity .2s,transform .2s}
+.mt-toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="mt-page">
+  <nav class="mt-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/?category=everyday-utilities">Everyday Utilities</a> / <span>Text to Speech Reader</span></nav>
+  <header class="mt-hero"><span class="mt-kicker">Everyday utility</span><h1>Let your browser read it out loud.</h1><p>Paste an article, notes, or a draft, pick a voice, and listen. Pause, resume, or stop at any time.</p><div class="mt-actions mt-noprint"><button class="mt-btn" id="mt-bookmark" type="button" aria-pressed="false">☆ Bookmark</button><button class="mt-btn" id="mt-copy-link" type="button">Copy link</button><button class="mt-btn" id="mt-share" type="button">Share</button></div></header>
+  <div class="mt-narrow"><section class="mt-card">
+<div class="mt-field"><label for="tt-text">Text to read</label>
+<textarea id="tt-text">Paste or type the text you want to hear. Each sentence is read in turn, so you can follow along while you work.</textarea>
+<p class="mt-help"><span id="tt-count">0</span> characters. Playback starts from the beginning each time you press Play.</p></div>
+<div class="mt-row"><div class="mt-field"><label for="tt-voice">Voice</label><select id="tt-voice"></select></div>
+<div class="mt-field"><label for="tt-rate">Speed: <output id="tt-rate-out">1</output>x</label><input id="tt-rate" type="range" min="0.5" max="2" step="0.1" value="1"></div></div>
+<div class="mt-btns"><button class="mt-btn mt-btn-primary" id="tt-play" type="button">Play</button>
+<button class="mt-btn" id="tt-pause" type="button" disabled>Pause</button>
+<button class="mt-btn" id="tt-stop" type="button" disabled>Stop</button></div>
+<p class="mt-status" id="tt-status" role="status" aria-live="polite"></p></section></div>
+  <section class="mt-card mt-info" aria-labelledby="about-title"><h2 id="about-title">About the Text to Speech Reader</h2><p>The Text to Speech Reader turns written text into spoken audio using the voices built into your browser and device. Paste anything from a short note to a long article, choose a voice and speed, and listen while you work.</p><p>It is useful for proofreading your own writing, catching mistakes by ear, listening to long notes, and giving tired eyes a break.</p></section>
+  <section class="mt-card mt-info" aria-labelledby="faq-title"><h2 id="faq-title">Common questions about Text to Speech Reader</h2><details class="mt-faq"><summary>Why do the voices differ between devices?</summary><p>The reader uses the voices installed on your device or browser. Each system offers a different set, so the list changes between computers and phones.</p></details><details class="mt-faq"><summary>Does it work offline?</summary><p>It depends on the voices. Many built-in voices work offline, but some browsers use their own online voices.</p></details><details class="mt-faq"><summary>Why didn't the speed change while it was speaking?</summary><p>Speed applies when you press Play. Change it first, then press Play to start again at the new speed.</p></details><details class="mt-faq"><summary>Is my text uploaded?</summary><p>MohakTools does not upload your text. Some browsers may use their own speech services for certain voices.</p></details></section>
+  <section class="mt-related"><h2>Related tools in Everyday Utilities</h2><div class="mt-chips"><a class="mt-chip" href="/tools/word-counter/">Word Counter</a><a class="mt-chip" href="/tools/reading-time-calculator/">Reading Time Calculator</a><a class="mt-chip" href="/tools/character-counter/">Character Counter</a></div></section>
+</main>
+<div id="site-footer"></div>
+<dialog id="mt-dialog" class="mt-dialog" aria-labelledby="mt-dialog-title"><div class="mt-dialog-box"><h2 id="mt-dialog-title"></h2><div id="mt-dialog-body"></div><div class="mt-btns" style="justify-content:flex-end"><button class="mt-btn" id="mt-dialog-close" type="button">Close</button></div></div></dialog>
+<div id="mt-toast" class="mt-toast" role="status" aria-live="polite"></div>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/header.js" defer></script>
+<script src="/assets/js/footer.js" defer></script>
+<script>
+(function(){
+var URL_='https://mohaktools.com/tools/text-to-speech-reader/';
+var TITLE=document.title.split(' | ')[0];
+var dlg=document.getElementById('mt-dialog'), body=document.getElementById('mt-dialog-body'), dtitle=document.getElementById('mt-dialog-title');
+var toastEl=document.getElementById('mt-toast'), toastT=null, KEY='mt-bookmarks';
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},2400)}
+function openDialog(h,nodes){dtitle.textContent=h;body.textContent='';nodes.forEach(function(n){body.appendChild(n)});if(dlg.showModal){if(!dlg.open)dlg.showModal()}else dlg.setAttribute('open','')}
+function closeDialog(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}
+function para(t){var e=document.createElement('p');e.className='mt-dialog-text';e.textContent=t;return e}
+function copy(text,ok){
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();var good=false;
+    try{good=document.execCommand('copy')}catch(e){}
+    ta.remove();toast(good?ok:'Copy is blocked here. Link: '+text);
+  }
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){toast(ok)},fallback)}
+  else fallback();
+}
+function getBm(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function setBm(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+var bmBtn=document.getElementById('mt-bookmark');
+function isBm(){return getBm().some(function(b){return b.url===URL_})}
+function paintBm(){var on=isBm();bmBtn.textContent=on?'★ Bookmarked':'☆ Bookmark';bmBtn.setAttribute('aria-pressed',on?'true':'false')}
+bmBtn.addEventListener('click',function(){
+  var list=getBm();
+  if(isBm()){setBm(list.filter(function(b){return b.url!==URL_}));paintBm();toast('Removed from your bookmarks.');return}
+  list.push({name:TITLE,url:URL_,saved:new Date().toISOString()});setBm(list);paintBm();
+  openDialog('Bookmarked',[para(TITLE+' is saved in your MohakTools bookmarks on this device.'),para('To also add this page to your browser bookmarks, press Ctrl+D (Cmd+D on Mac).'),para('You have '+list.length+' saved tool'+(list.length===1?'':'s')+'.')]);
+});
+paintBm();
+document.getElementById('mt-copy-link').addEventListener('click',function(){copy(URL_,'Link copied to clipboard.')});
+document.getElementById('mt-share').addEventListener('click',function(){
+  var e=encodeURIComponent, msg=TITLE+' on MohakTools: '+URL_;
+  var opts=[
+    ['WhatsApp','https://wa.me/?text='+e(msg)],
+    ['X (Twitter)','https://twitter.com/intent/tweet?text='+e(TITLE)+'&url='+e(URL_)],
+    ['Facebook','https://www.facebook.com/sharer/sharer.php?u='+e(URL_)],
+    ['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+e(URL_)],
+    ['Telegram','https://t.me/share/url?url='+e(URL_)+'&text='+e(TITLE)],
+    ['Email','mailto:?subject='+e(TITLE)+'&body='+e(msg)]
+  ];
+  var grid=document.createElement('div');grid.className='mt-share-grid';
+  opts.forEach(function(o){var a=document.createElement('a');a.href=o[1];a.target='_blank';a.rel='noopener';a.textContent=o[0];grid.appendChild(a)});
+  var c=document.createElement('button');c.type='button';c.className='mt-btn';c.textContent='Copy link';
+  c.addEventListener('click',function(){copy(URL_,'Link copied to clipboard.');closeDialog()});
+  grid.appendChild(c);
+  var nodes=[para('Share this tool with friends or your team.'),grid];
+  if(navigator.share){
+    var n=document.createElement('button');n.type='button';n.className='mt-btn mt-btn-primary';n.style.width='100%';n.textContent='More sharing options';
+    n.addEventListener('click',function(){navigator.share({title:TITLE,text:TITLE,url:URL_}).catch(function(){})});
+    nodes.push(n);
+  }
+  openDialog('Share this tool',nodes);
+});
+document.getElementById('mt-dialog-close').addEventListener('click',closeDialog);
+dlg.addEventListener('click',function(ev){if(ev.target===dlg)closeDialog()});
+})();
+
+(function(){
+var $=function(i){return document.getElementById(i)};
+var s=window.speechSynthesis, st=$('tt-status'), left=0, gen=0;
+if(!s||!('SpeechSynthesisUtterance' in window)){st.textContent='Sorry, this browser cannot read text aloud.';$('tt-play').disabled=true;return}
+function voices(){
+  var sel=$('tt-voice');sel.textContent='';
+  s.getVoices().forEach(function(v,i){var o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});
+}
+voices();s.onvoiceschanged=voices;
+function setBtns(on){
+  $('tt-play').disabled=on;$('tt-pause').disabled=!on;$('tt-stop').disabled=!on;
+  if(!on)$('tt-pause').textContent='Pause';
+}
+function pieces(t){return (t.match(/[^.!?\n]+[.!?]*/g)||[]).map(function(p){return p.trim()}).filter(Boolean)}
+$('tt-text').addEventListener('input',function(){$('tt-count').textContent=this.value.length});
+$('tt-count').textContent=$('tt-text').value.length;
+$('tt-rate').addEventListener('input',function(){$('tt-rate-out').textContent=this.value});
+$('tt-play').addEventListener('click',function(){
+  var list=pieces($('tt-text').value);
+  if(!list.length){st.textContent='Add some text first.';return}
+  s.cancel();
+  var g=++gen, v=s.getVoices()[$('tt-voice').value];
+  left=list.length;
+  list.forEach(function(t){
+    var u=new SpeechSynthesisUtterance(t);
+    if(v)u.voice=v;
+    u.rate=parseFloat($('tt-rate').value)||1;
+    u.onend=function(){if(g!==gen)return;left--;if(left<=0){st.textContent='Finished reading.';setBtns(false)}};
+    u.onerror=function(){if(g!==gen)return;st.textContent='Playback stopped because of an error.';setBtns(false)};
+    s.speak(u);
+  });
+  st.textContent='Reading aloud…';setBtns(true);
+});
+$('tt-pause').addEventListener('click',function(){
+  if(s.paused){s.resume();this.textContent='Pause';st.textContent='Reading aloud…'}
+  else{s.pause();this.textContent='Resume';st.textContent='Paused.'}
+});
+$('tt-stop').addEventListener('click',function(){gen++;s.cancel();st.textContent='Stopped.';setBtns(false)});
+})();
+</script>
+</body>
+</html>

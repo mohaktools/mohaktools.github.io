@@ -2482,6 +2482,12 @@
     ],
     "icon": "◉",
     "popularity": 72
-     }
-  ]
+     },
+  {"id":"bill-splitter","name":"Bill Splitter","category":"calculators","url":"/tools/bill-splitter/","description":"Split a restaurant or group bill with tax and tip, and see each person's share.","keywords":["bill splitter","split bill","tip calculator","group expense","restaurant bill"],"icon":"%","popularity":74},
+  {"id":"electricity-bill-calculator","name":"Electricity Bill Calculator","category":"calculators","url":"/tools/electricity-bill-calculator/","description":"Estimate your electricity bill from units used, rate per unit, fixed charges, and tax.","keywords":["electricity bill","power bill","units to bill","electricity cost","kWh calculator"],"icon":"%","popularity":77},
+  {"id":"markdown-table-generator","name":"Markdown Table Generator","category":"developer-tools","url":"/tools/markdown-table-generator/","description":"Turn pasted rows into a Markdown table with a live preview and one-click copy.","keywords":["markdown table","table generator","github table","readme table","markdown"],"icon":"#","popularity":69},
+  {"id":"text-to-speech-reader","name":"Text to Speech Reader","category":"everyday-utilities","url":"/tools/text-to-speech-reader/","description":"Have your browser read any text aloud, with voice, speed, pause, and stop controls.","keywords":["text to speech","read aloud","speech reader","listen to text","voice reader"],"icon":">","popularity":71},
+  {"id":"invoice-generator","name":"Invoice Generator","category":"everyday-utilities","url":"/tools/invoice-generator/","description":"Create a simple invoice with line items, tax, and totals, then print or save it as a PDF.","keywords":["invoice generator","invoice maker","printable invoice","billing","freelancer invoice"],"icon":"=","popularity":78},
+  {"id":"reaction-time-test","name":"Reaction Time Test","category":"time-tools","url":"/tools/reaction-time-test/","description":"Test your reflexes over five rounds and see your best and average reaction time in milliseconds.","keywords":["reaction time test","reflex test","reaction speed","reflexes","online reaction game"],"icon":"*","popularity":68}
+]
 }

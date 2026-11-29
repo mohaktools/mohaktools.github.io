@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261116" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116" />
+  <link rel="shortcut icon" href="/favicon.ico?v=20261116" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261116" />
+  <meta name="apple-mobile-web-app-title" content="MohakTools" />
+  <link rel="manifest" href="/site.webmanifest?v=20261116" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <title>Invoice Generator: Create a Clean Printable Invoice in Minutes | MohakTools</title>
+  <meta name="description" content="Build a simple invoice with line items, tax, and totals, then print it or save it as a PDF. Everything runs in your browser.">
+  <meta name="keywords" content="invoice generator, free invoice maker, simple invoice template, printable invoice">
+  <link rel="canonical" href="https://mohaktools.com/tools/invoice-generator/">
+  <meta property="og:title" content="Invoice Generator: Create a Clean Printable Invoice in Minutes | MohakTools">
+  <meta property="og:description" content="Build a simple invoice with line items, tax, and totals, then print it or save it as a PDF. Everything runs in your browser.">
+  <meta property="og:url" content="https://mohaktools.com/tools/invoice-generator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MohakTools">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Invoice Generator: Create a Clean Printable Invoice in Minutes | MohakTools">
+  <meta name="twitter:description" content="Build a simple invoice with line items, tax, and totals, then print it or save it as a PDF. Everything runs in your browser.">
+  <script src="/assets/js/tools-registry.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/global.css">
+  <link rel="stylesheet" href="/assets/css/themes.css">
+  <link rel="stylesheet" href="/assets/css/tool-page.css">
+  <link rel="stylesheet" href="/assets/css/interactive-tools.css">
+  <style>
+.mt-page{max-width:1120px;margin:0 auto;padding:24px 18px 56px}
+.mt-crumb{font-size:.8125rem;color:var(--color-text-secondary);margin-bottom:18px}
+.mt-crumb a{color:var(--color-primary);text-decoration:none}
+.mt-hero{text-align:center;margin-bottom:28px}
+.mt-kicker{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.75rem;font-weight:700;color:var(--color-primary);background:color-mix(in srgb,var(--color-primary) 10%,var(--color-surface));border:1px solid color-mix(in srgb,var(--color-primary) 22%,var(--color-border));margin-bottom:12px}
+.mt-hero h1{margin:0 0 10px;font-size:clamp(1.75rem,4.5vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--color-text)}
+.mt-hero p{max-width:620px;margin:0 auto;color:var(--color-text-secondary);font-size:1rem;line-height:1.7}
+.mt-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.mt-narrow{max-width:720px;margin:0 auto 16px}
+.mt-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg,16px);padding:20px;margin-bottom:16px}
+.mt-grid .mt-card{margin-bottom:0}
+.mt-card h2{margin:0 0 12px;font-size:1.125rem;font-weight:700;color:var(--color-text)}
+.mt-field{margin-bottom:14px}
+.mt-field label{display:block;margin-bottom:6px;font-size:.8125rem;font-weight:650;color:var(--color-text)}
+.mt-card input:not([type=range]),.mt-card select,.mt-card textarea{display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--color-border);border-radius:var(--radius-md,10px);background:var(--color-surface);color:var(--color-text);font:inherit;font-size:.9375rem;outline:none;transition:border-color .18s}
+.mt-card input:focus,.mt-card select:focus,.mt-card textarea:focus{border-color:var(--color-primary)}
+.mt-card textarea{min-height:140px;resize:vertical}
+.mt-card input[type=range]{width:100%;accent-color:var(--color-primary)}
+.mt-help{margin:6px 0 0;font-size:.75rem;color:var(--color-text-secondary);line-height:1.5}
+.mt-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mt-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.mt-btn{min-height:42px;padding:10px 16px;border:1px solid var(--color-border);border-radius:var(--radius-md,10px);background:var(--color-surface);color:var(--color-text);font:inherit;font-size:.8125rem;font-weight:700;cursor:pointer;transition:transform .15s,opacity .15s}
+.mt-btn:hover{transform:translateY(-1px)}
+.mt-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.mt-btn-primary{background:var(--color-primary);color:var(--color-primary-text,#fff);border-color:var(--color-primary)}
+.mt-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.mt-stat{padding:14px;border-radius:var(--radius-md,10px);background:var(--color-surface-secondary);border:1px solid var(--color-border)}
+.mt-stat span{display:block;font-size:.75rem;color:var(--color-text-secondary);font-weight:600}
+.mt-stat strong{display:block;margin-top:4px;font-size:1.25rem;color:var(--color-text);font-variant-numeric:tabular-nums}
+.mt-status{min-height:20px;margin:10px 0 0;font-size:.8125rem;color:var(--color-text-secondary);line-height:1.5}
+.mt-info p{margin:0 0 12px;font-size:.9375rem;line-height:1.75;color:var(--color-text-secondary)}
+.mt-faq{border-bottom:1px solid var(--color-border)}
+.mt-faq:last-child{border-bottom:0}
+.mt-faq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;cursor:pointer;list-style:none;font-size:.9375rem;font-weight:700;color:var(--color-text)}
+.mt-faq summary::-webkit-details-marker{display:none}
+.mt-faq summary::after{content:"\25B8";color:var(--color-primary);transition:transform .2s;flex:0 0 auto}
+.mt-faq[open] summary::after{transform:rotate(90deg)}
+.mt-faq p{margin:0 0 14px;font-size:.875rem;line-height:1.7;color:var(--color-text-secondary)}
+.mt-related{margin-top:32px}
+.mt-related h2{margin:0 0 12px;font-size:.875rem;font-weight:700;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.5px}
+.mt-chips{display:flex;flex-wrap:wrap;gap:8px}
+.mt-chip{padding:7px 12px;border-radius:999px;border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-primary);text-decoration:none;font-size:.8125rem;font-weight:600}
+.mt-card .mt-out{background:var(--color-surface-secondary);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8125rem;line-height:1.6;min-height:180px}
+.mt-table{width:100%;border-collapse:collapse;font-size:.875rem}
+.mt-table th,.mt-table td{border:1px solid var(--color-border);padding:8px 10px;text-align:left;color:var(--color-text)}
+.mt-table th{background:var(--color-surface-secondary)}
+.mt-items-row{display:grid;grid-template-columns:2fr .7fr 1fr auto;gap:8px;margin-bottom:8px}
+.mt-rt-box{width:100%;min-height:220px;border:0;border-radius:var(--radius-lg,16px);font:inherit;font-size:1.25rem;font-weight:800;color:var(--color-text);background:var(--color-surface-secondary);cursor:pointer;transition:background .15s,color .15s;padding:16px}
+.mt-rt-box[data-state=wait]{background:#dc2626;color:#fff}
+.mt-rt-box[data-state=go]{background:#16a34a;color:#fff}
+@media(max-width:700px){.mt-grid,.mt-row{grid-template-columns:1fr}.mt-card{padding:16px}.mt-items-row{grid-template-columns:1fr 1fr}.mt-items-row input:first-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html.reduce-motion *,html.reduce-motion *::before,html.reduce-motion *::after{transition:none!important;animation:none!important}
+@media print{#site-header,#site-footer,.mt-crumb,.mt-hero,.mt-info,.mt-related,.mt-noprint,.mt-faq{display:none!important}.mt-card{border:0;box-shadow:none;padding:0}.mt-card input,.mt-card select{border:0;padding:4px 0}.mt-page{padding:0}}
+
+.mt-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.mt-dialog{border:0;padding:0;background:transparent;width:min(420px,92vw);max-width:92vw;color:var(--color-text)}
+.mt-dialog::backdrop{background:rgba(0,0,0,.45)}
+.mt-dialog-box{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg,16px);padding:20px}
+.mt-dialog-box h2{margin:0 0 12px;font-size:1.125rem;color:var(--color-text)}
+.mt-dialog-text{margin:0 0 10px;font-size:.9375rem;line-height:1.6;color:var(--color-text-secondary)}
+.mt-dialog-box .mt-btns{margin-top:14px}
+.mt-share-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.mt-share-grid a,.mt-share-grid .mt-btn{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--color-text);font-size:.8125rem;font-weight:700;text-align:center;min-height:42px}
+.mt-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--color-text);color:var(--color-surface);padding:10px 16px;border-radius:999px;font-size:.875rem;font-weight:600;z-index:1000;max-width:90vw;text-align:center;transition:opacity .2s,transform .2s}
+.mt-toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="mt-page">
+  <nav class="mt-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/?category=everyday-utilities">Everyday Utilities</a> / <span>Invoice Generator</span></nav>
+  <header class="mt-hero"><span class="mt-kicker">Everyday utility</span><h1>Send a clean invoice in minutes.</h1><p>Add your details, list the work or goods, and print the invoice or save it as a PDF.</p><div class="mt-actions mt-noprint"><button class="mt-btn" id="mt-bookmark" type="button" aria-pressed="false">☆ Bookmark</button><button class="mt-btn" id="mt-copy-link" type="button">Copy link</button><button class="mt-btn" id="mt-share" type="button">Share</button></div></header>
+  <div class="mt-card" id="iv-form">
+<div class="mt-row"><div class="mt-field"><label for="iv-from">Your business name</label><input id="iv-from" value="Your Business"></div>
+<div class="mt-field"><label for="iv-client">Client name</label><input id="iv-client" value="Client Name"></div></div>
+<div class="mt-row"><div class="mt-field"><label for="iv-no">Invoice number</label><input id="iv-no" value="INV-001"></div>
+<div class="mt-field"><label for="iv-date">Date</label><input id="iv-date" type="date"></div></div>
+<div class="mt-row"><div class="mt-field"><label for="iv-cur">Currency</label><select id="iv-cur"><option>₹</option><option>$</option><option>€</option><option>£</option></select></div>
+<div class="mt-field"><label for="iv-tax">Tax %</label><input id="iv-tax" type="number" min="0" step="0.1" value="18"></div></div>
+<h2 style="font-size:1rem;margin:16px 0 10px;color:var(--color-text)">Line items</h2>
+<div id="iv-items"></div>
+<div class="mt-btns mt-noprint"><button class="mt-btn" id="iv-add" type="button">+ Add item</button>
+<button class="mt-btn mt-btn-primary" id="iv-print" type="button">Print or save as PDF</button></div>
+<div class="mt-stats">
+<div class="mt-stat"><span>Subtotal</span><strong id="iv-sub">-</strong></div>
+<div class="mt-stat"><span>Tax</span><strong id="iv-taxo">-</strong></div>
+<div class="mt-stat"><span>Total due</span><strong id="iv-total">-</strong></div></div>
+<p class="mt-status" id="iv-status" role="status" aria-live="polite"></p></div>
+  <section class="mt-card mt-info" aria-labelledby="about-title"><h2 id="about-title">About the Invoice Generator</h2><p>The Invoice Generator helps freelancers and small businesses put together a simple invoice. Enter your details, add line items with a quantity and rate, set the tax rate, and the totals update as you type.</p><p>Use the print option to print a copy or save a PDF. Nothing is uploaded, so your client and pricing details stay on your device.</p></section>
+  <section class="mt-card mt-info" aria-labelledby="faq-title"><h2 id="faq-title">Common questions about Invoice Generator</h2><details class="mt-faq"><summary>Is this a legally valid tax invoice?</summary><p>This tool calculates the totals and lays out the invoice only. Tax invoice rules differ by country and business type, so check the requirements with your accountant.</p></details><details class="mt-faq"><summary>How do I save it as a PDF?</summary><p>Click Print or save as PDF, then choose Save as PDF in your browser's print dialog. Buttons and extra controls are hidden in the print view.</p></details><details class="mt-faq"><summary>Can I add more items?</summary><p>Yes. Use Add item for each line and Remove to delete one. The totals update automatically.</p></details><details class="mt-faq"><summary>Does the tool keep my invoices?</summary><p>No. The invoice exists only in the page. Refreshing clears it, so print or save before you leave.</p></details></section>
+  <section class="mt-related"><h2>Related tools in Everyday Utilities</h2><div class="mt-chips"><a class="mt-chip" href="/tools/gst-calculator/">GST Calculator</a><a class="mt-chip" href="/tools/discount-calculator/">Discount Calculator</a><a class="mt-chip" href="/tools/profit-margin-calculator/">Profit Margin Calculator</a></div></section>
+</main>
+<div id="site-footer"></div>
+<dialog id="mt-dialog" class="mt-dialog" aria-labelledby="mt-dialog-title"><div class="mt-dialog-box"><h2 id="mt-dialog-title"></h2><div id="mt-dialog-body"></div><div class="mt-btns" style="justify-content:flex-end"><button class="mt-btn" id="mt-dialog-close" type="button">Close</button></div></div></dialog>
+<div id="mt-toast" class="mt-toast" role="status" aria-live="polite"></div>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/header.js" defer></script>
+<script src="/assets/js/footer.js" defer></script>
+<script>
+(function(){
+var URL_='https://mohaktools.com/tools/invoice-generator/';
+var TITLE=document.title.split(' | ')[0];
+var dlg=document.getElementById('mt-dialog'), body=document.getElementById('mt-dialog-body'), dtitle=document.getElementById('mt-dialog-title');
+var toastEl=document.getElementById('mt-toast'), toastT=null, KEY='mt-bookmarks';
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},2400)}
+function openDialog(h,nodes){dtitle.textContent=h;body.textContent='';nodes.forEach(function(n){body.appendChild(n)});if(dlg.showModal){if(!dlg.open)dlg.showModal()}else dlg.setAttribute('open','')}
+function closeDialog(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}
+function para(t){var e=document.createElement('p');e.className='mt-dialog-text';e.textContent=t;return e}
+function copy(text,ok){
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();var good=false;
+    try{good=document.execCommand('copy')}catch(e){}
+    ta.remove();toast(good?ok:'Copy is blocked here. Link: '+text);
+  }
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){toast(ok)},fallback)}
+  else fallback();
+}
+function getBm(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function setBm(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+var bmBtn=document.getElementById('mt-bookmark');
+function isBm(){return getBm().some(function(b){return b.url===URL_})}
+function paintBm(){var on=isBm();bmBtn.textContent=on?'★ Bookmarked':'☆ Bookmark';bmBtn.setAttribute('aria-pressed',on?'true':'false')}
+bmBtn.addEventListener('click',function(){
+  var list=getBm();
+  if(isBm()){setBm(list.filter(function(b){return b.url!==URL_}));paintBm();toast('Removed from your bookmarks.');return}
+  list.push({name:TITLE,url:URL_,saved:new Date().toISOString()});setBm(list);paintBm();
+  openDialog('Bookmarked',[para(TITLE+' is saved in your MohakTools bookmarks on this device.'),para('To also add this page to your browser bookmarks, press Ctrl+D (Cmd+D on Mac).'),para('You have '+list.length+' saved tool'+(list.length===1?'':'s')+'.')]);
+});
+paintBm();
+document.getElementById('mt-copy-link').addEventListener('click',function(){copy(URL_,'Link copied to clipboard.')});
+document.getElementById('mt-share').addEventListener('click',function(){
+  var e=encodeURIComponent, msg=TITLE+' on MohakTools: '+URL_;
+  var opts=[
+    ['WhatsApp','https://wa.me/?text='+e(msg)],
+    ['X (Twitter)','https://twitter.com/intent/tweet?text='+e(TITLE)+'&url='+e(URL_)],
+    ['Facebook','https://www.facebook.com/sharer/sharer.php?u='+e(URL_)],
+    ['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+e(URL_)],
+    ['Telegram','https://t.me/share/url?url='+e(URL_)+'&text='+e(TITLE)],
+    ['Email','mailto:?subject='+e(TITLE)+'&body='+e(msg)]
+  ];
+  var grid=document.createElement('div');grid.className='mt-share-grid';
+  opts.forEach(function(o){var a=document.createElement('a');a.href=o[1];a.target='_blank';a.rel='noopener';a.textContent=o[0];grid.appendChild(a)});
+  var c=document.createElement('button');c.type='button';c.className='mt-btn';c.textContent='Copy link';
+  c.addEventListener('click',function(){copy(URL_,'Link copied to clipboard.');closeDialog()});
+  grid.appendChild(c);
+  var nodes=[para('Share this tool with friends or your team.'),grid];
+  if(navigator.share){
+    var n=document.createElement('button');n.type='button';n.className='mt-btn mt-btn-primary';n.style.width='100%';n.textContent='More sharing options';
+    n.addEventListener('click',function(){navigator.share({title:TITLE,text:TITLE,url:URL_}).catch(function(){})});
+    nodes.push(n);
+  }
+  openDialog('Share this tool',nodes);
+});
+document.getElementById('mt-dialog-close').addEventListener('click',closeDialog);
+dlg.addEventListener('click',function(ev){if(ev.target===dlg)closeDialog()});
+})();
+
+(function(){
+var $=function(i){return document.getElementById(i)};
+var items=$('iv-items'), cur=$('iv-cur');
+var d=new Date(), p=function(n){return String(n).padStart(2,'0')};
+$('iv-date').value=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+function inp(type,label,v){var i=document.createElement('input');i.type=type;i.value=v;i.setAttribute('aria-label',label);if(type==='number'){i.min='0';i.step='0.01'}return i}
+function row(desc,qty,rate){
+  var r=document.createElement('div');r.className='mt-items-row';
+  var x=document.createElement('button');x.type='button';x.className='mt-btn mt-noprint';x.textContent='Remove';
+  x.addEventListener('click',function(){r.remove();totals()});
+  r.append(inp('text','Item description',desc),inp('number','Quantity',qty),inp('number','Rate',rate),x);
+  items.appendChild(r);return r;
+}
+function totals(){
+  var sub=0;
+  Array.prototype.forEach.call(items.children,function(r){
+    var c=r.getElementsByTagName('input');
+    sub+=(parseFloat(c[1].value)||0)*(parseFloat(c[2].value)||0);
+  });
+  var tax=sub*(parseFloat($('iv-tax').value)||0)/100;
+  var f=function(n){return cur.value+n.toFixed(2)};
+  $('iv-sub').textContent=f(sub);$('iv-taxo').textContent=f(tax);$('iv-total').textContent=f(sub+tax);
+  $('iv-status').textContent=items.children.length+' line item'+(items.children.length===1?'':'s')+'.';
+}
+$('iv-form').addEventListener('input',totals);
+$('iv-form').addEventListener('change',totals);
+$('iv-add').addEventListener('click',function(){var r=row('',1,0);r.getElementsByTagName('input')[0].focus();totals()});
+$('iv-print').addEventListener('click',function(){window.print()});
+row('Website design',1,15000);
+row('Hosting (1 year)',1,2000);
+totals();
+})();
+</script>
+</body>
+</html>

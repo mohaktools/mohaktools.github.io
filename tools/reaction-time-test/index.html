@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261116" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116" />
+  <link rel="shortcut icon" href="/favicon.ico?v=20261116" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261116" />
+  <meta name="apple-mobile-web-app-title" content="MohakTools" />
+  <link rel="manifest" href="/site.webmanifest?v=20261116" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <title>Reaction Time Test: How Fast Are Your Reflexes Really? | MohakTools</title>
+  <meta name="description" content="Test your reaction time over five rounds. Wait for the green box, click as fast as you can, and see your best and average in milliseconds.">
+  <meta name="keywords" content="reaction time test, reflex test, reaction speed test, online reaction game">
+  <link rel="canonical" href="https://mohaktools.com/tools/reaction-time-test/">
+  <meta property="og:title" content="Reaction Time Test: How Fast Are Your Reflexes Really? | MohakTools">
+  <meta property="og:description" content="Test your reaction time over five rounds. Wait for the green box, click as fast as you can, and see your best and average in milliseconds.">
+  <meta property="og:url" content="https://mohaktools.com/tools/reaction-time-test/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MohakTools">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Reaction Time Test: How Fast Are Your Reflexes Really? | MohakTools">
+  <meta name="twitter:description" content="Test your reaction time over five rounds. Wait for the green box, click as fast as you can, and see your best and average in milliseconds.">
+  <script src="/assets/js/tools-registry.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/global.css">
+  <link rel="stylesheet" href="/assets/css/themes.css">
+  <link rel="stylesheet" href="/assets/css/tool-page.css">
+  <link rel="stylesheet" href="/assets/css/interactive-tools.css">
+  <style>
+.mt-page{max-width:1120px;margin:0 auto;padding:24px 18px 56px}
+.mt-crumb{font-size:.8125rem;color:var(--color-text-secondary);margin-bottom:18px}
+.mt-crumb a{color:var(--color-primary);text-decoration:none}
+.mt-hero{text-align:center;margin-bottom:28px}
+.mt-kicker{display:inline-block;padding:5px 11px;border-radius:999px;font-size:.75rem;font-weight:700;color:var(--color-primary);background:color-mix(in srgb,var(--color-primary) 10%,var(--color-surface));border:1px solid color-mix(in srgb,var(--color-primary) 22%,var(--color-border));margin-bottom:12px}
+.mt-hero h1{margin:0 0 10px;font-size:clamp(1.75rem,4.5vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--color-text)}
+.mt-hero p{max-width:620px;margin:0 auto;color:var(--color-text-secondary);font-size:1rem;line-height:1.7}
+.mt-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.mt-narrow{max-width:720px;margin:0 auto 16px}
+.mt-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg,16px);padding:20px;margin-bottom:16px}
+.mt-grid .mt-card{margin-bottom:0}
+.mt-card h2{margin:0 0 12px;font-size:1.125rem;font-weight:700;color:var(--color-text)}
+.mt-field{margin-bottom:14px}
+.mt-field label{display:block;margin-bottom:6px;font-size:.8125rem;font-weight:650;color:var(--color-text)}
+.mt-card input:not([type=range]),.mt-card select,.mt-card textarea{display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--color-border);border-radius:var(--radius-md,10px);background:var(--color-surface);color:var(--color-text);font:inherit;font-size:.9375rem;outline:none;transition:border-color .18s}
+.mt-card input:focus,.mt-card select:focus,.mt-card textarea:focus{border-color:var(--color-primary)}
+.mt-card textarea{min-height:140px;resize:vertical}
+.mt-card input[type=range]{width:100%;accent-color:var(--color-primary)}
+.mt-help{margin:6px 0 0;font-size:.75rem;color:var(--color-text-secondary);line-height:1.5}
+.mt-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mt-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.mt-btn{min-height:42px;padding:10px 16px;border:1px solid var(--color-border);border-radius:var(--radius-md,10px);background:var(--color-surface);color:var(--color-text);font:inherit;font-size:.8125rem;font-weight:700;cursor:pointer;transition:transform .15s,opacity .15s}
+.mt-btn:hover{transform:translateY(-1px)}
+.mt-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.mt-btn-primary{background:var(--color-primary);color:var(--color-primary-text,#fff);border-color:var(--color-primary)}
+.mt-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.mt-stat{padding:14px;border-radius:var(--radius-md,10px);background:var(--color-surface-secondary);border:1px solid var(--color-border)}
+.mt-stat span{display:block;font-size:.75rem;color:var(--color-text-secondary);font-weight:600}
+.mt-stat strong{display:block;margin-top:4px;font-size:1.25rem;color:var(--color-text);font-variant-numeric:tabular-nums}
+.mt-status{min-height:20px;margin:10px 0 0;font-size:.8125rem;color:var(--color-text-secondary);line-height:1.5}
+.mt-info p{margin:0 0 12px;font-size:.9375rem;line-height:1.75;color:var(--color-text-secondary)}
+.mt-faq{border-bottom:1px solid var(--color-border)}
+.mt-faq:last-child{border-bottom:0}
+.mt-faq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;cursor:pointer;list-style:none;font-size:.9375rem;font-weight:700;color:var(--color-text)}
+.mt-faq summary::-webkit-details-marker{display:none}
+.mt-faq summary::after{content:"\25B8";color:var(--color-primary);transition:transform .2s;flex:0 0 auto}
+.mt-faq[open] summary::after{transform:rotate(90deg)}
+.mt-faq p{margin:0 0 14px;font-size:.875rem;line-height:1.7;color:var(--color-text-secondary)}
+.mt-related{margin-top:32px}
+.mt-related h2{margin:0 0 12px;font-size:.875rem;font-weight:700;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.5px}
+.mt-chips{display:flex;flex-wrap:wrap;gap:8px}
+.mt-chip{padding:7px 12px;border-radius:999px;border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-primary);text-decoration:none;font-size:.8125rem;font-weight:600}
+.mt-card .mt-out{background:var(--color-surface-secondary);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8125rem;line-height:1.6;min-height:180px}
+.mt-table{width:100%;border-collapse:collapse;font-size:.875rem}
+.mt-table th,.mt-table td{border:1px solid var(--color-border);padding:8px 10px;text-align:left;color:var(--color-text)}
+.mt-table th{background:var(--color-surface-secondary)}
+.mt-items-row{display:grid;grid-template-columns:2fr .7fr 1fr auto;gap:8px;margin-bottom:8px}
+.mt-rt-box{width:100%;min-height:220px;border:0;border-radius:var(--radius-lg,16px);font:inherit;font-size:1.25rem;font-weight:800;color:var(--color-text);background:var(--color-surface-secondary);cursor:pointer;transition:background .15s,color .15s;padding:16px}
+.mt-rt-box[data-state=wait]{background:#dc2626;color:#fff}
+.mt-rt-box[data-state=go]{background:#16a34a;color:#fff}
+@media(max-width:700px){.mt-grid,.mt-row{grid-template-columns:1fr}.mt-card{padding:16px}.mt-items-row{grid-template-columns:1fr 1fr}.mt-items-row input:first-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html.reduce-motion *,html.reduce-motion *::before,html.reduce-motion *::after{transition:none!important;animation:none!important}
+@media print{#site-header,#site-footer,.mt-crumb,.mt-hero,.mt-info,.mt-related,.mt-noprint,.mt-faq{display:none!important}.mt-card{border:0;box-shadow:none;padding:0}.mt-card input,.mt-card select{border:0;padding:4px 0}.mt-page{padding:0}}
+
+.mt-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.mt-dialog{border:0;padding:0;background:transparent;width:min(420px,92vw);max-width:92vw;color:var(--color-text)}
+.mt-dialog::backdrop{background:rgba(0,0,0,.45)}
+.mt-dialog-box{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg,16px);padding:20px}
+.mt-dialog-box h2{margin:0 0 12px;font-size:1.125rem;color:var(--color-text)}
+.mt-dialog-text{margin:0 0 10px;font-size:.9375rem;line-height:1.6;color:var(--color-text-secondary)}
+.mt-dialog-box .mt-btns{margin-top:14px}
+.mt-share-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.mt-share-grid a,.mt-share-grid .mt-btn{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--color-text);font-size:.8125rem;font-weight:700;text-align:center;min-height:42px}
+.mt-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--color-text);color:var(--color-surface);padding:10px 16px;border-radius:999px;font-size:.875rem;font-weight:600;z-index:1000;max-width:90vw;text-align:center;transition:opacity .2s,transform .2s}
+.mt-toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="mt-page">
+  <nav class="mt-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/?category=time-productivity">Time &amp; Productivity</a> / <span>Reaction Time Test</span></nav>
+  <header class="mt-hero"><span class="mt-kicker">Productivity</span><h1>How fast are your reflexes, really?</h1><p>Wait for the box to turn green, then click. Five rounds give you a fair average and your best time.</p><div class="mt-actions mt-noprint"><button class="mt-btn" id="mt-bookmark" type="button" aria-pressed="false">☆ Bookmark</button><button class="mt-btn" id="mt-copy-link" type="button">Copy link</button><button class="mt-btn" id="mt-share" type="button">Share</button></div></header>
+  <div class="mt-narrow"><section class="mt-card">
+<button id="rt-box" class="mt-rt-box" type="button" data-state="idle">Click to start</button>
+<p class="mt-help">Space or Enter works too. Red means wait, green means click. Clicking on red resets that round.</p>
+<div class="mt-stats">
+<div class="mt-stat"><span>Last</span><strong id="rt-last">-</strong></div>
+<div class="mt-stat"><span>Best</span><strong id="rt-best">-</strong></div>
+<div class="mt-stat"><span>Average</span><strong id="rt-avg">-</strong></div>
+<div class="mt-stat"><span>Rounds</span><strong id="rt-count">0 / 5</strong></div></div>
+<div class="mt-btns" style="justify-content:center"><button class="mt-btn" id="rt-reset" type="button">Reset</button></div>
+<p class="mt-status" id="rt-status" role="status" aria-live="polite" style="text-align:center"></p></section></div>
+  <section class="mt-card mt-info" aria-labelledby="about-title"><h2 id="about-title">About the Reaction Time Test</h2><p>The Reaction Time Test measures how quickly you respond to a visual signal. The box waits a random few seconds, turns green, and starts a timer. Click as soon as the colour changes and the time is recorded in milliseconds.</p><p>It is a quick check for gamers, a way to see how alert you feel, and a simple way to compare your reflexes across the day.</p></section>
+  <section class="mt-card mt-info" aria-labelledby="faq-title"><h2 id="faq-title">Common questions about Reaction Time Test</h2><details class="mt-faq"><summary>What counts as a good reaction time?</summary><p>Many people land somewhere around 200 to 300 milliseconds. Results depend on the device, the screen, and how focused you are, so treat the number as a rough guide.</p></details><details class="mt-faq"><summary>Why did it say Too early?</summary><p>You clicked while the box was red. Wait for the green signal and click once it changes.</p></details><details class="mt-faq"><summary>Why do my results change between tries?</summary><p>Reaction time naturally varies with tiredness, distraction, and device lag. Averages over five rounds are more useful than a single try.</p></details><details class="mt-faq"><summary>Can I use the keyboard?</summary><p>Yes. The box is a button, so Space or Enter works as a click.</p></details></section>
+  <section class="mt-related"><h2>Related tools in Time &amp; Productivity</h2><div class="mt-chips"><a class="mt-chip" href="/tools/stopwatch/">Stopwatch</a><a class="mt-chip" href="/tools/typing-speed-test/">Typing Speed Test</a><a class="mt-chip" href="/tools/pomodoro-timer/">Pomodoro Timer</a></div></section>
+</main>
+<div id="site-footer"></div>
+<dialog id="mt-dialog" class="mt-dialog" aria-labelledby="mt-dialog-title"><div class="mt-dialog-box"><h2 id="mt-dialog-title"></h2><div id="mt-dialog-body"></div><div class="mt-btns" style="justify-content:flex-end"><button class="mt-btn" id="mt-dialog-close" type="button">Close</button></div></div></dialog>
+<div id="mt-toast" class="mt-toast" role="status" aria-live="polite"></div>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/header.js" defer></script>
+<script src="/assets/js/footer.js" defer></script>
+<script>
+(function(){
+var URL_='https://mohaktools.com/tools/reaction-time-test/';
+var TITLE=document.title.split(' | ')[0];
+var dlg=document.getElementById('mt-dialog'), body=document.getElementById('mt-dialog-body'), dtitle=document.getElementById('mt-dialog-title');
+var toastEl=document.getElementById('mt-toast'), toastT=null, KEY='mt-bookmarks';
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},2400)}
+function openDialog(h,nodes){dtitle.textContent=h;body.textContent='';nodes.forEach(function(n){body.appendChild(n)});if(dlg.showModal){if(!dlg.open)dlg.showModal()}else dlg.setAttribute('open','')}
+function closeDialog(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}
+function para(t){var e=document.createElement('p');e.className='mt-dialog-text';e.textContent=t;return e}
+function copy(text,ok){
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();var good=false;
+    try{good=document.execCommand('copy')}catch(e){}
+    ta.remove();toast(good?ok:'Copy is blocked here. Link: '+text);
+  }
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){toast(ok)},fallback)}
+  else fallback();
+}
+function getBm(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function setBm(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+var bmBtn=document.getElementById('mt-bookmark');
+function isBm(){return getBm().some(function(b){return b.url===URL_})}
+function paintBm(){var on=isBm();bmBtn.textContent=on?'★ Bookmarked':'☆ Bookmark';bmBtn.setAttribute('aria-pressed',on?'true':'false')}
+bmBtn.addEventListener('click',function(){
+  var list=getBm();
+  if(isBm()){setBm(list.filter(function(b){return b.url!==URL_}));paintBm();toast('Removed from your bookmarks.');return}
+  list.push({name:TITLE,url:URL_,saved:new Date().toISOString()});setBm(list);paintBm();
+  openDialog('Bookmarked',[para(TITLE+' is saved in your MohakTools bookmarks on this device.'),para('To also add this page to your browser bookmarks, press Ctrl+D (Cmd+D on Mac).'),para('You have '+list.length+' saved tool'+(list.length===1?'':'s')+'.')]);
+});
+paintBm();
+document.getElementById('mt-copy-link').addEventListener('click',function(){copy(URL_,'Link copied to clipboard.')});
+document.getElementById('mt-share').addEventListener('click',function(){
+  var e=encodeURIComponent, msg=TITLE+' on MohakTools: '+URL_;
+  var opts=[
+    ['WhatsApp','https://wa.me/?text='+e(msg)],
+    ['X (Twitter)','https://twitter.com/intent/tweet?text='+e(TITLE)+'&url='+e(URL_)],
+    ['Facebook','https://www.facebook.com/sharer/sharer.php?u='+e(URL_)],
+    ['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+e(URL_)],
+    ['Telegram','https://t.me/share/url?url='+e(URL_)+'&text='+e(TITLE)],
+    ['Email','mailto:?subject='+e(TITLE)+'&body='+e(msg)]
+  ];
+  var grid=document.createElement('div');grid.className='mt-share-grid';
+  opts.forEach(function(o){var a=document.createElement('a');a.href=o[1];a.target='_blank';a.rel='noopener';a.textContent=o[0];grid.appendChild(a)});
+  var c=document.createElement('button');c.type='button';c.className='mt-btn';c.textContent='Copy link';
+  c.addEventListener('click',function(){copy(URL_,'Link copied to clipboard.');closeDialog()});
+  grid.appendChild(c);
+  var nodes=[para('Share this tool with friends or your team.'),grid];
+  if(navigator.share){
+    var n=document.createElement('button');n.type='button';n.className='mt-btn mt-btn-primary';n.style.width='100%';n.textContent='More sharing options';
+    n.addEventListener('click',function(){navigator.share({title:TITLE,text:TITLE,url:URL_}).catch(function(){})});
+    nodes.push(n);
+  }
+  openDialog('Share this tool',nodes);
+});
+document.getElementById('mt-dialog-close').addEventListener('click',closeDialog);
+dlg.addEventListener('click',function(ev){if(ev.target===dlg)closeDialog()});
+})();
+
+(function(){
+var $=function(i){return document.getElementById(i)};
+var box=$('rt-box'), ROUNDS=5, times=[], state='idle', done=false, timer=null, t0=0;
+function paint(text,st){box.textContent=text;box.dataset.state=st}
+function ms(n){return Math.round(n)+' ms'}
+function update(){
+  $('rt-count').textContent=times.length+' / '+ROUNDS;
+  $('rt-last').textContent=times.length?ms(times[times.length-1]):'-';
+  $('rt-best').textContent=times.length?ms(Math.min.apply(null,times)):'-';
+  $('rt-avg').textContent=times.length?ms(times.reduce(function(a,b){return a+b},0)/times.length):'-';
+}
+box.addEventListener('keydown',function(e){if(e.repeat)e.preventDefault()});
+box.addEventListener('click',function(){
+  if(done){times=[];done=false;update()}
+  if(state==='idle'){
+    state='wait';paint('Wait for green…','wait');$('rt-status').textContent='';
+    timer=setTimeout(function(){state='go';t0=performance.now();paint('Click now!','go')},2000+Math.random()*3000);
+  }else if(state==='wait'){
+    clearTimeout(timer);state='idle';paint('Too early! Click to try again','idle');
+    $('rt-status').textContent='You clicked before the green signal.';
+  }else if(state==='go'){
+    var t=performance.now()-t0;times.push(t);state='idle';
+    if(times.length>=ROUNDS){done=true;paint('Set complete. Click to start a new set','idle');$('rt-status').textContent='Your average over '+ROUNDS+' rounds is shown above.'}
+    else{paint(ms(t)+'. Click for the next round','idle')}
+    update();
+  }
+});
+$('rt-reset').addEventListener('click',function(){
+  clearTimeout(timer);state='idle';done=false;times=[];
+  paint('Click to start','idle');$('rt-status').textContent='';update();
+});
+update();
+})();
+</script>
+</body>
+</html>
