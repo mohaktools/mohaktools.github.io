@@ -7,163 +7,572 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261116" />
   <meta name="apple-mobile-web-app-title" content="MohakTools" />
   <link rel="manifest" href="/site.webmanifest?v=20261116" />
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#2563eb">
-<title>What&#39;s My IP | MohakTools</title>
-<meta name="description" content="See your public IP address and approximate location. Add a few details and get a clear result.">
-<meta name="keywords" content="what is my IP, my IP address, public IP lookup">
-<link rel="canonical" href="https://mohaktools.com/tools/whats-my-ip/">
-<meta property="og:title" content="What's My IP | MohakTools">
-<meta property="og:description" content="Find your public IP address and basic network information.">
-<meta property="og:url" content="https://mohaktools.com/tools/whats-my-ip/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="MohakTools">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="What's My IP | MohakTools">
-<meta name="twitter:description" content="Find your public IP address and basic network information.">
-<script src="/assets/js/tools-registry.js" defer></script>
-<style>
-.mt-panel{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg,16px);padding:20px;margin-bottom:16px}
-.mt-field{margin-bottom:14px}
-.mt-field label{display:block;font-size:13px;font-weight:600;color:var(--color-text-secondary);margin-bottom:6px;letter-spacing:.3px}
-.mt-field input[type="text"],.mt-field input[type="number"],.mt-field input[type="email"],.mt-field input[type="date"],.mt-field input[type="time"],.mt-field input[type="datetime-local"],.mt-field input[type="color"],.mt-field input[type="range"],.mt-field input[type="file"],.mt-field select,.mt-field textarea{display:block;width:100%;padding:10px 12px;border:1px solid var(--color-border);border-radius:var(--radius-md,10px);background:var(--color-surface);color:var(--color-text);font:inherit;font-size:14px;outline:none;transition:border-color .2s;box-sizing:border-box}
-.mt-field input:focus,.mt-field select:focus,.mt-field textarea:focus{border-color:var(--color-primary)}
-.mt-field textarea{resize:vertical;min-height:120px;font-family:inherit}
-.mt-output{display:block;width:100%;min-height:160px;padding:12px;border:1px solid var(--color-border);border-radius:var(--radius-md,10px);background:var(--color-surface);color:var(--color-text);font:13px/1.6 inherit;resize:vertical;box-sizing:border-box}
-.mt-button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.mt-button{padding:10px 20px;border-radius:var(--radius-md,10px);font:600 14px/1 inherit;cursor:pointer;border:none;transition:opacity .2s,transform .1s;white-space:nowrap}
-.mt-button:active{transform:scale(.97)}
-.mt-primary{background:var(--color-primary);color:var(--color-primary-text)}
-.mt-secondary{background:var(--color-surface-secondary);color:var(--color-text)}
-.mt-stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.mt-stat{background:var(--color-surface-secondary);border:1px solid var(--color-border);border-radius:var(--radius-md,10px);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
-.mt-stat span{font-size:12px;color:var(--color-text-secondary);font-weight:500}
-.mt-stat strong{font-size:20px;font-weight:700;color:var(--color-text)}
-.mt-status{font-size:13px;color:var(--color-text-secondary);min-height:20px;margin-top:8px}
-.mt-help{font-size:12px;color:var(--color-text-secondary);margin-top:8px;line-height:1.5}
-.mt-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.mt-option{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--color-text);cursor:pointer;user-select:none}
-.mt-option input{accent-color:var(--color-primary)}
-.mt-tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.mt-prose p{font-size:14px;color:var(--color-text-secondary);line-height:1.75;margin:0 0 12px}
-.mt-prose p:last-child{margin-bottom:0}
-.mt-faq{padding:14px 0;border-bottom:1px solid var(--color-border)}
-.mt-faq:first-of-type{padding-top:0}
-.mt-faq:last-of-type{padding-bottom:0;border-bottom:none}
-.mt-faq h3{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--color-text);line-height:1.5}
-.mt-faq p{margin:0;font-size:14px;color:var(--color-text-secondary);line-height:1.75}
-@media(max-width:600px){
-.mt-panel{padding:16px}
-.mt-stat-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
-.mt-stat strong{font-size:17px}
-.mt-button-row{gap:8px}
-.mt-button{flex:1 1 auto;padding:10px 12px;font-size:13px}
-.mt-prose p,.mt-faq p{font-size:13.5px}
-}
-@media(max-width:600px){.mt-tool-grid{grid-template-columns:1fr}.mt-button{padding:10px 14px;font-size:13px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#16a34a">
+  <title>What's My IP Address | MohakTools</title>
+  <meta name="description" content="See your public IP address, approximate location, ISP and timezone. Copy or share your IP in one click.">
+  <meta name="keywords" content="what is my IP, my IP address, public IP lookup, IP location">
+  <link rel="canonical" href="https://mohaktools.com/tools/whats-my-ip/">
+  <meta property="og:title" content="What's My IP Address | MohakTools">
+  <meta property="og:description" content="Find your public IP address and basic network information.">
+  <meta property="og:url" content="https://mohaktools.com/tools/whats-my-ip/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MohakTools">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="What's My IP Address | MohakTools">
+  <meta name="twitter:description" content="Find your public IP address and basic network information.">
+  <script src="/assets/js/tools-registry.js" defer></script>
   <link rel="stylesheet" href="/assets/css/global.css">
   <link rel="stylesheet" href="/assets/css/themes.css">
   <link rel="stylesheet" href="/assets/css/tool-page.css">
+  <style>
+    /* ---------- Page ---------- */
+    .wip {
+      --c-primary: var(--color-primary, #16a34a);
+      --c-primary-text: var(--color-primary-text, #ffffff);
+      --c-text: var(--color-text, #111827);
+      --c-muted: var(--color-text-secondary, #6b7280);
+      --c-surface: var(--color-surface, #ffffff);
+      --c-surface-2: var(--color-surface-secondary, #f3f4f6);
+      --c-border: var(--color-border, #e5e7eb);
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+      color: var(--c-text);
+      box-sizing: border-box;
+    }
+    .wip *, .wip *::before, .wip *::after { box-sizing: border-box; }
+
+    .wip-crumbs { font-size: 13px; color: var(--c-muted); margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .wip-crumbs a { color: var(--c-primary); text-decoration: none; }
+    .wip-crumbs a:hover { text-decoration: underline; }
+
+    .wip-head h1 { font-size: clamp(24px, 4.5vw, 34px); font-weight: 800; margin: 0 0 8px; line-height: 1.2; }
+    .wip-head p { margin: 0; color: var(--c-muted); font-size: clamp(14px, 2vw, 16px); line-height: 1.6; max-width: 640px; }
+
+    .wip-card {
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: 16px;
+      padding: clamp(16px, 3vw, 24px);
+      margin-top: 20px;
+    }
+    .wip-card h2 { font-size: 17px; font-weight: 700; margin: 0 0 14px; }
+
+    /* ---------- Hero ---------- */
+    .wip-hero { text-align: center; }
+    .wip-ip-label { font-size: 13px; font-weight: 600; color: var(--c-muted); text-transform: uppercase; letter-spacing: .06em; }
+    .wip-ip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: clamp(22px, 6vw, 40px);
+      font-weight: 700;
+      margin: 10px 0 4px;
+      word-break: break-all;
+      min-height: 1.3em;
+      transition: opacity .2s;
+    }
+    .wip-ip.loading { opacity: .35; }
+    .wip-ip-sub { font-size: 13px; color: var(--c-muted); min-height: 1.2em; }
+
+    .wip-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+    .wip-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; min-height: 42px;
+      border-radius: 10px; border: 1px solid var(--c-border);
+      background: var(--c-surface-2); color: var(--c-text);
+      font: 600 14px/1.2 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      cursor: pointer; transition: transform .1s, opacity .2s, background .2s;
+    }
+    .wip-btn:hover { background: var(--c-border); }
+    .wip-btn:active { transform: scale(.97); }
+    .wip-btn:disabled { opacity: .5; cursor: not-allowed; }
+    .wip-btn:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 2px; }
+    .wip-btn.primary { background: var(--c-primary); color: var(--c-primary-text); border-color: var(--c-primary); }
+    .wip-btn.primary:hover { opacity: .92; background: var(--c-primary); }
+
+    .wip-status { font-size: 13px; color: var(--c-muted); min-height: 20px; margin-top: 12px; text-align: center; }
+    .wip-status.error { color: #dc2626; }
+
+    /* ---------- Details ---------- */
+    .wip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .wip-stat {
+      background: var(--c-surface-2); border: 1px solid var(--c-border);
+      border-radius: 12px; padding: 14px 16px; min-width: 0;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .wip-stat-label { font-size: 12px; font-weight: 600; color: var(--c-muted); }
+    .wip-stat-value { font-size: 16px; font-weight: 700; word-break: break-word; }
+    .wip-stat-value.placeholder { color: var(--c-muted); font-weight: 500; }
+    .wip-details-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .wip-note { font-size: 12px; color: var(--c-muted); line-height: 1.5; margin: 0; }
+
+    /* ---------- Prose and FAQ ---------- */
+    .wip-prose p { font-size: 15px; color: var(--c-muted); line-height: 1.75; margin: 0 0 12px; }
+    .wip-prose p:last-child { margin-bottom: 0; }
+    .wip-faq details { border-bottom: 1px solid var(--c-border); padding: 14px 0; }
+    .wip-faq details:first-of-type { padding-top: 0; }
+    .wip-faq details:last-of-type { border-bottom: none; padding-bottom: 0; }
+    .wip-faq summary { cursor: pointer; font-weight: 700; font-size: 15px; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .wip-faq summary::-webkit-details-marker { display: none; }
+    .wip-faq summary::after { content: "+"; font-size: 20px; color: var(--c-muted); line-height: 1; flex-shrink: 0; }
+    .wip-faq details[open] summary::after { content: "−"; }
+    .wip-faq details p { margin: 10px 0 0; font-size: 14px; color: var(--c-muted); line-height: 1.75; }
+
+    /* ---------- Related chips ---------- */
+    .wip-related { display: flex; flex-wrap: wrap; gap: 8px; }
+    .wip-chip {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--c-border);
+      background: var(--c-surface-2); color: var(--c-text); text-decoration: none;
+      font-size: 13px; font-weight: 600;
+    }
+    .wip-chip:hover { border-color: var(--c-primary); color: var(--c-primary); }
+
+    /* ---------- Toast ---------- */
+    .wip-toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+      background: var(--c-primary); color: var(--c-primary-text);
+      padding: 10px 18px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none;
+      transition: opacity .25s, transform .25s; z-index: 1000;
+      max-width: calc(100% - 32px); text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    }
+    .wip-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ---------- Bookmark dialog ----------
+       Uses the site's own color variables (set on :root by themes.css),
+       so it follows the site's accent and light/dark theme automatically.
+       The fallbacks only apply if those variables are missing. */
+    .wip-dialog {
+      --d-primary: var(--color-primary, #16a34a);
+      --d-primary-text: var(--color-primary-text, #ffffff);
+      --d-surface: var(--color-surface, #ffffff);
+      --d-surface-2: var(--color-surface-secondary, #f4f6f5);
+      --d-border: var(--color-border, #e2e8e4);
+      --d-text: var(--color-text, #111827);
+      --d-muted: var(--color-text-secondary, #6b7280);
+
+      width: min(460px, calc(100% - 32px));
+      max-width: 460px;
+      padding: 0;
+      border: 1px solid var(--d-border);
+      border-radius: 20px;
+      background: var(--d-surface);
+      color: var(--d-text);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+      overflow: hidden;
+    }
+    .wip-dialog[open] { animation: wipPop .22s ease-out; }
+    @keyframes wipPop {
+      from { opacity: 0; transform: translateY(8px) scale(.98); }
+      to   { opacity: 1; transform: none; }
+    }
+    .wip-dialog::backdrop { background: rgba(0, 0, 0, .55); backdrop-filter: blur(2px); }
+
+    .wip-dialog-head {
+      display: flex; align-items: center; gap: 12px;
+      padding: 18px 20px;
+      background: var(--d-primary);
+      color: var(--d-primary-text);
+    }
+    .wip-dialog-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .18);
+    }
+    .wip-dialog-icon svg { width: 22px; height: 22px; }
+    .wip-dialog-title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.25; flex: 1; }
+    .wip-dialog-close {
+      width: 34px; height: 34px; flex-shrink: 0;
+      border: none; border-radius: 10px; cursor: pointer;
+      background: rgba(255, 255, 255, .18); color: inherit;
+      font-size: 20px; line-height: 1;
+      display: grid; place-items: center;
+    }
+    .wip-dialog-close:hover { background: rgba(255, 255, 255, .3); }
+    .wip-dialog-close:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+
+    .wip-dialog-body { padding: 20px; }
+    .wip-dialog-body > p { margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: var(--d-muted); }
+
+    .wip-tip {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: var(--d-surface-2);
+      border: 1px solid var(--d-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 0 0 10px;
+    }
+    .wip-tip.current { border-color: var(--d-primary); box-shadow: inset 3px 0 0 var(--d-primary); }
+    .wip-tip-num {
+      width: 26px; height: 26px; flex-shrink: 0;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--d-primary); color: var(--d-primary-text);
+      font-size: 13px; font-weight: 700;
+    }
+    .wip-tip-text { min-width: 0; }
+    .wip-tip-text strong { display: block; font-size: 14px; margin: 0 0 3px; color: var(--d-text); }
+    .wip-tip-text span { display: block; font-size: 13px; line-height: 1.5; color: var(--d-muted); }
+
+    .wip-dialog kbd {
+      font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--d-surface);
+      color: var(--d-text);
+      border: 1px solid var(--d-border);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      padding: 1px 6px;
+    }
+
+    .wip-dialog-actions {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: flex-end;
+      margin-top: 18px;
+    }
+    .wip-dialog .wip-btn {
+      background: var(--d-surface-2);
+      color: var(--d-text);
+      border-color: var(--d-border);
+    }
+    .wip-dialog .wip-btn:hover { background: var(--d-border); }
+    .wip-dialog .wip-btn.primary {
+      background: var(--d-primary);
+      color: var(--d-primary-text);
+      border-color: var(--d-primary);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 720px) {
+      .wip-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 420px) {
+      .wip-grid { grid-template-columns: 1fr; }
+      .wip-actions .wip-btn { flex: 1 1 calc(50% - 10px); }
+      .wip-dialog-actions .wip-btn { flex: 1 1 100%; }
+      .wip-dialog-body { padding: 16px; }
+      .wip-dialog-head { padding: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wip *, .wip-toast, .wip-dialog[open] { transition: none !important; animation: none !important; }
+    }
+  </style>
 </head>
 <body>
 <div id="site-header"></div>
 
-<main class="tool-main" style="max-width:860px;margin:0 auto;padding:20px 16px 48px">
-  <nav aria-label="Breadcrumb" style="font-size:13px;color:var(--color-text-secondary);margin-bottom:16px">
-    <a href="/" style="color:var(--color-primary);text-decoration:none">Home</a>
-    <span style="margin:0 6px">/</span>
-    <a href="/tools/?category=everyday-utilities" style="color:var(--color-primary);text-decoration:none">Everyday Utilities</a>
-    <span style="margin:0 6px">/</span>
-    <span>What's My IP</span>
+<main class="wip">
+  <nav class="wip-crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <a href="/tools/?category=everyday-utilities">Everyday Utilities</a><span aria-hidden="true">/</span>
+    <span aria-current="page">What's My IP</span>
   </nav>
 
-  <header style="margin-bottom:24px">
-    <h1 style="font-size:clamp(22px,4vw,32px);font-weight:800;color:var(--color-text);margin:0 0 8px">What's My IP</h1>
-    <p style="font-size:15px;color:var(--color-text-secondary);line-height:1.6;max-width:640px;margin:0">Find your public IP address and basic network information.</p>
+  <header class="wip-head">
+    <h1>What's My IP Address</h1>
+    <p>See the public IP your connection shows to the internet, along with its approximate location and network provider.</p>
   </header>
 
-  <div class="mt-tool-grid">
-    
-<section class="mt-panel"><h2 id="tool-input-heading">IP Lookup</h2>
-<div class="mt-button-row"><button class="mt-button mt-primary" id="calc">Find My IP</button></div>
-<p class="mt-status" id="mt-status" role="status" aria-live="polite"></p></section>
-<section class="mt-panel"><h2>Your Network Info</h2>
-<div class="mt-stat-grid">
-<div class="mt-stat"><span>Public IP Address</span><strong id="ip" style="font-family:monospace;font-size:20px">—</strong></div>
-<div class="mt-stat"><span>City</span><strong id="city">—</strong></div>
-<div class="mt-stat"><span>Region</span><strong id="region">—</strong></div>
-<div class="mt-stat"><span>Country</span><strong id="country">—</strong></div>
-<div class="mt-stat"><span>ISP / Organisation</span><strong id="isp">—</strong></div>
-<div class="mt-stat"><span>Timezone</span><strong id="tz">—</strong></div>
-</div>
-<p class="mt-help">Uses ipapi.co — free tier. Data is approximate and publicly available for any IP address.</p></section>
-  </div>
+  <section class="wip-card wip-hero" aria-labelledby="ip-heading">
+    <h2 id="ip-heading" class="wip-ip-label">Your public IP address</h2>
+    <div class="wip-ip loading" id="ip" aria-live="polite">Detecting…</div>
+    <div class="wip-ip-sub" id="ip-sub"></div>
 
-  <section class="mt-panel" style="margin-top:16px">
-    <h2 style="font-size:18px;font-weight:700;color:var(--color-text);margin:0 0 12px">About the What's My IP</h2>
-    <div class="mt-prose">
-      <p>What's My IP shows the public IP address your connection appears as, along with the city, region, country and network operator that address is registered to.</p>
-      <p>The address you see here is the one the internet sees, which is usually your router's or your mobile carrier's, not your device's. Local addresses in the 192.168.x.x or 10.x.x.x ranges are private and never leave your network.</p>
-      <p>The location shown is approximate. It comes from a database that maps address blocks to regions, so it can be the city where your ISP's equipment sits rather than where you are. A VPN or proxy changes the answer entirely, which is exactly why people use one.</p>
+    <div class="wip-actions">
+      <button class="wip-btn primary" id="copy-ip" disabled>Copy IP</button>
+      <button class="wip-btn" id="refresh">Refresh</button>
+      <button class="wip-btn" id="share">Share tool</button>
+      <button class="wip-btn" id="copy-link">Copy link</button>
+      <button class="wip-btn" id="bookmark-open">Bookmark</button>
+    </div>
+    <p class="wip-status" id="status" role="status"></p>
+  </section>
+
+  <section class="wip-card" aria-labelledby="details-heading">
+    <h2 id="details-heading">Network details</h2>
+    <div class="wip-grid">
+      <div class="wip-stat"><span class="wip-stat-label">City</span><span class="wip-stat-value placeholder" id="city">—</span></div>
+      <div class="wip-stat"><span class="wip-stat-label">Region</span><span class="wip-stat-value placeholder" id="region">—</span></div>
+      <div class="wip-stat"><span class="wip-stat-label">Country</span><span class="wip-stat-value placeholder" id="country">—</span></div>
+      <div class="wip-stat"><span class="wip-stat-label">ISP / Organisation</span><span class="wip-stat-value placeholder" id="isp">—</span></div>
+      <div class="wip-stat"><span class="wip-stat-label">Timezone</span><span class="wip-stat-value placeholder" id="tz">—</span></div>
+      <div class="wip-stat"><span class="wip-stat-label">IP version</span><span class="wip-stat-value placeholder" id="ver">—</span></div>
+    </div>
+    <div class="wip-details-foot">
+      <p class="wip-note">Location is approximate. It is based on public IP registry data, not your exact address.</p>
+      <button class="wip-btn" id="copy-details" disabled>Copy details</button>
     </div>
   </section>
 
-  <section class="mt-panel" style="margin-top:16px">
-    <h2 style="font-size:18px;font-weight:700;color:var(--color-text);margin:0 0 12px">Common questions about What&#39;s My IP</h2>
-    <div class="mt-faq">
-      <h3>What is a public IP address?</h3>
-      <p>The address your connection uses on the internet, assigned by your ISP. It is different from the private address inside your home network.</p>
-    </div>
-    <div class="mt-faq">
-      <h3>Why is the location wrong?</h3>
-      <p>IP geolocation maps address blocks to regions. It is often the ISP's city, not yours, and can be wrong by a wide margin.</p>
-    </div>
-    <div class="mt-faq">
-      <h3>Does this show my device's local IP?</h3>
-      <p>No. Only the public address the outside world sees.</p>
-    </div>
-    <div class="mt-faq">
-      <h3>Will a VPN change the result?</h3>
-      <p>Yes. With a VPN the address shown belongs to the VPN provider, not your ISP.</p>
-    </div>
-    <div class="mt-faq">
-      <h3>Who provides the data?</h3>
-      <p>A third-party IP lookup service, so the request is sent to that service.</p>
-    </div>
-    <div class="mt-faq">
-      <h3>Is my IP a secret?</h3>
-      <p>No. Every site you visit sees it. It does, however, reveal your approximate location and ISP.</p>
+  <section class="wip-card" aria-labelledby="about-heading">
+    <h2 id="about-heading">About What's My IP</h2>
+    <div class="wip-prose">
+      <p>This tool shows the public IP address your connection uses on the internet, along with the city, region, country and network operator that address is registered to.</p>
+      <p>That address is usually your router's or mobile carrier's, not your device's. Private addresses such as 192.168.x.x or 10.x.x.x stay inside your local network and are never shown here.</p>
+      <p>Location is approximate. It comes from a database that maps address blocks to regions, so it may show the city where your provider's equipment sits. A VPN or proxy changes the result, because the address then belongs to that service.</p>
     </div>
   </section>
 
-  <section style="margin-top:32px">
-    <h2 style="font-size:14px;font-weight:700;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">Related Tools in Everyday Utilities</h2>
-    <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/password-generator/" class="mt-related-chip">Password Generator</a><a href="/tools/qr-code-generator/" class="mt-related-chip">QR Code Generator</a><a href="/tools/random-number-generator/" class="mt-related-chip">Random Number Generator</a></div>
+  <section class="wip-card" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently asked questions</h2>
+    <div class="wip-faq">
+      <details>
+        <summary>What is a public IP address?</summary>
+        <p>It is the address your connection uses on the internet, assigned by your internet provider. It is different from the private address on your home network.</p>
+      </details>
+      <details>
+        <summary>Why is the location wrong?</summary>
+        <p>IP location maps address blocks to regions. It often shows your provider's city rather than yours, and it can be off by a wide margin.</p>
+      </details>
+      <details>
+        <summary>Does this show my device's local IP?</summary>
+        <p>No. It shows only the public address that websites see.</p>
+      </details>
+      <details>
+        <summary>Will a VPN change the result?</summary>
+        <p>Yes. With a VPN, the address shown belongs to the VPN provider rather than your internet provider.</p>
+      </details>
+      <details>
+        <summary>Who provides the lookup data?</summary>
+        <p>A third-party service, ipapi.co. Your browser sends a request to it when you open this page or press Refresh.</p>
+      </details>
+      <details>
+        <summary>Is my IP address private?</summary>
+        <p>Not entirely. Every site you visit can see it, and it reveals an approximate location and your provider. Use the Share and Copy buttons only with people you trust.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wip-card" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related tools in Everyday Utilities</h2>
+    <div class="wip-related">
+      <a class="wip-chip" href="/tools/password-generator/">Password Generator</a>
+      <a class="wip-chip" href="/tools/qr-code-generator/">QR Code Generator</a>
+      <a class="wip-chip" href="/tools/random-number-generator/">Random Number Generator</a>
+    </div>
   </section>
 </main>
 
 <div id="site-footer"></div>
 
-  <script src="/assets/js/theme.js" defer></script>
+<div class="wip-toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="wip-dialog" id="bm-dialog" aria-labelledby="bm-title">
+  <div class="wip-dialog-head">
+    <span class="wip-dialog-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>
+      </svg>
+    </span>
+    <h2 class="wip-dialog-title" id="bm-title">Bookmark this tool</h2>
+    <button class="wip-dialog-close" id="bm-x" aria-label="Close">×</button>
+  </div>
+
+  <div class="wip-dialog-body">
+    <p>Save What's My IP so you can check your connection again in one click.</p>
+
+    <div class="wip-tip" id="tip-desktop">
+      <span class="wip-tip-num" aria-hidden="true">1</span>
+      <div class="wip-tip-text">
+        <strong>On a computer</strong>
+        <span>Press <kbd id="kbd">Ctrl+D</kbd> (Windows, Linux) or <kbd>⌘ D</kbd> (Mac).</span>
+      </div>
+    </div>
+    <div class="wip-tip" id="tip-mobile">
+      <span class="wip-tip-num" aria-hidden="true">2</span>
+      <div class="wip-tip-text">
+        <strong>On a phone or tablet</strong>
+        <span>Tap your browser's share or menu button, then choose <em>Add to Home Screen</em> or <em>Bookmark</em>.</span>
+      </div>
+    </div>
+
+    <div class="wip-dialog-actions">
+      <button class="wip-btn" id="bm-copy">Copy page link</button>
+      <button class="wip-btn" id="bm-later">Maybe later</button>
+      <button class="wip-btn primary" id="bm-never">Don't show again</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="/assets/js/theme.js" defer></script>
 <script src="/assets/js/header.js" defer></script>
 <script src="/assets/js/footer.js" defer></script>
 <script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const PAGE_URL = "https://mohaktools.com/tools/whats-my-ip/";
+  const DISMISS_KEY = "wip-bookmark-dismissed";
+  let info = null;
 
-document.getElementById("calc").onclick=async()=>{
-  document.getElementById("mt-status").textContent="Fetching…";
-  try{
-    const r=await fetch("https://ipapi.co/json/");const d=await r.json();
-    document.getElementById("ip").textContent=d.ip||"—";
-    document.getElementById("city").textContent=d.city||"—";
-    document.getElementById("region").textContent=d.region||"—";
-    document.getElementById("country").textContent=(d.country_name||"—")+" "+(d.country_code||"");
-    document.getElementById("isp").textContent=d.org||d.as||"—";
-    document.getElementById("tz").textContent=d.timezone||"—";
-    document.getElementById("mt-status").textContent="";
-  }catch(e){document.getElementById("mt-status").textContent="Lookup failed: "+e.message;}
-};
+  // ---------- helpers ----------
+  function toast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove("show"), 2000);
+  }
+
+  function setStatus(msg, isError) {
+    const s = $("status");
+    s.textContent = msg || "";
+    s.classList.toggle("error", !!isError);
+  }
+
+  function setField(id, value) {
+    const el = $(id);
+    el.textContent = value || "—";
+    el.classList.toggle("placeholder", !value);
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  async function copyText(text, successMsg) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else if (!fallbackCopy(text)) {
+        throw new Error("copy failed");
+      }
+      toast(successMsg);
+    } catch (e) {
+      toast("Could not copy. Select the text and copy it manually.");
+    }
+  }
+
+  function detailsText() {
+    if (!info) return "";
+    return [
+      "Public IP: " + (info.ip || "—"),
+      "City: " + (info.city || "—"),
+      "Region: " + (info.region || "—"),
+      "Country: " + (info.country_name || "—"),
+      "ISP: " + (info.org || info.asn || "—"),
+      "Timezone: " + (info.timezone || "—"),
+      "Checked with: " + PAGE_URL
+    ].join("\n");
+  }
+
+  // ---------- lookup ----------
+  async function lookup() {
+    const btn = $("refresh");
+    const ip = $("ip");
+    btn.disabled = true;
+    ip.classList.add("loading");
+    ip.textContent = "Detecting…";
+    $("ip-sub").textContent = "";
+    setStatus("Fetching your details…");
+
+    try {
+      const res = await fetch("https://ipapi.co/json/", { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const d = await res.json();
+      if (d.error) throw new Error(d.reason || "lookup error");
+
+      info = d;
+      ip.textContent = d.ip || "Unavailable";
+      $("ip-sub").textContent = [d.city, d.country_name].filter(Boolean).join(", ");
+      setField("city", d.city);
+      setField("region", d.region);
+      setField("country", d.country_name ? d.country_name + (d.country_code ? " (" + d.country_code + ")" : "") : "");
+      setField("isp", d.org || d.asn);
+      setField("tz", d.timezone);
+      setField("ver", d.version);
+
+      $("copy-ip").disabled = !d.ip;
+      $("copy-details").disabled = false;
+      setStatus("");
+      maybeShowBookmarkPrompt();
+    } catch (e) {
+      ip.textContent = "Lookup failed";
+      setStatus("Could not load your details (" + e.message + "). Check your connection and try Refresh.", true);
+      $("copy-ip").disabled = true;
+    } finally {
+      ip.classList.remove("loading");
+      btn.disabled = false;
+    }
+  }
+
+  // ---------- actions ----------
+  $("refresh").addEventListener("click", lookup);
+
+  $("copy-ip").addEventListener("click", () => {
+    if (info && info.ip) copyText(info.ip, "IP address copied");
+  });
+
+  $("copy-details").addEventListener("click", () => {
+    if (info) copyText(detailsText(), "Details copied");
+  });
+
+  $("copy-link").addEventListener("click", () => copyText(PAGE_URL, "Page link copied"));
+
+  // Shares the tool page only, never your IP, unless you copy it yourself.
+  $("share").addEventListener("click", async () => {
+    const data = {
+      title: "What's My IP | MohakTools",
+      text: "Check your public IP address and approximate location with MohakTools.",
+      url: PAGE_URL
+    };
+    if (navigator.share) {
+      try { await navigator.share(data); }
+      catch (e) { if (e.name !== "AbortError") copyText(PAGE_URL, "Link copied instead"); }
+    } else {
+      copyText(PAGE_URL, "Link copied. Paste it to share.");
+    }
+  });
+
+  // ---------- bookmark dialog ----------
+  const dialog = $("bm-dialog");
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  const isMac = /Mac/i.test(navigator.platform || navigator.userAgent);
+  $("kbd").textContent = isMac ? "⌘ D" : "Ctrl+D";
+  $("tip-desktop").classList.toggle("current", !isMobile);
+  $("tip-mobile").classList.toggle("current", isMobile);
+
+  function openBookmark() {
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+  }
+  function closeBookmark() {
+    if (typeof dialog.close === "function") dialog.close();
+    else dialog.removeAttribute("open");
+  }
+  function dismissedForever() {
+    try { return localStorage.getItem(DISMISS_KEY) === "1"; } catch (e) { return false; }
+  }
+  function rememberDismiss() {
+    try { localStorage.setItem(DISMISS_KEY, "1"); } catch (e) {}
+  }
+
+  function maybeShowBookmarkPrompt() {
+    if (dismissedForever()) return;
+    setTimeout(() => { if (!dialog.open) openBookmark(); }, 1500);
+  }
+
+  $("bookmark-open").addEventListener("click", openBookmark);
+  $("bm-x").addEventListener("click", closeBookmark);
+  $("bm-later").addEventListener("click", closeBookmark);
+  $("bm-never").addEventListener("click", () => { rememberDismiss(); closeBookmark(); });
+  $("bm-copy").addEventListener("click", () => copyText(PAGE_URL, "Page link copied. Paste it into your bookmarks."));
+  dialog.addEventListener("click", e => { if (e.target === dialog) closeBookmark(); });
+
+  // Start the lookup as soon as the page loads.
+  lookup();
+})();
 </script>
 </body>
 </html>
