@@ -18,7 +18,9 @@
     revealTimer = window.setTimeout(showPrompt, 18000);
   };
 
-  function showPrompt() {
+    function showPrompt() {
+    if (!/^\/tools\/[^\/]+\/?$/.test(location.pathname)) return;
+    if (window.MohakSettings && MohakSettings.get("bookmarkReminders") === false) return;
     if (shown || !desktop.matches || !document.body) return;
     shown = true;
 
@@ -65,7 +67,7 @@
     const tip = shadow.querySelector(".tip");
     help.addEventListener("click", () => {
       const opening = tip.hidden;
-      const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+     const isMac = /Mac/.test(navigator.platform || navigator.userAgent) && !/iPhone|iPad|iPod/.test(navigator.userAgent);
       tip.innerHTML = `Press <kbd>${isMac ? "⌘" : "Ctrl"}</kbd> + <kbd>D</kbd>, then confirm the bookmark in your browser.`;
       tip.hidden = !opening;
       help.setAttribute("aria-expanded", String(opening));

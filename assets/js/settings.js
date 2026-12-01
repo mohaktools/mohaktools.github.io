@@ -1,899 +1,676 @@
 /* =========================================================
-   MOHAKTOOLS SETTINGS
-   File: assets/js/settings.js
+   MohakTools: shared settings
+   File: /assets/js/settings.js
 
-   Features:
-   - Shared theme preference: system / light / dark
-   - Accent color customization
-   - Font size preference
-   - Reduced motion preference
-   - Persistent settings using localStorage
-   - Reset settings to defaults
-
-   Requires:
-   - assets/js/theme.js
-   - A settings page containing <div id="settings-app"></div>
+   Loaded by header.js on every page.
+   - Header "Settings" link opens a panel:
+       desktop: side panel from the right
+       mobile:  full-screen cover
+   - /settings/ shows the same controls as a full page
+   - Saved in this browser under one key
    ========================================================= */
-
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "mohaktools-settings";
+  if (window.MohakSettings) return;
 
-  const DEFAULT_SETTINGS = {
-    accentColor: "#0b6f83",
-    fontSize: "medium",
-    reducedMotion: false,
+  const KEY = "mohaktools-settings";
+  const THEME_KEY = "mohaktools-theme";
+  const DEFAULTS = {
+    accent: null,          // null = the site's own colour
+    textSize: "medium",    // "small" | "medium" | "large"
+    reduceMotion: false,
+    bookmarkReminders: true
   };
+  const THEMES = ["system", "light", "dark"];
+  const TEXT_SIZES = { small: "14px", medium: "", large: "18px" };
+  const ACCENTS = ["#2563eb", "#0891b2", "#16a34a", "#0d9488", "#ea580c", "#dc2626", "#db2777", "#9333ea"];
+  const root = document.documentElement;
 
-  const ACCENT_PRESETS = [
-    { name: "Mohak Green", value: "#0b6f83" },
-    { name: "Blue", value: "#2563eb" },
-    { name: "Cyan", value: "#0891b2" },
-    { name: "Green", value: "#16a34a" },
-    { name: "Teal", value: "#0d9488" },
-    { name: "Orange", value: "#ea580c" },
-    { name: "Red", value: "#dc2626" },
-    { name: "Pink", value: "#db2777" },
-    { name: "Purple", value: "#9333ea" }
-  ];
+  let settings = readSettings();
+  let panel = null;
+  let lastFocus = null;
+  let statusTimer = null;
 
-  let settings = loadSettings();
-  const originalFontStyles = new WeakMap();
-  let activeFontScale = 1;
-
-  function cloneDefaults() {
-    return JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
-  }
-
-  function loadSettings() {
+  /* ---------- storage ---------- */
+  function readSettings() {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-
-      if (!saved) {
-        return cloneDefaults();
-      }
-
-      const parsed = JSON.parse(saved);
-      const defaults = cloneDefaults();
-
-      if (["#4f46e5", "#146b5d"].includes(parsed.accentColor)) {
-        parsed.accentColor = defaults.accentColor;
-      }
-
-      return {
-        ...defaults,
-        ...parsed,
-      };
-    } catch (error) {
-      console.warn("MohakTools: Could not load settings.", error);
-      return cloneDefaults();
+      return Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(KEY) || "{}"));
+    } catch (e) {
+      return Object.assign({}, DEFAULTS);
     }
   }
 
-  function saveSettings() {
+  function persist() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-      return true;
-    } catch (error) {
-      console.warn("MohakTools: Could not save settings.", error);
-      showToast("Settings could not be saved in this browser.");
-      return false;
+      localStorage.setItem(KEY, JSON.stringify(settings));
+    } catch (e) {
+      status("Could not save in this browser.");
     }
   }
 
-  function isValidColor(value) {
-    return typeof value === "string" &&
-      /^#[0-9a-fA-F]{6}$/.test(value);
-  }
-
-  function applySettings() {
-    const root = document.documentElement;
-
-    /* Accent color */
-    const accent = isValidColor(settings.accentColor)
-      ? settings.accentColor
-      : DEFAULT_SETTINGS.accentColor;
-    const isDarkTheme = root.dataset.theme === "dark";
-    const displayAccent = isDarkTheme && accent === DEFAULT_SETTINGS.accentColor
-      ? "#5cc6e2"
-      : accent;
-
-    root.style.setProperty("--mt-accent", displayAccent);
-    root.style.setProperty("--accent-color", displayAccent);
-    root.style.setProperty("--color-primary", displayAccent);
-    if (isDarkTheme && accent === DEFAULT_SETTINGS.accentColor) {
-      root.style.setProperty("--color-primary-text", "#05303d");
-    } else {
-      root.style.removeProperty("--color-primary-text");
-    }
-
-    /* Font size */
-    const fontScales = { small: 0.875, medium: 1, large: 1.125 };
-    activeFontScale = fontScales[settings.fontSize] || 1;
-    root.style.setProperty("--mt-font-scale", String(activeFontScale));
-    applyGlobalFontScale(document.body, false);
-
-    root.dataset.fontSize = settings.fontSize;
-
-    /* Reduced motion */
-    root.dataset.reducedMotion = String(settings.reducedMotion);
-
-    let motionStyle = document.getElementById("mt-settings-motion-style");
-
-    if (!motionStyle) {
-      motionStyle = document.createElement("style");
-      motionStyle.id = "mt-settings-motion-style";
-      document.head.appendChild(motionStyle);
-    }
-
-    motionStyle.textContent = settings.reducedMotion
-      ? `
-        *,
-        *::before,
-        *::after {
-          scroll-behavior: auto !important;
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.01ms !important;
-        }
-      `
-      : "";
-
-    /* Apply theme using the shared theme controller */
-    const savedTheme = getThemePreference();
-
-    if (window.MohakTheme && typeof window.MohakTheme.set === "function") {
-      window.MohakTheme.set(savedTheme);
-    }
-
-    window.dispatchEvent(
-      new CustomEvent("mohaktools:settings-changed", {
-        detail: getSettings()
-      })
-    );
-  }
-
-  function applyGlobalFontScale(container, isNewContent) {
-    if (!container) return;
-    const elements = [];
-    if (container.nodeType === Node.ELEMENT_NODE) elements.push(container);
-    if (container.querySelectorAll) elements.push(...container.querySelectorAll("*"));
-
-    elements.forEach(element => {
-      if (!originalFontStyles.has(element)) {
-        const computedSize = getComputedStyle(element).fontSize;
-        const inlineSize = element.style.getPropertyValue("font-size");
-        const inlinePriority = element.style.getPropertyPriority("font-size");
-        let baseSize = parseFloat(computedSize) || 16;
-
-        if (isNewContent && activeFontScale !== 1) {
-          const parent = element.parentElement;
-          const parentSize = parent ? parseFloat(getComputedStyle(parent).fontSize) : 0;
-          const parentBase = parent && originalFontStyles.get(parent)?.baseSize;
-          if (parentBase && Math.abs(baseSize - parentSize) < 0.25) {
-            baseSize = parentBase;
-          }
-        }
-        originalFontStyles.set(element, { baseSize, inlineSize, inlinePriority });
-      }
-
-      const original = originalFontStyles.get(element);
-      if (activeFontScale === 1) {
-        if (original.inlineSize) {
-          element.style.setProperty("font-size", original.inlineSize, original.inlinePriority);
-        } else {
-          element.style.removeProperty("font-size");
-        }
-      } else {
-        element.style.setProperty("font-size", `${original.baseSize * activeFontScale}px`, "important");
-      }
-    });
-  }
-
-  const fontScaleObserver = new MutationObserver(records => {
-    records.forEach(record => record.addedNodes.forEach(node => {
-      if (node.nodeType === Node.ELEMENT_NODE) applyGlobalFontScale(node, true);
-    }));
-  });
-  fontScaleObserver.observe(document.documentElement, { childList: true, subtree: true });
-
-  function getThemePreference() {
-    if (window.MohakTheme && typeof window.MohakTheme.get === "function") {
-      return window.MohakTheme.get();
-    }
-
+  /* ---------- theme (uses MohakTheme when theme.js provides it) ---------- */
+  function getTheme() {
     try {
-      return localStorage.getItem("mohaktools-theme") || "system";
-    } catch (error) {
+      if (window.MohakTheme && typeof window.MohakTheme.get === "function") {
+        return window.MohakTheme.get() || "system";
+      }
+      return localStorage.getItem(THEME_KEY) || "system";
+    } catch (e) {
       return "system";
     }
   }
 
-  function updateSetting(key, value) {
-    if (key === "accentColor" && !isValidColor(value)) {
+  function setTheme(value) {
+    if (!THEMES.includes(value)) return;
+
+    if (window.MohakTheme && typeof window.MohakTheme.set === "function") {
+      window.MohakTheme.set(value);
       return;
     }
 
-    if (key === "fontSize" && !["small", "medium", "large"].includes(value)) {
-      return;
-    }
+    try { localStorage.setItem(THEME_KEY, value); } catch (e) {}
+    if (value === "system") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", value);
+  }
 
-    if (key === "reducedMotion") {
-      settings.reducedMotion = Boolean(value);
+  /* ---------- helpers ---------- */
+  function isHex(value) {
+    return typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value);
+  }
+
+  // Dark text on light accents, white text on dark accents
+  function readableText(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    const r = (n >> 16) & 255;
+    const g = (n >> 8) & 255;
+    const b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#111827" : "#ffffff";
+  }
+
+  function status(message) {
+    document.querySelectorAll(".mt-s-status").forEach(el => { el.textContent = message; });
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => {
+      document.querySelectorAll(".mt-s-status").forEach(el => { el.textContent = ""; });
+    }, 1800);
+  }
+
+  /* ---------- apply to the page ---------- */
+  function applyAccent() {
+    if (isHex(settings.accent)) {
+      root.style.setProperty("--color-primary", settings.accent);
+      root.style.setProperty("--color-primary-text", readableText(settings.accent));
     } else {
-      settings[key] = value;
+      root.style.removeProperty("--color-primary");
+      root.style.removeProperty("--color-primary-text");
     }
-
-    saveSettings();
-    applySettings();
   }
 
-  function resetSettings() {
-    settings = cloneDefaults();
-
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-    } catch (error) {
-      console.warn("MohakTools: Could not clear saved settings.", error);
-    }
-
-    if (window.MohakTheme && typeof window.MohakTheme.reset === "function") {
-      window.MohakTheme.reset();
-    } else {
-      try {
-        localStorage.removeItem("mohaktools-theme");
-      } catch (error) {
-        /* Storage may be unavailable. */
-      }
-    }
-
-    saveSettings();
-    applySettings();
-    renderSettings();
-    showToast("Settings restored to defaults.");
+  function applyTextSize() {
+    root.style.fontSize = TEXT_SIZES[settings.textSize] || "";
   }
 
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, function (character) {
-      return {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      }[character];
-    });
+  function applyMotion() {
+    root.dataset.reducedMotion = String(!!settings.reduceMotion);
   }
 
-  function getSettingsStyles() {
+  function applyAll() {
+    applyAccent();
+    applyTextSize();
+    applyMotion();
+    syncUI();
+    document.dispatchEvent(new CustomEvent("mohaktools:settings-changed", { detail: publicState() }));
+  }
+
+  /* ---------- styles ---------- */
+  const STYLE = `
+    html[data-reduced-motion="true"] *,
+    html[data-reduced-motion="true"] *::before,
+    html[data-reduced-motion="true"] *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+
+    /* Panel (desktop: side panel, mobile: full screen) */
+    .mt-sp { position: fixed; inset: 0; z-index: 10000; }
+    .mt-sp-scrim {
+      position: absolute; inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      opacity: 0; transition: opacity 0.2s ease;
+    }
+    .mt-sp-panel {
+      position: absolute; top: 0; right: 0; bottom: 0;
+      width: min(400px, 100%);
+      display: flex; flex-direction: column;
+      background: var(--color-surface, #ffffff);
+      color: var(--color-text, #111827);
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.25);
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+    }
+    .mt-sp.open .mt-sp-scrim { opacity: 1; }
+    .mt-sp.open .mt-sp-panel { transform: none; }
+    body.mt-sp-lock { overflow: hidden; }
+
+    .mt-sp-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px 20px;
+      padding-top: calc(16px + env(safe-area-inset-top, 0px));
+      background: var(--color-primary, #16a34a);
+      color: var(--color-primary-text, #ffffff);
+      flex-shrink: 0;
+    }
+    .mt-sp-head h2 { margin: 0; font-size: 18px; font-weight: 700; }
+    .mt-sp-x {
+      width: 36px; height: 36px;
+      border: 0; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      color: inherit; font-size: 22px; line-height: 1;
+      cursor: pointer;
+    }
+    .mt-sp-x:hover { background: rgba(255, 255, 255, 0.3); }
+    .mt-sp-body {
+      flex: 1; overflow-y: auto;
+      padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Settings controls (shared by the panel and the page) */
+    .mt-s { color: var(--color-text, #111827); }
+    .mt-s *, .mt-s *::before, .mt-s *::after { box-sizing: border-box; }
+    .mt-s button:focus-visible,
+    .mt-s input:focus-visible + span,
+    .mt-sp-x:focus-visible {
+      outline: 3px solid var(--color-primary, #16a34a);
+      outline-offset: 2px;
+    }
+
+    .mt-s-card {
+      background: var(--color-surface-secondary, #f4f6f5);
+      border: 1px solid var(--color-border, #e2e8e4);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .mt-s-card h3 {
+      margin: 0 0 12px;
+      font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--color-text-secondary, #6b7280);
+    }
+    .mt-s-text strong { display: block; font-size: 14px; font-weight: 700; }
+    .mt-s-text small {
+      display: block; margin-top: 2px;
+      font-size: 13px; line-height: 1.5;
+      color: var(--color-text-secondary, #6b7280);
+    }
+    .mt-s-gap { margin-top: 18px; }
+
+    .mt-s-seg {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      margin-top: 10px; padding: 4px;
+      background: var(--color-surface, #ffffff);
+      border: 1px solid var(--color-border, #e2e8e4);
+      border-radius: 12px;
+    }
+    .mt-s-seg button {
+      padding: 9px 6px; border: 0; border-radius: 9px;
+      background: transparent;
+      color: var(--color-text-secondary, #6b7280);
+      font-family: inherit; font-size: 14px; font-weight: 600;
+      cursor: pointer;
+    }
+    .mt-s-seg button:hover { color: var(--color-text, #111827); }
+    .mt-s-seg button[aria-pressed="true"] {
+      background: var(--color-primary, #16a34a);
+      color: var(--color-primary-text, #ffffff);
+    }
+
+    .mt-s-swatches {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      margin-top: 12px;
+    }
+    .mt-s-swatch {
+      width: 32px; height: 32px; padding: 0;
+      border-radius: 50%;
+      border: 2px solid var(--color-surface, #ffffff);
+      outline: 1px solid var(--color-border, #cbd5e1);
+      background: var(--swatch, #9ca3af);
+      cursor: pointer;
+    }
+    .mt-s-swatch-default {
+      background: conic-gradient(#2563eb 0 25%, #16a34a 0 50%, #ea580c 0 75%, #9333ea 0);
+    }
+    .mt-s-swatch[aria-pressed="true"] { outline: 2px solid var(--color-text, #111827); }
+
+    .mt-s-custom {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-left: 4px;
+      font-size: 13px; color: var(--color-text-secondary, #6b7280);
+      cursor: pointer;
+    }
+    .mt-s-custom input {
+      width: 40px; height: 32px; padding: 0;
+      border: 0; background: none; cursor: pointer;
+    }
+
+    .mt-s-toggle {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      cursor: pointer;
+    }
+    .mt-s-switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
+    .mt-s-switch input {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      margin: 0; opacity: 0; cursor: pointer; z-index: 1;
+    }
+    .mt-s-switch > span {
+      position: absolute; inset: 0;
+      border-radius: 999px;
+      background: var(--color-border, #cbd5e1);
+      transition: background 0.2s ease;
+      pointer-events: none;
+    }
+    .mt-s-switch > span::before {
+      content: "";
+      position: absolute; left: 3px; top: 3px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+    .mt-s-switch input:checked + span { background: var(--color-primary, #16a34a); }
+    .mt-s-switch input:checked + span::before { transform: translateX(20px); }
+
+    .mt-s-note { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: var(--color-text-secondary, #6b7280); }
+    .mt-s-btn {
+      min-height: 42px; padding: 10px 16px;
+      border: 1px solid var(--color-border, #e2e8e4);
+      border-radius: 10px;
+      background: var(--color-surface, #ffffff);
+      color: var(--color-text, #111827);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px; font-weight: 600;
+      cursor: pointer;
+    }
+    .mt-s-btn:hover { background: var(--color-surface-secondary, #f4f6f5); }
+
+    .mt-s-status {
+      min-height: 20px; margin: 6px 0 0;
+      font-size: 13px; font-weight: 600;
+      color: var(--color-primary, #16a34a);
+      text-align: center;
+    }
+
+    /* Full settings page */
+    .mt-s-page { max-width: 640px; margin: 0 auto; padding: 24px 16px 56px; }
+    .mt-s-page-head { margin-bottom: 20px; }
+    .mt-s-page-head h1 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 32px); font-weight: 800; line-height: 1.2; }
+    .mt-s-page-head p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--color-text-secondary, #6b7280); }
+
+    @media (max-width: 600px) {
+      .mt-sp-panel { width: 100%; }
+    }
+  `;
+
+  function injectStyles() {
+    if (document.getElementById("mt-settings-style")) return;
+    const style = document.createElement("style");
+    style.id = "mt-settings-style";
+    style.textContent = STYLE;
+    document.head.appendChild(style);
+  }
+
+  /* ---------- markup ---------- */
+  function toggle(key, label, help) {
     return `
-      .mt-settings {
-        --mt-settings-border: var(--color-border, #e5e7eb);
-        --mt-settings-surface: var(--color-surface, #ffffff);
-        --mt-settings-text: var(--color-text, #171717);
-        --mt-settings-muted: var(--color-text-secondary, #6b7280);
-        color: var(--mt-settings-text);
-        width: 100%;
-        max-width: 960px;
-        margin: 0 auto;
-        padding: 24px 16px 48px;
-        font-size: var(--mt-base-font-size, 16px);
-      }
-
-      .mt-settings *,
-      .mt-settings *::before,
-      .mt-settings *::after {
-        box-sizing: border-box;
-      }
-
-      .mt-settings-header {
-        margin-bottom: 28px;
-      }
-
-      .mt-settings-header h1 {
-        margin: 0 0 8px;
-        font-size: clamp(1.8rem, 4vw, 2.5rem);
-        line-height: 1.2;
-      }
-
-      .mt-settings-header p {
-        margin: 0;
-        color: var(--mt-settings-muted);
-        line-height: 1.6;
-      }
-
-      .mt-settings-section {
-        margin: 20px 0;
-        padding: 22px;
-        border: 1px solid var(--mt-settings-border);
-        border-radius: 16px;
-        background: var(--mt-settings-surface);
-      }
-
-      .mt-settings-section h2 {
-        margin: 0 0 6px;
-        font-size: 1.2rem;
-      }
-
-      .mt-settings-section-description {
-        margin: 0 0 18px;
-        color: var(--mt-settings-muted);
-        font-size: 0.92em;
-        line-height: 1.6;
-      }
-
-      .mt-setting-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 18px;
-        padding: 16px 0;
-        border-top: 1px solid var(--mt-settings-border);
-      }
-
-      .mt-setting-row:first-of-type {
-        border-top: 0;
-      }
-
-      .mt-setting-label {
-        display: block;
-        margin-bottom: 4px;
-        font-weight: 600;
-      }
-
-      .mt-setting-help {
-        display: block;
-        color: var(--mt-settings-muted);
-        font-size: 0.88em;
-        line-height: 1.5;
-      }
-
-      .mt-setting-control {
-        flex-shrink: 0;
-        max-width: 100%;
-      }
-
-      .mt-settings select,
-      .mt-settings input[type="color"] {
-        min-height: 42px;
-        border: 1px solid var(--mt-settings-border);
-        border-radius: 9px;
-        background-color: var(--color-surface, #ffffff);
-        color: var(--mt-settings-text);
-        font: inherit;
-        color-scheme: inherit;
-      }
-
-      .mt-settings select option {
-        background-color: var(--color-surface, #ffffff);
-        color: var(--color-text, #171717);
-      }
-
-      .mt-settings select {
-        min-width: 145px;
-        padding: 8px 30px 8px 10px;
-      }
-
-      .mt-settings input[type="color"] {
-        width: 56px;
-        padding: 4px;
-        cursor: pointer;
-      }
-
-      .mt-accent-options {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin: 14px 0 4px;
-      }
-
-      .mt-accent-swatch {
-        width: 34px;
-        height: 34px;
-        border: 3px solid transparent;
-        outline: 1px solid var(--mt-settings-border);
-        border-radius: 50%;
-        cursor: pointer;
-        background: var(--swatch-color);
-      }
-
-      .mt-accent-swatch[aria-pressed="true"] {
-        border-color: var(--mt-settings-surface);
-        outline: 2px solid var(--mt-settings-text);
-      }
-
-      .mt-accent-custom {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-top: 16px;
-      }
-
-      .mt-settings-toggle {
-        position: relative;
-        display: inline-flex;
-        width: 48px;
-        height: 28px;
-        flex-shrink: 0;
-      }
-
-      .mt-settings-toggle input {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        opacity: 0;
-      }
-
-      .mt-settings-toggle-track {
-        position: absolute;
-        inset: 0;
-        border-radius: 999px;
-        background: #9ca3af;
-        cursor: pointer;
-        transition: background 0.2s ease;
-      }
-
-      .mt-settings-toggle-track::before {
-        position: absolute;
-        top: 3px;
-        left: 3px;
-        width: 22px;
-        height: 22px;
-        border-radius: 50%;
-        background: #ffffff;
-        content: "";
-        transition: transform 0.2s ease;
-      }
-
-      .mt-settings-toggle input:checked + .mt-settings-toggle-track {
-        background: var(--mt-accent, #4f46e5);
-      }
-
-      .mt-settings-toggle input:checked + .mt-settings-toggle-track::before {
-        transform: translateX(20px);
-      }
-
-      .mt-settings-toggle input:focus-visible + .mt-settings-toggle-track {
-        outline: 3px solid var(--mt-accent, #4f46e5);
-        outline-offset: 3px;
-      }
-
-      .mt-settings-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 28px;
-      }
-
-      .mt-settings-button {
-        min-height: 44px;
-        padding: 10px 16px;
-        border: 1px solid var(--mt-settings-border);
-        border-radius: 10px;
-        background: var(--mt-settings-surface);
-        color: var(--mt-settings-text);
-        font: inherit;
-        font-weight: 600;
-        cursor: pointer;
-      }
-
-      .mt-settings-button-primary {
-        border-color: var(--mt-accent, #4f46e5);
-        background: var(--mt-accent, #4f46e5);
-        color: #ffffff;
-      }
-
-      .mt-settings-button:focus-visible,
-      .mt-accent-swatch:focus-visible {
-        outline: 3px solid var(--mt-accent, #4f46e5);
-        outline-offset: 3px;
-      }
-
-      .mt-settings-toast {
-        position: fixed;
-        right: 20px;
-        bottom: 20px;
-        z-index: 9999;
-        max-width: min(360px, calc(100vw - 40px));
-        padding: 12px 16px;
-        border-radius: 10px;
-        background: var(--mt-accent, #4f46e5);
-        color: #ffffff;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-        font-size: 14px;
-      }
-
-      @media (max-width: 600px) {
-        .mt-settings {
-          padding: 20px 12px 36px;
-        }
-
-        .mt-settings-section {
-          padding: 16px;
-        }
-
-        .mt-setting-row {
-          align-items: flex-start;
-          gap: 12px;
-        }
-
-        .mt-setting-control {
-          max-width: 48%;
-        }
-
-        .mt-settings select {
-          min-width: 120px;
-          width: 100%;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .mt-settings *,
-        .mt-settings *::before,
-        .mt-settings *::after {
-          scroll-behavior: auto !important;
-          animation-duration: 0.01ms !important;
-          transition-duration: 0.01ms !important;
-        }
-      }
-    `;
+      <label class="mt-s-toggle">
+        <span class="mt-s-text"><strong>${label}</strong><small>${help}</small></span>
+        <span class="mt-s-switch">
+          <input type="checkbox" data-toggle="${key}">
+          <span></span>
+        </span>
+      </label>`;
   }
 
-  function toggleMarkup(id, label, help, checked) {
-    const safeId = escapeHTML(id);
+  function swatches() {
+    const defaultSwatch =
+      `<button type="button" class="mt-s-swatch mt-s-swatch-default" data-accent="" ` +
+      `aria-label="Site default colour" title="Site default" aria-pressed="false"></button>`;
+    const others = ACCENTS.map(color =>
+      `<button type="button" class="mt-s-swatch" data-accent="${color}" ` +
+      `style="--swatch:${color}" aria-label="${color}" title="${color}" aria-pressed="false"></button>`
+    ).join("");
+    return defaultSwatch + others;
+  }
 
+  function buildUI() {
     return `
-      <div class="mt-setting-row">
-        <div>
-          <label class="mt-setting-label" for="${safeId}">
-            ${escapeHTML(label)}
-          </label>
-          <span class="mt-setting-help">${escapeHTML(help)}</span>
+      <section class="mt-s-card" aria-labelledby="mt-s-appearance">
+        <h3 id="mt-s-appearance">Appearance</h3>
+
+        <div class="mt-s-text"><strong>Theme</strong><small>Follow your device or pick one</small></div>
+        <div class="mt-s-seg" role="group" aria-label="Theme">
+          <button type="button" data-theme-choice="system" aria-pressed="false">System</button>
+          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
         </div>
-        <div class="mt-setting-control">
-          <label class="mt-settings-toggle">
-            <input
-              id="${safeId}"
-              type="checkbox"
-              ${checked ? "checked" : ""}
-            >
-            <span class="mt-settings-toggle-track"></span>
+
+        <div class="mt-s-text mt-s-gap"><strong>Accent colour</strong><small>Used for buttons and highlights</small></div>
+        <div class="mt-s-swatches" role="group" aria-label="Accent colour">
+          ${swatches()}
+          <label class="mt-s-custom">
+            <input type="color" data-accent-custom aria-label="Custom accent colour">
+            <span>Custom</span>
           </label>
         </div>
-      </div>
+
+        <div class="mt-s-text mt-s-gap"><strong>Text size</strong><small>Scales text that uses rem or em units</small></div>
+        <div class="mt-s-seg" role="group" aria-label="Text size">
+          <button type="button" data-size-choice="small" aria-pressed="false">Small</button>
+          <button type="button" data-size-choice="medium" aria-pressed="false">Medium</button>
+          <button type="button" data-size-choice="large" aria-pressed="false">Large</button>
+        </div>
+      </section>
+
+      <section class="mt-s-card" aria-labelledby="mt-s-access">
+        <h3 id="mt-s-access">Accessibility</h3>
+        ${toggle("reduceMotion", "Reduce motion", "Turn off slide and fade animations")}
+      </section>
+
+      <section class="mt-s-card" aria-labelledby="mt-s-tools">
+        <h3 id="mt-s-tools">Tools</h3>
+        ${toggle("bookmarkReminders", "Bookmark reminders", "Show the save-this-tool popup after a lookup")}
+      </section>
+
+      <section class="mt-s-card" aria-labelledby="mt-s-data">
+        <h3 id="mt-s-data">Data</h3>
+        <p class="mt-s-note">Settings are saved in this browser only.</p>
+        <button type="button" class="mt-s-btn" data-reset>Reset to defaults</button>
+      </section>
+
+      <p class="mt-s-status" role="status" aria-live="polite"></p>
     `;
   }
 
-  function renderSettings() {
-    const mount =
-      document.getElementById("settings-app") ||
-      document.getElementById("settings-content");
+  /* Updates the controls to match saved settings, without re-rendering,
+     so keyboard focus and the colour picker stay where they are. */
+  function syncUI() {
+    const theme = getTheme();
 
-    if (!mount) {
+    document.querySelectorAll("[data-theme-choice]").forEach(btn => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.themeChoice === theme));
+    });
+
+    document.querySelectorAll("[data-size-choice]").forEach(btn => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.sizeChoice === settings.textSize));
+    });
+
+    document.querySelectorAll("[data-accent]").forEach(btn => {
+      const selected = isHex(settings.accent)
+        ? btn.dataset.accent.toLowerCase() === settings.accent.toLowerCase()
+        : btn.dataset.accent === "";
+      btn.setAttribute("aria-pressed", String(selected));
+    });
+
+    document.querySelectorAll("[data-accent-custom]").forEach(input => {
+      input.value = isHex(settings.accent) ? settings.accent : "#2563eb";
+    });
+
+    document.querySelectorAll("[data-toggle]").forEach(input => {
+      input.checked = !!settings[input.dataset.toggle];
+    });
+  }
+
+  /* ---------- event handling (shared by the page and the panel) ---------- */
+  function onClick(e) {
+    if (e.target.classList.contains("mt-sp-scrim")) {
+      closePanel();
       return;
     }
 
-    let style = document.getElementById("mt-settings-styles");
+    const btn = e.target.closest("button");
+    if (!btn) return;
 
-    if (!style) {
-      style = document.createElement("style");
-      style.id = "mt-settings-styles";
-      document.head.appendChild(style);
+    if (btn.hasAttribute("data-close")) {
+      closePanel();
+      return;
     }
 
-    style.textContent = getSettingsStyles();
+    if (btn.dataset.themeChoice) {
+      setTheme(btn.dataset.themeChoice);
+      syncUI();
+      status("Theme updated");
+      return;
+    }
 
-    const currentTheme = getThemePreference();
+    if (btn.dataset.sizeChoice) {
+      settings.textSize = btn.dataset.sizeChoice;
+      persist();
+      applyAll();
+      status("Text size updated");
+      return;
+    }
 
-    mount.innerHTML = `
-      <div class="mt-settings">
-        <header class="mt-settings-header">
-          <h1>Settings</h1>
-          <p>Customize how MohakTools looks and behaves on this device.</p>
-        </header>
+    if (btn.hasAttribute("data-accent")) {
+      settings.accent = btn.dataset.accent || null;
+      persist();
+      applyAll();
+      status("Accent colour updated");
+      return;
+    }
 
-        <section class="mt-settings-section" aria-labelledby="mt-appearance-title">
-          <h2 id="mt-appearance-title">Appearance</h2>
-          <p class="mt-settings-section-description">
-            These preferences apply across the website on this browser.
-          </p>
+    if (btn.hasAttribute("data-reset")) {
+      if (window.confirm("Reset all settings, including the theme, to their defaults?")) {
+        resetAll();
+      }
+    }
+  }
 
-          <div class="mt-setting-row">
-            <div>
-              <label class="mt-setting-label" for="mt-theme-choice">Theme</label>
-              <span class="mt-setting-help">
-                Choose a theme or follow your device's appearance.
-              </span>
-            </div>
-            <div class="mt-setting-control">
-              <select id="mt-theme-choice" data-theme-selector>
-                <option value="system" ${currentTheme === "system" ? "selected" : ""}>System</option>
-                <option value="light" ${currentTheme === "light" ? "selected" : ""}>Light</option>
-                <option value="dark" ${currentTheme === "dark" ? "selected" : ""}>Dark</option>
-              </select>
-            </div>
-          </div>
+  function onInput(e) {
+    if (!e.target.matches("[data-accent-custom]")) return;
+    settings.accent = e.target.value;
+    persist();
+    applyAll();
+  }
 
-          <div class="mt-setting-row">
-            <div>
-              <span class="mt-setting-label">Accent color</span>
-              <span class="mt-setting-help">
-                Change the primary color used for buttons and highlights.
-              </span>
-            </div>
-            <div class="mt-setting-control">
-              <input
-                type="color"
-                id="mt-accent-color"
-                aria-label="Choose accent color"
-                value="${escapeHTML(settings.accentColor)}"
-              >
-            </div>
-          </div>
+  function onChange(e) {
+    const key = e.target.dataset && e.target.dataset.toggle;
+    if (!key) return;
+    settings[key] = e.target.checked;
+    persist();
+    applyAll();
+    status("Saved");
+  }
 
-          <div class="mt-accent-options" aria-label="Preset accent colors">
-            ${ACCENT_PRESETS.map(function (preset) {
-              const selected = preset.value.toLowerCase() ===
-                settings.accentColor.toLowerCase();
+  function resetAll() {
+    settings = Object.assign({}, DEFAULTS);
+    persist();
+    setTheme("system");
+    applyAll();
+    status("Settings reset to defaults");
+  }
 
-              return `
-                <button
-                  type="button"
-                  class="mt-accent-swatch"
-                  style="--swatch-color:${preset.value}"
-                  data-accent="${preset.value}"
-                  aria-label="${preset.name}"
-                  aria-pressed="${selected}"
-                  title="${preset.name}"
-                ></button>
-              `;
-            }).join("")}
-          </div>
+  /* ---------- panel (header Settings link) ---------- */
+  function openPanel() {
+    if (panel) return;
 
-          <div class="mt-setting-row">
-            <div>
-              <label class="mt-setting-label" for="mt-font-size">Text size</label>
-              <span class="mt-setting-help">
-                Adjust the base text size throughout the site.
-              </span>
-            </div>
-            <div class="mt-setting-control">
-              <select id="mt-font-size">
-                <option value="small" ${settings.fontSize === "small" ? "selected" : ""}>Small</option>
-                <option value="medium" ${settings.fontSize === "medium" ? "selected" : ""}>Medium</option>
-                <option value="large" ${settings.fontSize === "large" ? "selected" : ""}>Large</option>
-              </select>
-            </div>
-          </div>
+    lastFocus = document.activeElement;
 
-          ${toggleMarkup(
-            "mt-reduced-motion",
-            "Reduce motion",
-            "Minimize animations and transitions.",
-            settings.reducedMotion
-          )}
-        </section>
-
-        <section class="mt-settings-section" aria-labelledby="mt-data-title">
-          <h2 id="mt-data-title">Preferences and data</h2>
-          <p class="mt-settings-section-description">
-            Settings are stored locally in this browser. Clearing browser data
-            may remove them. This does not clear your browser history or other
-            website data.
-          </p>
-
-          <div class="mt-settings-actions">
-            <button
-              type="button"
-              class="mt-settings-button mt-settings-button-primary"
-              id="mt-settings-reset"
-            >
-              Reset settings
-            </button>
-          </div>
-        </section>
-
-        <div
-          id="mt-settings-toast"
-          class="mt-settings-toast"
-          role="status"
-          aria-live="polite"
-          hidden
-        ></div>
-      </div>
+    panel = document.createElement("div");
+    panel.className = "mt-sp";
+    panel.innerHTML = `
+      <div class="mt-sp-scrim"></div>
+      <aside class="mt-sp-panel" role="dialog" aria-modal="true" aria-labelledby="mt-sp-title">
+        <div class="mt-sp-head">
+          <h2 id="mt-sp-title">Settings</h2>
+          <button type="button" class="mt-sp-x" data-close aria-label="Close settings">×</button>
+        </div>
+        <div class="mt-sp-body mt-s">${buildUI()}</div>
+      </aside>
     `;
 
-    bindSettingsEvents(mount);
-    applySettings();
-  }
+    document.body.appendChild(panel);
+    document.body.classList.add("mt-sp-lock");
 
-  function showToast(message) {
-    const toast = document.getElementById("mt-settings-toast");
+    panel.addEventListener("click", onClick);
+    panel.addEventListener("input", onInput);
+    panel.addEventListener("change", onChange);
 
-    if (!toast) {
-      return;
-    }
+    syncUI();
 
-    toast.textContent = message;
-    toast.hidden = false;
-
-    /* CSS-only display; no timer or browser API needed. */
-    toast.dataset.visible = "true";
-
-    if (toast._hideHandler) {
-      toast.removeEventListener("click", toast._hideHandler);
-    }
-
-    toast._hideHandler = function () {
-      toast.hidden = true;
-    };
-
-    toast.addEventListener("click", toast._hideHandler, { once: true });
-  }
-
-  function bindSettingsEvents(mount) {
-    const themeSelect = mount.querySelector("#mt-theme-choice");
-
-    if (themeSelect) {
-      themeSelect.addEventListener("change", function () {
-        const value = themeSelect.value;
-
-        if (!["system", "light", "dark"].includes(value)) {
-          return;
-        }
-
-        if (window.MohakTheme && typeof window.MohakTheme.set === "function") {
-          window.MohakTheme.set(value);
-        } else {
-          try {
-            localStorage.setItem("mohaktools-theme", value);
-            document.documentElement.dataset.theme = value;
-          } catch (error) {
-            console.warn("MohakTools: Could not save theme.", error);
-          }
-        }
-
-        showToast("Theme preference updated.");
-      });
-    }
-
-    const accentInput = mount.querySelector("#mt-accent-color");
-
-    if (accentInput) {
-      accentInput.addEventListener("input", function () {
-        updateSetting("accentColor", accentInput.value);
-        updateAccentSwatches(mount);
-      });
-    }
-
-    mount.querySelectorAll("[data-accent]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        updateSetting("accentColor", button.dataset.accent);
-
-        if (accentInput) {
-          accentInput.value = button.dataset.accent;
-        }
-
-        updateAccentSwatches(mount);
-        showToast("Accent color updated.");
-      });
-    });
-
-    const fontSizeSelect = mount.querySelector("#mt-font-size");
-
-    if (fontSizeSelect) {
-      fontSizeSelect.addEventListener("change", function () {
-        updateSetting("fontSize", fontSizeSelect.value);
-        showToast("Text size updated.");
-      });
-    }
-
-    const motionToggle = mount.querySelector("#mt-reduced-motion");
-
-    if (motionToggle) {
-      motionToggle.addEventListener("change", function () {
-        updateSetting("reducedMotion", motionToggle.checked);
-        showToast("Motion preference updated.");
-      });
-    }
-
-    const resetButton = mount.querySelector("#mt-settings-reset");
-
-    if (resetButton) {
-      resetButton.addEventListener("click", function () {
-        const confirmed = window.confirm(
-          "Reset all MohakTools settings to their defaults?"
-        );
-
-        if (confirmed) {
-          resetSettings();
-        }
-      });
-    }
-  }
-
-  function updateAccentSwatches(mount) {
-    mount.querySelectorAll("[data-accent]").forEach(function (button) {
-      button.setAttribute(
-        "aria-pressed",
-        String(
-          button.dataset.accent.toLowerCase() ===
-          settings.accentColor.toLowerCase()
-        )
-      );
-    });
-  }
-
-  /* Public API for other MohakTools scripts */
-  window.MohakSettings = {
-    get: function (key) {
-      if (key === "theme") {
-        return getThemePreference();
-      }
-
-      if (!key) {
-        return getSettings();
-      }
-
-      return settings[key];
-    },
-
-    getAll: function () {
-      return getSettings();
-    },
-
-    set: function (key, value) {
-      if (key === "theme") {
-        if (["system", "light", "dark"].includes(value)) {
-          if (window.MohakTheme) {
-            window.MohakTheme.set(value);
-          } else {
-            localStorage.setItem("mohaktools-theme", value);
-          }
-        }
-
-        return;
-      }
-
-      if (Object.prototype.hasOwnProperty.call(settings, key)) {
-        updateSetting(key, value);
-      }
-    },
-
-    reset: resetSettings,
-
-    render: renderSettings
-  };
-
-  function getSettings() {
-    return JSON.parse(JSON.stringify({
-      ...settings,
-      theme: getThemePreference()
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (panel) panel.classList.add("open");
     }));
+
+    panel.querySelector(".mt-sp-x").focus();
   }
 
-  /* Apply preferences on every page, not only the settings page. */
-  applySettings();
+  function closePanel() {
+    if (!panel) return;
 
-  /* Render when the settings page mount exists. */
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", renderSettings, {
-      once: true
-    });
-  } else {
-    renderSettings();
+    const el = panel;
+    panel = null;
+
+    el.classList.remove("open");
+    document.body.classList.remove("mt-sp-lock");
+    setTimeout(() => el.remove(), 260);
+
+    if (lastFocus && typeof lastFocus.focus === "function") {
+      lastFocus.focus();
+    }
   }
 
-  /* Keep settings page controls in sync if the theme changes elsewhere. */
-  window.addEventListener("storage", function (event) {
-    if (event.key === STORAGE_KEY) {
-      settings = loadSettings();
-      applySettings();
-      renderSettings();
+  document.addEventListener("keydown", e => {
+    if (!panel) return;
+
+    if (e.key === "Escape") {
+      closePanel();
+      return;
+    }
+
+    if (e.key !== "Tab") return;
+
+    // Keep keyboard focus inside the panel while it is open
+    const items = [...panel.querySelectorAll("button, input, a[href]")]
+      .filter(el => !el.disabled);
+    if (!items.length) return;
+
+    const first = items[0];
+    const last = items[items.length - 1];
+
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
     }
   });
 
-  window.addEventListener("mohak:themechange", applySettings);
+  /* Clicking a Settings link in the header opens the panel instead of
+     leaving the page. Normal clicks on /settings/ itself are left alone. */
+  function isSettingsTrigger(el) {
+    if (el.hasAttribute("data-open-settings")) return true;
+    if (el.tagName !== "A") return false;
 
+    try {
+      const url = new URL(el.getAttribute("href"), location.href);
+      return url.origin === location.origin &&
+        url.pathname.replace(/\/+$/, "") === "/settings";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  document.addEventListener("click", e => {
+    if (e.defaultPrevented || e.button !== 0) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (panel && panel.contains(e.target)) return;
+
+    const trigger = e.target.closest && e.target.closest("a, [data-open-settings]");
+    if (!trigger || !isSettingsTrigger(trigger)) return;
+
+    if (location.pathname.replace(/\/+$/, "") === "/settings") return;
+
+    e.preventDefault();
+    openPanel();
+  });
+
+  /* ---------- full settings page (/settings/) ---------- */
+  function renderPage() {
+    const mount = document.getElementById("settings-app");
+    if (!mount) return;
+
+    mount.classList.add("mt-s", "mt-s-page");
+    mount.innerHTML = `
+      <header class="mt-s-page-head">
+        <h1>Settings</h1>
+        <p>Changes apply across MohakTools on this device.</p>
+      </header>
+      ${buildUI()}
+    `;
+
+    if (!mount.dataset.bound) {
+      mount.addEventListener("click", onClick);
+      mount.addEventListener("input", onInput);
+      mount.addEventListener("change", onChange);
+      mount.dataset.bound = "true";
+    }
+
+    syncUI();
+  }
+
+  /* ---------- public API ---------- */
+  function publicState() {
+    return Object.assign({}, settings, { theme: getTheme() });
+  }
+
+  window.MohakSettings = {
+    get(key) {
+      if (!key) return publicState();
+      if (key === "theme") return getTheme();
+      return settings[key];
+    },
+
+    set(key, value) {
+      if (key === "theme") {
+        setTheme(value);
+        syncUI();
+        return;
+      }
+      if (Object.prototype.hasOwnProperty.call(DEFAULTS, key)) {
+        settings[key] = value;
+        persist();
+        applyAll();
+      }
+    },
+
+    reset: resetAll,
+    open: openPanel,
+    close: closePanel
+  };
+
+  /* Stay in sync when another tab changes a setting */
+  window.addEventListener("storage", e => {
+    if (e.key === KEY) {
+      settings = readSettings();
+      applyAll();
+    }
+    if (e.key === THEME_KEY) syncUI();
+  });
+
+  /* ---------- start ---------- */
+  function init() {
+    injectStyles();
+    applyAll();
+    renderPage();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();

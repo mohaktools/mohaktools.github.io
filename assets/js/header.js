@@ -2,7 +2,6 @@
    MohakTools — Shared Header
    File: assets/js/header.js
 
-
    Features:
    - Shared light/dark theme support
    - Registry-driven category navigation
@@ -466,7 +465,23 @@ mount.dataset.initialized = "true";
     });
   }
 
-   
+    
+
+  /* Load shared scripts on every page through the header,
+     so individual pages don't need to include them. */
+  function loadSharedScript(src) {
+    if (document.querySelector(`script[src="${src}"]`)) return;
+
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = false; // keeps the scripts running in this order
+    document.head.appendChild(script);
+  }
+
+  loadSharedScript("/assets/js/theme.js");
+loadSharedScript("/assets/js/settings.js");
+loadSharedScript("/assets/js/bookmark.js");
+loadSharedScript("/assets/js/bookmark-prompt.js");
 
   function initializeNavigation() {
     // Render Home and All tools immediately; categories appear
@@ -510,14 +525,4 @@ mount.dataset.initialized = "true";
   });
 
   initializeNavigation();
-
- // add this 
-  if (!document.querySelector('script[data-mohak-analytics]')) {
-    const script = document.createElement('script');
-    script.src = '/assets/js/visitor-tracker.js';
-    script.defer = true;
-    script.dataset.mohakAnalytics = 'true';
-    document.head.appendChild(script);
-  }
 })();
-
