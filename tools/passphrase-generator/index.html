@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261116" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116" />
+  <link rel="shortcut icon" href="/favicon.ico?v=20261116" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261116" />
+  <meta name="apple-mobile-web-app-title" content="MohakTools" />
+  <link rel="manifest" href="/site.webmanifest?v=20261116" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Passphrase Generator Online: Random Word Passwords | MohakTools</title>
+  <meta name="description" content="Generate strong random passphrases made of words. Free online passphrase generator that runs in your browser and never sends your result anywhere.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="canonical" href="https://mohaktools.com/tools/passphrase-generator/">
+  <link rel="stylesheet" href="/assets/css/global.css">
+  <link rel="stylesheet" href="/assets/css/themes.css">
+
+  <meta property="og:title" content="Passphrase Generator Online: Random Word Passwords | MohakTools">
+  <meta property="og:description" content="Generate strong random passphrases made of words. Runs in your browser and never sends your result anywhere.">
+
+  <style>
+    /* ========================================
+       MohakTools - Passphrase Generator
+       Theme-aware page-specific styles
+       Uses assets/css/themes.css variables
+    ======================================== */
+
+    .tool-page {
+        width: min(1100px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 24px 0 64px;
+        color: var(--color-text);
+    }
+
+    .tool-breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 24px;
+        font-size: 14px;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-breadcrumb a {
+        color: var(--color-primary);
+        text-decoration: none;
+    }
+
+    .tool-breadcrumb a:hover {
+        color: var(--color-primary-hover);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .tool-intro {
+        margin-bottom: 28px;
+    }
+
+    .tool-intro h1 {
+        margin: 0 0 12px;
+        font-size: clamp(30px, 5vw, 42px);
+        line-height: 1.2;
+        letter-spacing: -1px;
+    }
+
+    .tool-intro p {
+        max-width: 650px;
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.8;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-card {
+        min-width: 0;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 24px;
+        color: var(--color-text);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg, 18px);
+        box-shadow: 0 8px 28px var(--color-card-shadow);
+    }
+
+    .tool-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 14px;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        font: inherit;
+        font-size: 15px;
+        color: var(--color-text);
+        background-color: var(--color-input-bg);
+        border: 1px solid var(--color-input-border);
+        border-radius: var(--radius-md, 12px);
+    }
+
+    .tool-input:focus-visible,
+    .tool-btn:focus-visible,
+    .pp-check input:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    .tool-btn {
+        padding: 10px 18px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--color-text);
+        background-color: var(--color-surface-secondary);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md, 12px);
+        cursor: pointer;
+        transition: border-color 180ms ease, background-color 180ms ease, transform 150ms ease;
+    }
+
+    .tool-btn:hover {
+        border-color: var(--color-primary);
+    }
+
+    .tool-btn:active {
+        transform: scale(0.97);
+    }
+
+    .tool-btn.primary {
+        color: var(--color-primary-text);
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+    }
+
+    .tool-btn.primary:hover {
+        background-color: var(--color-primary-hover);
+        border-color: var(--color-primary-hover);
+    }
+
+    .tool-status {
+        min-height: 20px;
+        margin: 16px 0 0;
+        font-size: 13px;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-status.error {
+        color: var(--color-danger);
+    }
+
+    /* Passphrase layout */
+
+    .pp-output {
+        display: flex;
+        gap: 10px;
+        align-items: stretch;
+    }
+
+    .pp-result {
+        flex: 1;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 17px;
+        overflow-wrap: anywhere;
+    }
+
+    .pp-strength {
+        min-height: 20px;
+        margin: 12px 0 0;
+        font-size: 13px;
+        color: var(--color-text-secondary);
+    }
+
+    .pp-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-top: 24px;
+    }
+
+    .pp-checks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 24px;
+        margin-top: 20px;
+    }
+
+    .pp-check {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: var(--color-text);
+        cursor: pointer;
+    }
+
+    .pp-check input {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        accent-color: var(--color-primary);
+    }
+
+    .pp-row {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 20px;
+    }
+
+    /* SEO and related tools */
+
+    .tool-seo {
+        max-width: 850px;
+        margin: 44px auto 0;
+        padding-top: 28px;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .tool-seo h2,
+    .tool-related h2 {
+        margin: 0 0 14px;
+        font-size: 24px;
+        color: var(--color-text);
+    }
+
+    .tool-seo h3 {
+        margin: 22px 0 8px;
+        font-size: 16px;
+        color: var(--color-text);
+    }
+
+    .tool-seo p {
+        margin: 0 0 14px;
+        font-size: 15px;
+        line-height: 1.9;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-related {
+        margin-top: 44px;
+        padding-top: 28px;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .tool-related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .tool-related-grid a {
+        display: block;
+        height: 100%;
+        box-sizing: border-box;
+        padding: 16px 18px;
+        color: inherit;
+        text-decoration: none;
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 12px;
+        transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .tool-related-grid a:hover,
+    .tool-related-grid a:focus-visible {
+        border-color: var(--color-primary);
+        box-shadow: var(--color-card-shadow);
+        transform: translateY(-2px);
+    }
+
+    .tool-related-name {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--color-primary);
+    }
+
+    .tool-related-desc {
+        display: block;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--color-text-secondary);
+    }
+
+    @media (max-width: 600px) {
+        .tool-page {
+            width: calc(100% - 24px);
+            padding-top: 16px;
+        }
+
+        .tool-card {
+            padding: 16px;
+        }
+
+        .pp-output {
+            flex-direction: column;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .tool-btn,
+        .tool-related-grid a {
+            transition: none;
+        }
+
+        .tool-related-grid a:hover,
+        .tool-related-grid a:focus-visible,
+        .tool-btn:active {
+            transform: none;
+        }
+    }
+</style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "MohakTools Passphrase Generator",
+    "url": "https://mohaktools.com/tools/passphrase-generator/",
+    "description": "A free passphrase generator that creates random word-based passwords in your browser using secure random numbers.",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/css/tool-page.css">
+</head>
+
+<body>
+    <script src="/assets/js/tools-registry.js" defer></script>
+    <div id="site-header"></div>
+
+    <main class="tool-page">
+        <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/tools/?category=everyday-utilities">Everyday Utilities</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Passphrase Generator</span>
+        </nav>
+
+        <header class="tool-intro">
+            <h1>Passphrase Generator</h1>
+            <p>
+                Create a passphrase of random words that is easier to remember
+                and type than a string of random characters. Choose the number
+                of words, the separator and a few extra options.
+            </p>
+        </header>
+
+        <section class="tool-card" aria-label="Passphrase generator">
+            <div class="pp-output">
+                <input class="tool-input pp-result" id="pp-result" type="text"
+                       readonly aria-label="Generated passphrase">
+                <button class="tool-btn primary" type="button" id="pp-copy">Copy</button>
+            </div>
+
+            <p class="pp-strength" id="pp-strength" aria-live="polite"></p>
+
+            <div class="pp-options">
+                <label class="tool-field">
+                    Number of words
+                    <input class="tool-input" id="pp-count" type="number"
+                           min="3" max="10" step="1" value="8">
+                </label>
+
+                <label class="tool-field">
+                    Separator
+                    <select class="tool-input" id="pp-separator">
+                        <option value="-">Hyphen (-)</option>
+                        <option value=" ">Space</option>
+                        <option value=".">Dot (.)</option>
+                        <option value="_">Underscore (_)</option>
+                        <option value="">None</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="pp-checks">
+                <label class="pp-check">
+                    <input type="checkbox" id="pp-capitalise" checked>
+                    Capitalise each word
+                </label>
+
+                <label class="pp-check">
+                    <input type="checkbox" id="pp-number">
+                    Add a two-digit number
+                </label>
+            </div>
+
+            <div class="pp-row">
+                <button class="tool-btn" type="button" id="pp-new">Generate new</button>
+            </div>
+
+            <p class="tool-status" id="tool-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="tool-seo">
+            <h2>Free Online Passphrase Generator</h2>
+
+            <h3>About this tool</h3>
+            <p>
+                The MohakTools Passphrase Generator picks random words from a
+                built-in list and joins them with the separator you choose. A
+                passphrase of six to eight random words is long, easy to type
+                and hard to guess, which makes it a good fit for a master
+                password, a password manager's vault key or a Wi-Fi password
+                you need to share.
+            </p>
+            <p>
+                Each word is chosen with your device's secure random number
+                generator. The phrase is created in your browser, and it is not
+                sent to a server or stored anywhere.
+            </p>
+
+            <h2>FAQ</h2>
+
+            <h3>Is it safe to use?</h3>
+            <p>
+                The words are picked with the browser's cryptographic random
+                number source, and the phrase never leaves your device. For
+                accounts you care about most, use eight or more words and keep
+                a copy in a password manager.
+            </p>
+
+            <h3>How many words should I use?</h3>
+            <p>
+                Six words is a sensible minimum. Eight words is a good default
+                for important accounts. The estimate under the result shows the
+                approximate randomness for your chosen settings.
+            </p>
+
+            <h3>Why does the word list have only 128 words?</h3>
+            <p>
+                Each word adds exactly 7 bits of randomness with this list. Longer
+                phrases make up for the shorter list, so choosing more words
+                is the simplest way to make a passphrase stronger.
+            </p>
+
+            <h3>Is this the same as the Password Generator?</h3>
+            <p>
+                No. The Password Generator makes random strings of characters.
+                This tool makes word-based passphrases, which are easier to
+                remember and type.
+            </p>
+        </section>
+
+        <section class="tool-related" aria-labelledby="related-tools-heading">
+            <h2 id="related-tools-heading">Related security and random tools</h2>
+
+            <ul class="tool-related-grid">
+                <li>
+                    <a href="/tools/password-generator/">
+                        <span class="tool-related-name">Password Generator</span>
+                        <span class="tool-related-desc">Create random passwords with letters, numbers and symbols.</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/tools/password-strength-checker/">
+                        <span class="tool-related-name">Password Strength Checker</span>
+                        <span class="tool-related-desc">Test how strong a password is before you use it.</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/tools/random-number-generator/">
+                        <span class="tool-related-name">Random Number Generator</span>
+                        <span class="tool-related-desc">Generate random numbers within any range you choose.</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/tools/uuid-generator/">
+                        <span class="tool-related-name">UUID Generator</span>
+                        <span class="tool-related-desc">Generate universally unique identifiers for development work.</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script>
+    (() => {
+        "use strict";
+
+        const WORDS = [
+            "acorn", "almond", "amber", "anchor", "apple", "arrow", "aspen", "atlas",
+            "autumn", "badge", "bamboo", "basil", "beacon", "bison", "blanket", "bloom",
+            "breeze", "bridge", "brook", "cabin", "cactus", "candle", "canyon", "cedar",
+            "cello", "chapel", "cider", "clover", "cobalt", "comet", "copper", "coral",
+            "cricket", "crystal", "dolphin", "dragon", "drift", "eagle", "echo", "ember",
+            "falcon", "feather", "fern", "fiddle", "flint", "forest", "fossil", "galaxy",
+            "garden", "geyser", "ginger", "glacier", "glimmer", "granite", "harbor", "hazel",
+            "helium", "hollow", "honey", "horizon", "island", "ivory", "jasper", "jungle",
+            "kettle", "lantern", "laurel", "lemon", "linen", "lotus", "lunar", "magnet",
+            "maple", "marble", "meadow", "meteor", "mirror", "mosaic", "mountain", "nectar",
+            "nickel", "nimbus", "noble", "oasis", "ocean", "olive", "onyx", "orbit",
+            "orchid", "otter", "paddle", "panda", "pebble", "pepper", "petal", "phoenix",
+            "pilot", "pine", "planet", "plaza", "pocket", "prairie", "prism", "puzzle",
+            "quartz", "quill", "rabbit", "raven", "reef", "ribbon", "river", "rocket",
+            "saddle", "sapphire", "saturn", "shadow", "signal", "silver", "sketch", "spruce",
+            "sunset", "thunder", "tiger", "timber", "topaz", "tulip", "tundra", "velvet",
+            "violet", "walnut", "whistle", "willow", "wizard", "yellow", "zephyr", "zenith"
+        ];
+
+        const countInput = document.getElementById("pp-count");
+        const separatorInput = document.getElementById("pp-separator");
+        const capitaliseInput = document.getElementById("pp-capitalise");
+        const numberInput = document.getElementById("pp-number");
+        const result = document.getElementById("pp-result");
+        const strength = document.getElementById("pp-strength");
+        const copyButton = document.getElementById("pp-copy");
+        const newButton = document.getElementById("pp-new");
+        const status = document.getElementById("tool-status");
+
+        function setStatus(message, isError = false) {
+            status.textContent = message;
+            status.classList.toggle("error", isError);
+        }
+
+        // Unbiased random index using the browser's cryptographic random source.
+        function randomIndex(max) {
+            const limit = Math.floor(4294967296 / max) * max;
+            const buffer = new Uint32Array(1);
+            let value;
+            do {
+                crypto.getRandomValues(buffer);
+                value = buffer[0];
+            } while (value >= limit);
+            return value % max;
+        }
+
+        function generate() {
+            let count = parseInt(countInput.value, 10);
+            if (!Number.isFinite(count)) {
+                count = 8;
+            }
+            count = Math.min(10, Math.max(3, count));
+            countInput.value = String(count);
+
+            const separator = separatorInput.value;
+            const parts = [];
+
+            for (let i = 0; i < count; i++) {
+                let word = WORDS[randomIndex(WORDS.length)];
+                if (capitaliseInput.checked) {
+                    word = word.charAt(0).toUpperCase() + word.slice(1);
+                }
+                parts.push(word);
+            }
+
+            let phrase = parts.join(separator);
+            if (numberInput.checked) {
+                const digits = String(randomIndex(100)).padStart(2, "0");
+                phrase += separator + digits;
+            }
+
+            result.value = phrase;
+
+            const bits = count * Math.log2(WORDS.length) + (numberInput.checked ? Math.log2(100) : 0);
+            strength.textContent = "About " + Math.round(bits) + " bits of randomness with this setting.";
+        }
+
+        async function copyPhrase() {
+            if (!result.value) {
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(result.value);
+                setStatus("Passphrase copied.");
+            } catch (error) {
+                result.select();
+                const copied = document.execCommand("copy");
+                setStatus(copied ? "Passphrase copied." : "Select the text and copy it manually.", !copied);
+            }
+        }
+
+        copyButton.addEventListener("click", copyPhrase);
+
+        newButton.addEventListener("click", () => {
+            generate();
+            setStatus("New passphrase generated.");
+        });
+
+        [countInput, separatorInput, capitaliseInput, numberInput].forEach((input) => {
+            input.addEventListener("change", generate);
+        });
+
+        generate();
+    })();
+    </script>
+
+    <!-- Keep the shared scripts consistent with the rest of MohakTools. -->
+    <script src="/assets/js/theme.js" defer></script>
+    <script src="/assets/js/header.js" defer></script>
+    <script src="/assets/js/footer.js" defer></script>
+    <script src="/assets/js/bookmark-prompt.js" defer></script>
+</body>
+</html>

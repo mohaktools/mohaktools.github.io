@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261116" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116" />
+  <link rel="shortcut icon" href="/favicon.ico?v=20261116" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261116" />
+  <meta name="apple-mobile-web-app-title" content="MohakTools" />
+  <link rel="manifest" href="/site.webmanifest?v=20261116" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mortgage Calculator Online: Home Loan EMI | MohakTools</title>
+  <meta name="description" content="Estimate your monthly home loan EMI, total interest and yearly repayment schedule with this free mortgage calculator. Amounts in rupees.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="canonical" href="https://mohaktools.com/tools/mortgage-calculator/">
+  <link rel="stylesheet" href="/assets/css/global.css">
+  <link rel="stylesheet" href="/assets/css/themes.css">
+
+  <meta property="og:title" content="Mortgage Calculator Online: Home Loan EMI | MohakTools">
+  <meta property="og:description" content="Estimate your monthly home loan EMI, total interest and yearly repayment schedule. Free and instant.">
+
+  <style>
+    /* ========================================
+       MohakTools - Mortgage Calculator
+       Theme-aware page-specific styles
+       Uses assets/css/themes.css variables
+    ======================================== */
+
+    .tool-page {
+        width: min(1100px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 24px 0 64px;
+        color: var(--color-text);
+    }
+
+    .tool-breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 24px;
+        font-size: 14px;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-breadcrumb a {
+        color: var(--color-primary);
+        text-decoration: none;
+    }
+
+    .tool-breadcrumb a:hover {
+        color: var(--color-primary-hover);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .tool-intro {
+        margin-bottom: 28px;
+    }
+
+    .tool-intro h1 {
+        margin: 0 0 12px;
+        font-size: clamp(30px, 5vw, 42px);
+        line-height: 1.2;
+        letter-spacing: -1px;
+    }
+
+    .tool-intro p {
+        max-width: 650px;
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.8;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-card {
+        min-width: 0;
+        padding: 24px;
+        color: var(--color-text);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg, 18px);
+        box-shadow: 0 8px 28px var(--color-card-shadow);
+    }
+
+    .tool-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 14px;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        font: inherit;
+        font-size: 15px;
+        color: var(--color-text);
+        background-color: var(--color-input-bg);
+        border: 1px solid var(--color-input-border);
+        border-radius: var(--radius-md, 12px);
+    }
+
+    .tool-input:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    .tool-status {
+        min-height: 20px;
+        margin: 16px 0 0;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-status.error {
+        color: var(--color-danger);
+    }
+
+    /* Calculator layout */
+
+    .mg-fields {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+    }
+
+    .mg-result {
+        margin-top: 24px;
+        padding: 22px;
+        text-align: center;
+        background-color: var(--color-surface-secondary);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md, 12px);
+    }
+
+    .mg-label {
+        display: block;
+        font-size: 14px;
+        color: var(--color-text-secondary);
+    }
+
+    .mg-big {
+        display: block;
+        margin-top: 6px;
+        font-size: clamp(30px, 6vw, 44px);
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+        color: var(--color-primary);
+    }
+
+    .mg-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 12px;
+        margin: 16px 0 0;
+    }
+
+    .mg-stats div {
+        padding: 14px 16px;
+        border: 1px solid var(--color-border);
+        border-radius: 12px;
+        background-color: var(--color-surface-secondary);
+    }
+
+    .mg-stats dt {
+        font-size: 13px;
+        color: var(--color-text-secondary);
+    }
+
+    .mg-stats dd {
+        margin: 4px 0 0;
+        font-size: 18px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--color-text);
+    }
+
+    .mg-table-wrap {
+        max-height: 340px;
+        margin-top: 20px;
+        overflow: auto;
+        border: 1px solid var(--color-border);
+        border-radius: 12px;
+    }
+
+    .mg-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .mg-table caption {
+        padding: 12px 14px;
+        text-align: left;
+        font-size: 13px;
+        color: var(--color-text-secondary);
+    }
+
+    .mg-table th,
+    .mg-table td {
+        padding: 9px 14px;
+        text-align: right;
+        white-space: nowrap;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .mg-table th {
+        position: sticky;
+        top: 0;
+        font-weight: 600;
+        color: var(--color-text);
+        background-color: var(--color-surface-secondary);
+    }
+
+    .mg-table th:first-child,
+    .mg-table td:first-child {
+        text-align: left;
+    }
+
+    .mg-table td {
+        color: var(--color-text-secondary);
+    }
+
+    /* SEO and related tools */
+
+    .tool-seo {
+        max-width: 850px;
+        margin: 44px auto 0;
+        padding-top: 28px;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .tool-seo h2,
+    .tool-related h2 {
+        margin: 0 0 14px;
+        font-size: 24px;
+        color: var(--color-text);
+    }
+
+    .tool-seo h3 {
+        margin: 22px 0 8px;
+        font-size: 16px;
+        color: var(--color-text);
+    }
+
+    .tool-seo p {
+        margin: 0 0 14px;
+        font-size: 15px;
+        line-height: 1.9;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-related {
+        margin-top: 44px;
+        padding-top: 28px;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .tool-related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .tool-related-grid a {
+        display: block;
+        height: 100%;
+        box-sizing: border-box;
+        padding: 16px 18px;
+        color: inherit;
+        text-decoration: none;
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 12px;
+        transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .tool-related-grid a:hover,
+    .tool-related-grid a:focus-visible {
+        border-color: var(--color-primary);
+        box-shadow: var(--color-card-shadow);
+        transform: translateY(-2px);
+    }
+
+    .tool-related-name {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--color-primary);
+    }
+
+    .tool-related-desc {
+        display: block;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--color-text-secondary);
+    }
+
+    @media (max-width: 600px) {
+        .tool-page {
+            width: calc(100% - 24px);
+            padding-top: 16px;
+        }
+
+        .tool-card {
+            padding: 16px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .tool-related-grid a {
+            transition: none;
+        }
+
+        .tool-related-grid a:hover,
+        .tool-related-grid a:focus-visible {
+            transform: none;
+        }
+    }
+</style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "MohakTools Mortgage Calculator",
+    "url": "https://mohaktools.com/tools/mortgage-calculator/",
+    "description": "A free mortgage calculator that estimates monthly home loan EMI, total interest and a yearly repayment schedule.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/css/tool-page.css">
+</head>
+
+<body>
+    <script src="/assets/js/tools-registry.js" defer></script>
+    <div id="site-header"></div>
+
+    <main class="tool-page">
+        <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/tools/?category=calculators">Calculators</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Mortgage Calculator</span>
+        </nav>
+
+        <header class="tool-intro">
+            <h1>Mortgage Calculator</h1>
+            <p>
+                Enter the property price, your down payment, the interest rate
+                and the loan term. See your monthly EMI, the total interest you
+                will pay and a year-by-year breakdown of the loan.
+            </p>
+        </header>
+
+        <section class="tool-card" aria-label="Mortgage calculator">
+            <form id="mg-form">
+                <div class="mg-fields">
+                    <label class="tool-field">
+                        Property price (₹)
+                        <input class="tool-input" id="mg-price" type="number"
+                               min="1" step="10000" value="5000000">
+                    </label>
+
+                    <label class="tool-field">
+                        Down payment (₹)
+                        <input class="tool-input" id="mg-down" type="number"
+                               min="0" step="10000" value="1000000">
+                    </label>
+
+                    <label class="tool-field">
+                        Interest rate (% a year)
+                        <input class="tool-input" id="mg-rate" type="number"
+                               min="0" max="40" step="0.05" value="8.5">
+                    </label>
+
+                    <label class="tool-field">
+                        Loan term (years)
+                        <input class="tool-input" id="mg-years" type="number"
+                               min="1" max="50" step="1" value="20">
+                    </label>
+                </div>
+            </form>
+
+            <div class="mg-result" aria-live="polite">
+                <span class="mg-label">Monthly EMI</span>
+                <output class="mg-big" id="mg-emi">₹0</output>
+            </div>
+
+            <dl class="mg-stats">
+                <div>
+                    <dt>Loan amount</dt>
+                    <dd id="mg-loan">₹0</dd>
+                </div>
+                <div>
+                    <dt>Total interest</dt>
+                    <dd id="mg-interest">₹0</dd>
+                </div>
+                <div>
+                    <dt>Total repayment</dt>
+                    <dd id="mg-total">₹0</dd>
+                </div>
+            </dl>
+
+            <div class="mg-table-wrap">
+                <table class="mg-table">
+                    <caption>Year-by-year breakdown</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Year</th>
+                            <th scope="col">Principal paid</th>
+                            <th scope="col">Interest paid</th>
+                            <th scope="col">Balance left</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mg-schedule"></tbody>
+                </table>
+            </div>
+
+            <p class="tool-status" id="tool-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="tool-seo">
+            <h2>Free Online Mortgage Calculator</h2>
+
+            <h3>About this tool</h3>
+            <p>
+                The MohakTools Mortgage Calculator estimates the repayment on a
+                home loan. Your loan amount is the property price minus your
+                down payment. The calculator spreads that amount over the loan
+                term at the interest rate you enter, using equal monthly
+                instalments (EMI) that cover both interest and principal.
+            </p>
+            <p>
+                Early in a loan most of each instalment is interest. The
+                yearly table shows how that balance shifts over time, so you
+                can see how much of the loan you have repaid and how much is
+                still outstanding at the end of each year.
+            </p>
+
+            <h2>FAQ</h2>
+
+            <h3>Does the EMI include insurance or property tax?</h3>
+            <p>
+                No. The EMI covers only principal and interest on the loan.
+                Stamp duty, registration fees, insurance, maintenance and
+                property tax are extra costs to budget for separately.
+            </p>
+
+            <h3>How does a bigger down payment help?</h3>
+            <p>
+                A larger down payment lowers the loan amount, which lowers both
+                the monthly EMI and the total interest you pay over the term.
+            </p>
+
+            <h3>Are the figures exact?</h3>
+            <p>
+                The results are estimates. Lenders calculate interest on their
+                own schedules and round amounts in their own way, so the
+                figures on your loan offer may differ slightly.
+            </p>
+        </section>
+
+        <section class="tool-related" aria-labelledby="related-tools-heading">
+            <h2 id="related-tools-heading">Related loan and salary calculators</h2>
+
+            <ul class="tool-related-grid">
+                <li>
+                    <a href="/tools/loan-emi-calculator/">
+                        <span class="tool-related-name">Loan EMI Calculator</span>
+                        <span class="tool-related-desc">Estimate monthly instalments and interest on any loan.</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/tools/loan-prepayment-calculator/">
+                        <span class="tool-related-name">Loan Prepayment Calculator</span>
+                        <span class="tool-related-desc">See how prepaying part of a loan cuts interest and tenure.</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/tools/inhand-salary-calculator/">
+                        <span class="tool-related-name">In-Hand Salary Calculator</span>
+                        <span class="tool-related-desc">Work out take-home pay after deductions to plan your EMI.</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/tools/income-tax-calculator/">
+                        <span class="tool-related-name">Income Tax Calculator</span>
+                        <span class="tool-related-desc">Estimate income tax under the new and old regimes.</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script>
+    (() => {
+        "use strict";
+
+        const form = document.getElementById("mg-form");
+        const priceInput = document.getElementById("mg-price");
+        const downInput = document.getElementById("mg-down");
+        const rateInput = document.getElementById("mg-rate");
+        const yearsInput = document.getElementById("mg-years");
+        const emiOutput = document.getElementById("mg-emi");
+        const loanOutput = document.getElementById("mg-loan");
+        const interestOutput = document.getElementById("mg-interest");
+        const totalOutput = document.getElementById("mg-total");
+        const scheduleBody = document.getElementById("mg-schedule");
+        const status = document.getElementById("tool-status");
+
+        const money = (value) => value.toLocaleString("en-IN", {
+            style: "currency",
+            currency: "INR",
+            maximumFractionDigits: 0
+        });
+
+        function setStatus(message, isError = false) {
+            status.textContent = message;
+            status.classList.toggle("error", isError);
+        }
+
+        function monthlyEmi(principal, annualRate, months) {
+            const monthlyRate = annualRate / 100 / 12;
+            if (monthlyRate === 0) {
+                return principal / months;
+            }
+            const factor = Math.pow(1 + monthlyRate, months);
+            return principal * monthlyRate * factor / (factor - 1);
+        }
+
+        function buildSchedule(principal, annualRate, emi, months) {
+            const monthlyRate = annualRate / 100 / 12;
+            const rows = [];
+            let balance = principal;
+            let yearPrincipal = 0;
+            let yearInterest = 0;
+
+            for (let month = 1; month <= months; month++) {
+                const interest = balance * monthlyRate;
+                const principalPart = emi - interest;
+                balance -= principalPart;
+                yearInterest += interest;
+                yearPrincipal += principalPart;
+
+                if (month % 12 === 0 || month === months) {
+                    rows.push({
+                        year: Math.ceil(month / 12),
+                        principal: yearPrincipal,
+                        interest: yearInterest,
+                        balance: Math.max(0, balance)
+                    });
+                    yearPrincipal = 0;
+                    yearInterest = 0;
+                }
+            }
+            return rows;
+        }
+
+        function renderSchedule(rows) {
+            scheduleBody.textContent = "";
+
+            rows.forEach((row) => {
+                const tr = document.createElement("tr");
+                [
+                    String(row.year),
+                    money(row.principal),
+                    money(row.interest),
+                    money(row.balance)
+                ].forEach((value) => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    tr.append(cell);
+                });
+                scheduleBody.append(tr);
+            });
+        }
+
+        function calculate() {
+            const price = Number(priceInput.value);
+            const down = Number(downInput.value);
+            const rate = Number(rateInput.value);
+            const years = Number(yearsInput.value);
+
+            if (!(price > 0)) {
+                setStatus("Enter a property price above zero.", true);
+                return;
+            }
+            if (!(down >= 0) || down >= price) {
+                setStatus("The down payment must be zero or more and less than the property price.", true);
+                return;
+            }
+            if (!(rate >= 0) || rate > 40) {
+                setStatus("Enter an interest rate between 0 and 40 percent.", true);
+                return;
+            }
+            if (!(years > 0) || years > 50) {
+                setStatus("Enter a loan term between 1 and 50 years.", true);
+                return;
+            }
+
+            const loan = price - down;
+            const months = Math.round(years * 12);
+            const emi = monthlyEmi(loan, rate, months);
+            const total = emi * months;
+            const interest = total - loan;
+
+            emiOutput.textContent = money(Math.round(emi));
+            loanOutput.textContent = money(loan);
+            interestOutput.textContent = money(Math.max(0, interest));
+            totalOutput.textContent = money(total);
+
+            renderSchedule(buildSchedule(loan, rate, emi, months));
+            setStatus(loan === 0
+                ? "No loan is needed when the down payment covers the full price."
+                : "Estimate based on equal monthly instalments over " + months + " months.");
+        }
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            calculate();
+        });
+
+        form.addEventListener("input", calculate);
+
+        calculate();
+    })();
+    </script>
+
+    <!-- Keep the shared scripts consistent with the rest of MohakTools. -->
+    <script src="/assets/js/theme.js" defer></script>
+    <script src="/assets/js/header.js" defer></script>
+    <script src="/assets/js/footer.js" defer></script>
+    <script src="/assets/js/bookmark-prompt.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261116" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116" />
+  <link rel="shortcut icon" href="/favicon.ico?v=20261116" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261116" />
+  <meta name="apple-mobile-web-app-title" content="MohakTools" />
+  <link rel="manifest" href="/site.webmanifest?v=20261116" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Kanban Board Online: Free &amp; Simple | MohakTools</title>
+  <meta name="description" content="Organise your tasks on a free online Kanban board with To do, Doing and Done columns. Move cards between columns. Saved in your browser.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="canonical" href="https://mohaktools.com/tools/kanban-board/">
+  <link rel="stylesheet" href="/assets/css/global.css">
+  <link rel="stylesheet" href="/assets/css/themes.css">
+
+  <meta property="og:title" content="Kanban Board Online: Free &amp; Simple | MohakTools">
+  <meta property="og:description" content="Organise your tasks on a free online Kanban board with To do, Doing and Done columns. Saved in your browser.">
+
+  <style>
+    /* ========================================
+       MohakTools - Kanban Board
+       Theme-aware page-specific styles
+       Uses assets/css/themes.css variables
+    ======================================== */
+
+    .tool-page {
+        width: min(1100px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 24px 0 64px;
+        color: var(--color-text);
+    }
+
+    .tool-breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 24px;
+        font-size: 14px;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-breadcrumb a {
+        color: var(--color-primary);
+        text-decoration: none;
+    }
+
+    .tool-breadcrumb a:hover {
+        color: var(--color-primary-hover);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .tool-intro {
+        margin-bottom: 28px;
+    }
+
+    .tool-intro h1 {
+        margin: 0 0 12px;
+        font-size: clamp(30px, 5vw, 42px);
+        line-height: 1.2;
+        letter-spacing: -1px;
+    }
+
+    .tool-intro p {
+        max-width: 650px;
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.8;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-card {
+        min-width: 0;
+        padding: 24px;
+        color: var(--color-text);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg, 18px);
+        box-shadow: 0 8px 28px var(--color-card-shadow);
+    }
+
+    .tool-input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        font: inherit;
+        font-size: 15px;
+        color: var(--color-text);
+        background-color: var(--color-input-bg);
+        border: 1px solid var(--color-input-border);
+        border-radius: var(--radius-md, 12px);
+    }
+
+    .tool-btn {
+        padding: 10px 16px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--color-text);
+        background-color: var(--color-surface-secondary);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md, 12px);
+        cursor: pointer;
+        transition: border-color 180ms ease, background-color 180ms ease, transform 150ms ease;
+    }
+
+    .tool-btn:hover {
+        border-color: var(--color-primary);
+    }
+
+    .tool-btn:active {
+        transform: scale(0.97);
+    }
+
+    .tool-btn.primary {
+        color: var(--color-primary-text);
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+    }
+
+    .tool-btn.primary:hover {
+        background-color: var(--color-primary-hover);
+        border-color: var(--color-primary-hover);
+    }
+
+    .tool-btn:focus-visible,
+    .tool-input:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    .tool-status {
+        min-height: 20px;
+        margin: 14px 0 0;
+        font-size: 13px;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-status.error {
+        color: var(--color-danger);
+    }
+
+    /* Kanban board */
+
+    .kb-form {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .kb-form .tool-input {
+        flex: 1;
+    }
+
+    .kb-board {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        align-items: start;
+    }
+
+    .kb-col {
+        min-width: 0;
+        min-height: 220px;
+        padding: 12px;
+        background-color: var(--color-surface-secondary);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md, 12px);
+        transition: border-color 180ms ease;
+    }
+
+    .kb-col.over {
+        border-color: var(--color-primary);
+    }
+
+    .kb-col-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 0 10px;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .kb-count {
+        padding: 2px 9px;
+        font-size: 12px;
+        color: var(--color-text-secondary);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 999px;
+    }
+
+    .kb-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .kb-task {
+        min-width: 0;
+        padding: 10px 12px;
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 10px;
+        cursor: grab;
+        overflow-wrap: anywhere;
+        animation: kb-in 220ms ease;
+        transition: border-color 180ms ease, opacity 180ms ease;
+    }
+
+    .kb-task:hover {
+        border-color: var(--color-primary);
+    }
+
+    .kb-task.dragging {
+        opacity: 0.5;
+    }
+
+    .kb-text {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .kb-actions {
+        display: flex;
+        gap: 6px;
+    }
+
+    .kb-actions button {
+        padding: 4px 9px;
+        font: inherit;
+        font-size: 12px;
+        color: var(--color-text);
+        background-color: var(--color-surface-secondary);
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .kb-actions button:hover:not(:disabled) {
+        border-color: var(--color-primary);
+    }
+
+    .kb-actions button:disabled {
+        opacity: 0.4;
+        cursor: default;
+    }
+
+    .kb-actions .kb-del:hover {
+        border-color: var(--color-danger);
+        color: var(--color-danger);
+    }
+
+    .kb-empty {
+        padding: 8px 4px;
+        font-size: 13px;
+        color: var(--color-text-secondary);
+    }
+
+    .kb-tools {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 16px;
+    }
+
+    @keyframes kb-in {
+        from { opacity: 0; transform: translateY(-4px); }
+        to { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 760px) {
+        .kb-board {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .kb-col {
+            min-height: 0;
+        }
+    }
+
+    /* SEO and related tools */
+
+    .tool-seo {
+        max-width: 850px;
+        margin: 44px auto 0;
+        padding-top: 28px;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .tool-seo h2,
+    .tool-related h2 {
+        margin: 0 0 14px;
+        font-size: 24px;
+        color: var(--color-text);
+    }
+
+    .tool-seo h3 {
+        margin: 22px 0 8px;
+        font-size: 16px;
+        color: var(--color-text);
+    }
+
+    .tool-seo p {
+        margin: 0 0 14px;
+        font-size: 15px;
+        line-height: 1.9;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-related {
+        margin-top: 44px;
+        padding-top: 28px;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .tool-related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .tool-related-grid a {
+        display: block;
+        height: 100%;
+        box-sizing: border-box;
+        padding: 16px 18px;
+        color: inherit;
+        text-decoration: none;
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 12px;
+        transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .tool-related-grid a:hover,
+    .tool-related-grid a:focus-visible {
+        border-color: var(--color-primary);
+        box-shadow: var(--color-card-shadow);
+        transform: translateY(-2px);
+    }
+
+    .tool-related-name {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--color-primary);
+    }
+
+    .tool-related-desc {
+        display: block;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--color-text-secondary);
+    }
+
+    @media (max-width: 600px) {
+        .tool-page {
+            width: calc(100% - 24px);
+            padding-top: 16px;
+        }
+
+        .tool-card {
+            padding: 16px;
+        }
+
+        .kb-form {
+            flex-direction: column;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .tool-btn,
+        .tool-related-grid a,
+        .kb-col,
+        .kb-task {
+            transition: none;
+            animation: none;
+        }
+
+        .tool-related-grid a:hover,
+        .tool-related-grid a:focus-visible {
+            transform: none;
+        }
+    }
+</style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "MohakTools Kanban Board",
+    "url": "https://mohaktools.com/tools/kanban-board/",
+    "description": "A free online Kanban board with To do, Doing and Done columns for organising tasks in your browser.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/css/tool-page.css">
+</head>
+
+<body>
+    <script src="/assets/js/tools-registry.js" defer></script>
+    <div id="site-header"></div>
+
+    <main class="tool-page">
+        <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/tools/?category=time-tools">Time &amp; Productivity</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Kanban Board</span>
+        </nav>
+
+        <header class="tool-intro">
+            <h1>Kanban Board</h1>
+            <p>
+                Organise your work into To do, Doing and Done. Add tasks,
+                move them between columns and keep your progress saved in
+                this browser.
+            </p>
+        </header>
+
+        <section class="tool-card" aria-label="Kanban board">
+            <form class="kb-form" id="kb-form">
+                <input class="tool-input" id="kb-input" type="text"
+                       maxlength="120" placeholder="What needs doing?"
+                       aria-label="New task">
+                <button class="tool-btn primary" type="submit">Add task</button>
+            </form>
+
+            <div class="kb-board" id="kb-board"></div>
+
+            <div class="kb-tools">
+                <button class="tool-btn" type="button" id="kb-clear">Clear done</button>
+            </div>
+
+            <p class="tool-status" id="tool-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="tool-seo">
+            <h2>Free Online Kanban Board</h2>
+
+            <h3>About this tool</h3>
+            <p>
+                The MohakTools Kanban Board helps you see where each task
+                stands. Every card sits in one of three columns: To do for
+                work that has not started, Doing for work in progress, and
+                Done for finished items. Seeing the whole flow in one place
+                makes it easier to spot what is stuck and what to pick up
+                next.
+            </p>
+            <p>
+                It suits students planning assignments, freelancers tracking
+                client work, and anyone running a small household or side
+                project. Nothing needs an account. Your tasks stay in your
+                browser on the device you are using.
+            </p>
+
+            <h2>FAQ</h2>
+
+            <h3>Are my tasks saved?</h3>
+            <p>
+                Yes. Tasks are stored in your browser's local storage, so
+                they remain after you close the page. Clearing site data or
+                switching to another browser or device will remove them.
+            </p>
+
+            <h3>Can I move tasks on my phone?</h3>
+            <p>
+                Yes. Use the arrow buttons on each card. Drag and drop works
+                best with a mouse or trackpad on desktop browsers.
+            </p>
+
+            <h3>What does Clear done do?</h3>
+            <p>
+                It removes every task in the Done column. Tasks in To do and
+                Doing are not affected.
+            </p>
+        </section>
+
+        <section class="tool-related" aria-labelledby="related-tools-heading">
+            <h2 id="related-tools-heading">Related productivity tools</h2>
+
+            <ul class="tool-related-grid">
+                <li>
+                    <a href="/tools/todo-list/">
+                        <span class="tool-related-name">To-Do List</span>
+                        <span class="tool-related-desc">Keep a simple checklist in your browser for quick daily tasks.</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/tools/pomodoro-timer/">
+                        <span class="tool-related-name">Pomodoro Timer</span>
+                        <span class="tool-related-desc">Work in focused sessions with short breaks in between.</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/tools/habit-tracker/">
+                        <span class="tool-related-name">Habit Tracker</span>
+                        <span class="tool-related-desc">Track daily habits and build streaks over time.</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/tools/calendar/">
+                        <span class="tool-related-name">Calendar</span>
+                        <span class="tool-related-desc">View dates and plan your month at a glance.</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script>
+    (() => {
+        "use strict";
+
+        const KEY = "mohaktools-kanban";
+        const COLUMNS = [
+            { id: "todo", name: "To do" },
+            { id: "doing", name: "Doing" },
+            { id: "done", name: "Done" }
+        ];
+
+        const form = document.getElementById("kb-form");
+        const input = document.getElementById("kb-input");
+        const board = document.getElementById("kb-board");
+        const clearButton = document.getElementById("kb-clear");
+        const status = document.getElementById("tool-status");
+
+        function loadTasks() {
+            try {
+                const data = JSON.parse(localStorage.getItem(KEY));
+                if (!Array.isArray(data)) {
+                    return [];
+                }
+                return data.filter((task) =>
+                    task &&
+                    typeof task.id === "string" &&
+                    typeof task.text === "string" &&
+                    COLUMNS.some((column) => column.id === task.status)
+                );
+            } catch (error) {
+                return [];
+            }
+        }
+
+        let tasks = loadTasks();
+
+        function saveTasks() {
+            try {
+                localStorage.setItem(KEY, JSON.stringify(tasks));
+            } catch (error) {
+                setStatus("Could not save. Browser storage may be turned off.", true);
+            }
+        }
+
+        function setStatus(message, isError = false) {
+            status.textContent = message;
+            status.classList.toggle("error", isError);
+        }
+
+        function createId() {
+            return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        }
+
+        function makeButton(label, ariaLabel, onClick, extraClass = "") {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = label;
+            button.setAttribute("aria-label", ariaLabel);
+            if (extraClass) {
+                button.className = extraClass;
+            }
+            button.addEventListener("click", onClick);
+            return button;
+        }
+
+        function moveTask(id, columnId) {
+            const task = tasks.find((item) => item.id === id);
+            if (!task || task.status === columnId) {
+                return;
+            }
+            task.status = columnId;
+            saveTasks();
+            render();
+        }
+
+        function step(id, direction) {
+            const task = tasks.find((item) => item.id === id);
+            if (!task) {
+                return;
+            }
+            const index = COLUMNS.findIndex((column) => column.id === task.status);
+            const next = COLUMNS[index + direction];
+            if (next) {
+                moveTask(id, next.id);
+                setStatus("Moved to " + next.name + ".");
+            }
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter((task) => task.id !== id);
+            saveTasks();
+            render();
+            setStatus("Task deleted.");
+        }
+
+        function buildCard(task, index) {
+            const item = document.createElement("li");
+            item.className = "kb-task";
+            item.draggable = true;
+            item.dataset.id = task.id;
+
+            const text = document.createElement("span");
+            text.className = "kb-text";
+            text.textContent = task.text;
+
+            const actions = document.createElement("div");
+            actions.className = "kb-actions";
+
+            const back = makeButton("←", `Move "${task.text}" to the previous column`, () => step(task.id, -1));
+            back.disabled = index === 0;
+
+            const forward = makeButton("→", `Move "${task.text}" to the next column`, () => step(task.id, 1));
+            forward.disabled = index === COLUMNS.length - 1;
+
+            const remove = makeButton("✕", `Delete "${task.text}"`, () => deleteTask(task.id), "kb-del");
+
+            actions.append(back, forward, remove);
+            item.append(text, actions);
+            return item;
+        }
+
+        function render() {
+            board.textContent = "";
+
+            COLUMNS.forEach((column, index) => {
+                const columnTasks = tasks.filter((task) => task.status === column.id);
+
+                const section = document.createElement("section");
+                section.className = "kb-col";
+                section.dataset.column = column.id;
+
+                const head = document.createElement("h2");
+                head.className = "kb-col-head";
+                head.textContent = column.name;
+
+                const count = document.createElement("span");
+                count.className = "kb-count";
+                count.textContent = String(columnTasks.length);
+                head.append(count);
+
+                const list = document.createElement("ul");
+                list.className = "kb-list";
+
+                if (!columnTasks.length) {
+                    const empty = document.createElement("li");
+                    empty.className = "kb-empty";
+                    empty.textContent = "No tasks here yet.";
+                    list.append(empty);
+                }
+
+                columnTasks.forEach((task) => list.append(buildCard(task, index)));
+
+                section.append(head, list);
+                board.append(section);
+            });
+        }
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const text = input.value.trim();
+            if (!text) {
+                setStatus("Type a task before adding it.", true);
+                input.focus();
+                return;
+            }
+
+            tasks.push({ id: createId(), text, status: "todo" });
+            input.value = "";
+            saveTasks();
+            render();
+            setStatus("Task added to To do.");
+            input.focus();
+        });
+
+        clearButton.addEventListener("click", () => {
+            const before = tasks.length;
+            tasks = tasks.filter((task) => task.status !== "done");
+            saveTasks();
+            render();
+            setStatus(before === tasks.length ? "No completed tasks to clear." : "Completed tasks cleared.");
+        });
+
+        board.addEventListener("dragstart", (event) => {
+            const item = event.target.closest(".kb-task");
+            if (!item) {
+                return;
+            }
+            event.dataTransfer.setData("text/plain", item.dataset.id);
+            event.dataTransfer.effectAllowed = "move";
+            item.classList.add("dragging");
+        });
+
+        board.addEventListener("dragend", (event) => {
+            const item = event.target.closest(".kb-task");
+            if (item) {
+                item.classList.remove("dragging");
+            }
+            board.querySelectorAll(".kb-col.over").forEach((column) => column.classList.remove("over"));
+        });
+
+        board.addEventListener("dragover", (event) => {
+            const column = event.target.closest(".kb-col");
+            if (!column) {
+                return;
+            }
+            event.preventDefault();
+            column.classList.add("over");
+        });
+
+        board.addEventListener("dragleave", (event) => {
+            const column = event.target.closest(".kb-col");
+            if (column && !column.contains(event.relatedTarget)) {
+                column.classList.remove("over");
+            }
+        });
+
+        board.addEventListener("drop", (event) => {
+            const column = event.target.closest(".kb-col");
+            if (!column) {
+                return;
+            }
+            event.preventDefault();
+            column.classList.remove("over");
+            const id = event.dataTransfer.getData("text/plain");
+            if (id) {
+                moveTask(id, column.dataset.column);
+            }
+        });
+
+        render();
+    })();
+    </script>
+
+    <!-- Keep the shared scripts consistent with the rest of MohakTools. -->
+    <script src="/assets/js/theme.js" defer></script>
+    <script src="/assets/js/header.js" defer></script>
+    <script src="/assets/js/footer.js" defer></script>
+    <script src="/assets/js/bookmark-prompt.js" defer></script>
+</body>
+</html>

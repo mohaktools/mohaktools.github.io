@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261116" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116" />
+  <link rel="shortcut icon" href="/favicon.ico?v=20261116" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261116" />
+  <meta name="apple-mobile-web-app-title" content="MohakTools" />
+  <link rel="manifest" href="/site.webmanifest?v=20261116" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Color Extractor Online: Get Colours From an Image | MohakTools</title>
+  <meta name="description" content="Upload an image and extract its main colours as HEX and RGB codes. Free colour extractor that works in your browser. Your image stays on your device.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="canonical" href="https://mohaktools.com/tools/color-extractor/">
+  <link rel="stylesheet" href="/assets/css/global.css">
+  <link rel="stylesheet" href="/assets/css/themes.css">
+
+  <meta property="og:title" content="Color Extractor Online: Get Colours From an Image | MohakTools">
+  <meta property="og:description" content="Upload an image and extract its main colours as HEX and RGB codes. Your image stays on your device.">
+
+  <style>
+    /* ========================================
+       MohakTools - Color Extractor
+       Theme-aware page-specific styles
+       Uses assets/css/themes.css variables
+    ======================================== */
+
+    .tool-page {
+        width: min(1100px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 24px 0 64px;
+        color: var(--color-text);
+    }
+
+    .tool-breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 24px;
+        font-size: 14px;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-breadcrumb a {
+        color: var(--color-primary);
+        text-decoration: none;
+    }
+
+    .tool-breadcrumb a:hover {
+        color: var(--color-primary-hover);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .tool-intro {
+        margin-bottom: 28px;
+    }
+
+    .tool-intro h1 {
+        margin: 0 0 12px;
+        font-size: clamp(30px, 5vw, 42px);
+        line-height: 1.2;
+        letter-spacing: -1px;
+    }
+
+    .tool-intro p {
+        max-width: 650px;
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.8;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-card {
+        min-width: 0;
+        padding: 24px;
+        color: var(--color-text);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg, 18px);
+        box-shadow: 0 8px 28px var(--color-card-shadow);
+    }
+
+    .tool-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 14px;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        font: inherit;
+        font-size: 15px;
+        color: var(--color-text);
+        background-color: var(--color-input-bg);
+        border: 1px solid var(--color-input-border);
+        border-radius: var(--radius-md, 12px);
+    }
+
+    .tool-input:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    .tool-status {
+        min-height: 20px;
+        margin: 16px 0 0;
+        font-size: 13px;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-status.error {
+        color: var(--color-danger);
+    }
+
+    /* Colour extractor */
+
+    .ce-drop {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 160px;
+        padding: 20px;
+        box-sizing: border-box;
+        text-align: center;
+        cursor: pointer;
+        color: var(--color-text-secondary);
+        background-color: var(--color-input-bg);
+        border: 1px dashed var(--color-input-border);
+        border-radius: var(--radius-lg, 18px);
+        transition: border-color 180ms ease;
+    }
+
+    .ce-drop:hover,
+    .ce-drop.over {
+        border-color: var(--color-primary);
+    }
+
+    .ce-drop:focus-within {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 3px;
+    }
+
+    .ce-drop-text {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--color-text);
+    }
+
+    .ce-drop-hint {
+        font-size: 12px;
+    }
+
+    .ce-file {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .ce-preview {
+        display: block;
+        max-width: 100%;
+        max-height: 260px;
+        margin: 20px auto 0;
+        border: 1px solid var(--color-border);
+        border-radius: 12px;
+    }
+
+    .ce-controls {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .ce-controls .tool-field {
+        width: 180px;
+        max-width: 100%;
+    }
+
+    .ce-swatches {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+        margin: 20px 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .ce-swatch {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px;
+        background-color: var(--color-surface-secondary);
+        border: 1px solid var(--color-border);
+        border-radius: 12px;
+    }
+
+    .ce-chip {
+        display: block;
+        height: 72px;
+        border: 1px solid var(--color-border);
+        border-radius: 10px;
+    }
+
+    .ce-hex {
+        padding: 2px 0;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        text-align: left;
+        color: var(--color-text);
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    .ce-hex:hover {
+        color: var(--color-primary);
+    }
+
+    .ce-hex:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    .ce-meta {
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--color-text-secondary);
+    }
+
+    /* SEO and related tools */
+
+    .tool-seo {
+        max-width: 850px;
+        margin: 44px auto 0;
+        padding-top: 28px;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .tool-seo h2,
+    .tool-related h2 {
+        margin: 0 0 14px;
+        font-size: 24px;
+        color: var(--color-text);
+    }
+
+    .tool-seo h3 {
+        margin: 22px 0 8px;
+        font-size: 16px;
+        color: var(--color-text);
+    }
+
+    .tool-seo p {
+        margin: 0 0 14px;
+        font-size: 15px;
+        line-height: 1.9;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-related {
+        margin-top: 44px;
+        padding-top: 28px;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .tool-related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .tool-related-grid a {
+        display: block;
+        height: 100%;
+        box-sizing: border-box;
+        padding: 16px 18px;
+        color: inherit;
+        text-decoration: none;
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 12px;
+        transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .tool-related-grid a:hover,
+    .tool-related-grid a:focus-visible {
+        border-color: var(--color-primary);
+        box-shadow: var(--color-card-shadow);
+        transform: translateY(-2px);
+    }
+
+    .tool-related-name {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--color-primary);
+    }
+
+    .tool-related-desc {
+        display: block;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--color-text-secondary);
+    }
+
+    @media (max-width: 600px) {
+        .tool-page {
+            width: calc(100% - 24px);
+            padding-top: 16px;
+        }
+
+        .tool-card {
+            padding: 16px;
+        }
+
+        .ce-controls .tool-field {
+            width: 100%;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ce-drop,
+        .tool-related-grid a {
+            transition: none;
+        }
+
+        .tool-related-grid a:hover,
+        .tool-related-grid a:focus-visible {
+            transform: none;
+        }
+    }
+</style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "MohakTools Color Extractor",
+    "url": "https://mohaktools.com/tools/color-extractor/",
+    "description": "A free online colour extractor that finds the main colours in an image and gives HEX and RGB codes. Images are processed in the browser.",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/css/tool-page.css">
+</head>
+
+<body>
+    <script src="/assets/js/tools-registry.js" defer></script>
+    <div id="site-header"></div>
+
+    <main class="tool-page">
+        <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/tools/?category=developer-tools">Developer Tools</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Color Extractor</span>
+        </nav>
+
+        <header class="tool-intro">
+            <h1>Color Extractor</h1>
+            <p>
+                Upload a photo, logo or design and see its main colours as
+                HEX and RGB codes. Click any HEX code to copy it.
+            </p>
+        </header>
+
+        <section class="tool-card" aria-label="Colour extractor">
+            <label class="ce-drop" id="ce-drop">
+                <input class="ce-file" id="ce-file" type="file" accept="image/*">
+                <span class="ce-drop-text">Choose an image or drop one here</span>
+                <span class="ce-drop-hint">JPG, PNG, WebP or GIF. The image stays on your device.</span>
+            </label>
+
+            <img class="ce-preview" id="ce-preview" alt="Preview of the selected image" hidden>
+
+            <div class="ce-controls">
+                <label class="tool-field">
+                    Colours to find
+                    <select class="tool-input" id="ce-count">
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6" selected>6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                    </select>
+                </label>
+            </div>
+
+            <ul class="ce-swatches" id="ce-swatches" aria-label="Extracted colours"></ul>
+
+            <p class="tool-status" id="tool-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="tool-seo">
+            <h2>Free Online Colour Extractor</h2>
+
+            <h3>About this tool</h3>
+            <p>
+                The MohakTools Color Extractor finds the dominant colours in an
+                image. It is useful for building a palette from a photo, matching
+                a brand's logo, picking accent colours for a website, or
+                checking the colours used in a design you admire.
+            </p>
+            <p>
+                The tool scales your image down, groups similar pixels together
+                and reports the average colour of each group, sorted from the
+                most common to the least. Results are shown as HEX codes for
+                CSS and design tools, along with RGB values and the share of
+                the image each colour covers.
+            </p>
+
+            <h2>FAQ</h2>
+
+            <h3>Is my image uploaded anywhere?</h3>
+            <p>
+                No. The image is read and analysed in your browser. It is not
+                sent to a server.
+            </p>
+
+            <h3>Why do the results differ from a palette generator?</h3>
+            <p>
+                A palette generator builds colours from one base colour using
+                colour rules. This tool samples the colours that are actually in
+                your image, so the results reflect the picture itself.
+            </p>
+
+            <h3>How are transparent areas handled?</h3>
+            <p>
+                Transparent and nearly transparent pixels are ignored, so a PNG
+                logo with a transparent background gives you the colours of the
+                logo itself.
+            </p>
+
+            <h3>Why are some colours close to each other?</h3>
+            <p>
+                Photos contain many shades of the same colour. If you want
+                fewer, very different colours, choose a smaller number of colours
+                in the list.
+            </p>
+        </section>
+
+        <section class="tool-related" aria-labelledby="related-tools-heading">
+            <h2 id="related-tools-heading">Related colour and design tools</h2>
+
+            <ul class="tool-related-grid">
+                <li>
+                    <a href="/tools/colour-picker/">
+                        <span class="tool-related-name">Colour Picker</span>
+                        <span class="tool-related-desc">Pick colours and copy their HEX, RGB and HSL values.</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/tools/color-palette-generator/">
+                        <span class="tool-related-name">Color Palette Generator</span>
+                        <span class="tool-related-desc">Build a colour palette from one base colour.</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/tools/color-code-converter/">
+                        <span class="tool-related-name">Color Code Converter</span>
+                        <span class="tool-related-desc">Convert HEX, RGB and HSL colour codes.</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/tools/css-gradient-boxshadow/">
+                        <span class="tool-related-name">CSS Gradient &amp; Box Shadow</span>
+                        <span class="tool-related-desc">Generate CSS gradients and box shadows visually.</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script>
+    (() => {
+        "use strict";
+
+        const MAX_SIDE = 120;
+
+        const drop = document.getElementById("ce-drop");
+        const fileInput = document.getElementById("ce-file");
+        const preview = document.getElementById("ce-preview");
+        const countSelect = document.getElementById("ce-count");
+        const swatches = document.getElementById("ce-swatches");
+        const status = document.getElementById("tool-status");
+        const canvas = document.createElement("canvas");
+
+        let currentUrl = null;
+
+        function setStatus(message, isError = false) {
+            status.textContent = message;
+            status.classList.toggle("error", isError);
+        }
+
+        function toHex(rgb) {
+            return "#" + rgb.map((value) => value.toString(16).padStart(2, "0")).join("").toUpperCase();
+        }
+
+        function distance(a, b) {
+            return (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+        }
+
+        // Groups pixels into k colour clusters (k-means). Returns clusters sorted by size.
+        function kmeans(pixels, k) {
+            const centers = [];
+            for (let i = 0; i < k; i++) {
+                centers.push(pixels[Math.floor((i * pixels.length) / k)].slice());
+            }
+
+            const assign = new Uint8Array(pixels.length);
+            let counts = new Array(k).fill(0);
+
+            for (let iteration = 0; iteration < 12; iteration++) {
+                let changed = false;
+
+                for (let p = 0; p < pixels.length; p++) {
+                    let best = 0;
+                    let bestDistance = Infinity;
+                    for (let c = 0; c < k; c++) {
+                        const d = distance(pixels[p], centers[c]);
+                        if (d < bestDistance) {
+                            bestDistance = d;
+                            best = c;
+                        }
+                    }
+                    if (assign[p] !== best) {
+                        assign[p] = best;
+                        changed = true;
+                    }
+                }
+
+                const sums = Array.from({ length: k }, () => [0, 0, 0]);
+                counts = new Array(k).fill(0);
+
+                for (let p = 0; p < pixels.length; p++) {
+                    const c = assign[p];
+                    counts[c]++;
+                    sums[c][0] += pixels[p][0];
+                    sums[c][1] += pixels[p][1];
+                    sums[c][2] += pixels[p][2];
+                }
+
+                for (let c = 0; c < k; c++) {
+                    if (counts[c]) {
+                        centers[c] = sums[c].map((value) => value / counts[c]);
+                    }
+                }
+
+                if (!changed && iteration > 0) {
+                    break;
+                }
+            }
+
+            return centers
+                .map((center, i) => ({
+                    rgb: center.map((value) => Math.round(value)),
+                    count: counts[i]
+                }))
+                .filter((cluster) => cluster.count > 0)
+                .sort((a, b) => b.count - a.count);
+        }
+
+        function renderSwatches(colours, total) {
+            swatches.textContent = "";
+
+            colours.forEach((colour) => {
+                const item = document.createElement("li");
+                item.className = "ce-swatch";
+
+                const chip = document.createElement("span");
+                chip.className = "ce-chip";
+                chip.style.backgroundColor = colour.hex;
+
+                const hexButton = document.createElement("button");
+                hexButton.type = "button";
+                hexButton.className = "ce-hex";
+                hexButton.textContent = colour.hex;
+                hexButton.setAttribute("aria-label", "Copy colour " + colour.hex);
+                hexButton.addEventListener("click", () => copyText(colour.hex));
+
+                const share = (colour.count / total) * 100;
+                const meta = document.createElement("span");
+                meta.className = "ce-meta";
+                meta.textContent = "rgb(" + colour.rgb.join(", ") + ") · " +
+                    (share < 1 ? "under 1%" : Math.round(share) + "%") + " of the image";
+
+                item.append(chip, hexButton, meta);
+                swatches.append(item);
+            });
+        }
+
+        async function copyText(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                setStatus("Copied " + text + ".");
+            } catch (error) {
+                const helper = document.createElement("textarea");
+                helper.value = text;
+                document.body.append(helper);
+                helper.select();
+                const copied = document.execCommand("copy");
+                helper.remove();
+                setStatus(copied ? "Copied " + text + "." : "Could not copy. Copy " + text + " manually.", !copied);
+            }
+        }
+
+        function extractColours() {
+            if (!preview.naturalWidth || !preview.naturalHeight) {
+                return;
+            }
+
+            const scale = Math.min(1, MAX_SIDE / Math.max(preview.naturalWidth, preview.naturalHeight));
+            const width = Math.max(1, Math.round(preview.naturalWidth * scale));
+            const height = Math.max(1, Math.round(preview.naturalHeight * scale));
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const context = canvas.getContext("2d", { willReadFrequently: true });
+            context.drawImage(preview, 0, 0, width, height);
+
+            const data = context.getImageData(0, 0, width, height).data;
+            const pixels = [];
+
+            for (let i = 0; i < data.length; i += 4) {
+                if (data[i + 3] < 125) {
+                    continue;
+                }
+                pixels.push([data[i], data[i + 1], data[i + 2]]);
+            }
+
+            if (!pixels.length) {
+                swatches.textContent = "";
+                setStatus("No visible colours were found in this image.", true);
+                return;
+            }
+
+            const wanted = Math.min(parseInt(countSelect.value, 10), pixels.length);
+            const clusters = kmeans(pixels, wanted);
+
+            const seen = new Set();
+            const unique = [];
+            clusters.forEach((cluster) => {
+                const hex = toHex(cluster.rgb);
+                if (!seen.has(hex)) {
+                    seen.add(hex);
+                    unique.push({ ...cluster, hex });
+                }
+            });
+
+            renderSwatches(unique, pixels.length);
+            setStatus("Found " + unique.length + " colours. Click a HEX code to copy it.");
+        }
+
+        function handleFile(file) {
+            if (!file) {
+                return;
+            }
+            if (!file.type.startsWith("image/")) {
+                setStatus("Choose an image file such as JPG, PNG, WebP or GIF.", true);
+                return;
+            }
+
+            if (currentUrl) {
+                URL.revokeObjectURL(currentUrl);
+            }
+            currentUrl = URL.createObjectURL(file);
+
+            preview.onload = extractColours;
+            preview.onerror = () => setStatus("That image could not be opened.", true);
+            preview.src = currentUrl;
+            preview.hidden = false;
+            setStatus("Analysing image...");
+        }
+
+        fileInput.addEventListener("change", () => handleFile(fileInput.files[0]));
+
+        countSelect.addEventListener("change", extractColours);
+
+        drop.addEventListener("dragover", (event) => {
+            event.preventDefault();
+            drop.classList.add("over");
+        });
+
+        drop.addEventListener("dragleave", () => {
+            drop.classList.remove("over");
+        });
+
+        drop.addEventListener("drop", (event) => {
+            event.preventDefault();
+            drop.classList.remove("over");
+            handleFile(event.dataTransfer.files[0]);
+        });
+    })();
+    </script>
+
+    <!-- Keep the shared scripts consistent with the rest of MohakTools. -->
+    <script src="/assets/js/theme.js" defer></script>
+    <script src="/assets/js/header.js" defer></script>
+    <script src="/assets/js/footer.js" defer></script>
+    <script src="/assets/js/bookmark-prompt.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261116" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116" />
+  <link rel="shortcut icon" href="/favicon.ico?v=20261116" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261116" />
+  <meta name="apple-mobile-web-app-title" content="MohakTools" />
+  <link rel="manifest" href="/site.webmanifest?v=20261116" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Savings Goal Calculator Online: Monthly Savings Plan | MohakTools</title>
+  <meta name="description" content="Find out how much to save each month to reach your savings goal. Free savings goal calculator with optional returns, in rupees.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="canonical" href="https://mohaktools.com/tools/savings-goal-calculator/">
+  <link rel="stylesheet" href="/assets/css/global.css">
+  <link rel="stylesheet" href="/assets/css/themes.css">
+
+  <meta property="og:title" content="Savings Goal Calculator Online: Monthly Savings Plan | MohakTools">
+  <meta property="og:description" content="Find out how much to save each month to reach your savings goal. Free, instant, in rupees.">
+
+  <style>
+    /* ========================================
+       MohakTools - Savings Goal Calculator
+       Theme-aware page-specific styles
+       Uses assets/css/themes.css variables
+    ======================================== */
+
+    .tool-page {
+        width: min(1100px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 24px 0 64px;
+        color: var(--color-text);
+    }
+
+    .tool-breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 24px;
+        font-size: 14px;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-breadcrumb a {
+        color: var(--color-primary);
+        text-decoration: none;
+    }
+
+    .tool-breadcrumb a:hover {
+        color: var(--color-primary-hover);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .tool-intro {
+        margin-bottom: 28px;
+    }
+
+    .tool-intro h1 {
+        margin: 0 0 12px;
+        font-size: clamp(30px, 5vw, 42px);
+        line-height: 1.2;
+        letter-spacing: -1px;
+    }
+
+    .tool-intro p {
+        max-width: 650px;
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.8;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-card {
+        min-width: 0;
+        padding: 24px;
+        color: var(--color-text);
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg, 18px);
+        box-shadow: 0 8px 28px var(--color-card-shadow);
+    }
+
+    .tool-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 14px;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-input {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        font: inherit;
+        font-size: 15px;
+        color: var(--color-text);
+        background-color: var(--color-input-bg);
+        border: 1px solid var(--color-input-border);
+        border-radius: var(--radius-md, 12px);
+    }
+
+    .tool-input:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    .tool-status {
+        min-height: 20px;
+        margin: 16px 0 0;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-status.error {
+        color: var(--color-danger);
+    }
+
+    /* Calculator layout */
+
+    .sg-fields {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+    }
+
+    .sg-result {
+        margin-top: 24px;
+        padding: 22px;
+        text-align: center;
+        background-color: var(--color-surface-secondary);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md, 12px);
+    }
+
+    .sg-label {
+        display: block;
+        font-size: 14px;
+        color: var(--color-text-secondary);
+    }
+
+    .sg-big {
+        display: block;
+        margin-top: 6px;
+        font-size: clamp(30px, 6vw, 44px);
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+        color: var(--color-primary);
+    }
+
+    .sg-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 12px;
+        margin: 16px 0 0;
+    }
+
+    .sg-stats div {
+        padding: 14px 16px;
+        border: 1px solid var(--color-border);
+        border-radius: 12px;
+        background-color: var(--color-surface-secondary);
+    }
+
+    .sg-stats dt {
+        font-size: 13px;
+        color: var(--color-text-secondary);
+    }
+
+    .sg-stats dd {
+        margin: 4px 0 0;
+        font-size: 18px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--color-text);
+    }
+
+    /* SEO and related tools */
+
+    .tool-seo {
+        max-width: 850px;
+        margin: 44px auto 0;
+        padding-top: 28px;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .tool-seo h2,
+    .tool-related h2 {
+        margin: 0 0 14px;
+        font-size: 24px;
+        color: var(--color-text);
+    }
+
+    .tool-seo h3 {
+        margin: 22px 0 8px;
+        font-size: 16px;
+        color: var(--color-text);
+    }
+
+    .tool-seo p {
+        margin: 0 0 14px;
+        font-size: 15px;
+        line-height: 1.9;
+        color: var(--color-text-secondary);
+    }
+
+    .tool-related {
+        margin-top: 44px;
+        padding-top: 28px;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .tool-related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .tool-related-grid a {
+        display: block;
+        height: 100%;
+        box-sizing: border-box;
+        padding: 16px 18px;
+        color: inherit;
+        text-decoration: none;
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 12px;
+        transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .tool-related-grid a:hover,
+    .tool-related-grid a:focus-visible {
+        border-color: var(--color-primary);
+        box-shadow: var(--color-card-shadow);
+        transform: translateY(-2px);
+    }
+
+    .tool-related-name {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--color-primary);
+    }
+
+    .tool-related-desc {
+        display: block;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--color-text-secondary);
+    }
+
+    @media (max-width: 600px) {
+        .tool-page {
+            width: calc(100% - 24px);
+            padding-top: 16px;
+        }
+
+        .tool-card {
+            padding: 16px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .tool-related-grid a {
+            transition: none;
+        }
+
+        .tool-related-grid a:hover,
+        .tool-related-grid a:focus-visible {
+            transform: none;
+        }
+    }
+</style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "MohakTools Savings Goal Calculator",
+    "url": "https://mohaktools.com/tools/savings-goal-calculator/",
+    "description": "A free savings goal calculator that shows the monthly amount needed to reach a target, with optional annual returns.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/css/tool-page.css">
+</head>
+
+<body>
+    <script src="/assets/js/tools-registry.js" defer></script>
+    <div id="site-header"></div>
+
+    <main class="tool-page">
+        <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/tools/?category=calculators">Calculators</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Savings Goal Calculator</span>
+        </nav>
+
+        <header class="tool-intro">
+            <h1>Savings Goal Calculator</h1>
+            <p>
+                Enter your target amount, what you have saved already and
+                how long you have. The calculator shows how much to put
+                aside each month to reach the goal.
+            </p>
+        </header>
+
+        <section class="tool-card" aria-label="Savings goal calculator">
+            <form id="sg-form">
+                <div class="sg-fields">
+                    <label class="tool-field">
+                        Goal amount (₹)
+                        <input class="tool-input" id="sg-goal" type="number"
+                               min="1" step="1000" value="500000">
+                    </label>
+
+                    <label class="tool-field">
+                        Already saved (₹)
+                        <input class="tool-input" id="sg-saved" type="number"
+                               min="0" step="1000" value="50000">
+                    </label>
+
+                    <label class="tool-field">
+                        Expected annual return (%)
+                        <input class="tool-input" id="sg-rate" type="number"
+                               min="0" max="30" step="0.1" value="7">
+                    </label>
+
+                    <label class="tool-field">
+                        Years to reach the goal
+                        <input class="tool-input" id="sg-years" type="number"
+                               min="0.1" max="50" step="0.5" value="5">
+                    </label>
+                </div>
+            </form>
+
+            <div class="sg-result" aria-live="polite">
+                <span class="sg-label">Save each month</span>
+                <output class="sg-big" id="sg-monthly" for="sg-goal sg-years">₹0</output>
+            </div>
+
+            <dl class="sg-stats">
+                <div>
+                    <dt>Total you put in</dt>
+                    <dd id="sg-contributed">₹0</dd>
+                </div>
+                <div>
+                    <dt>Growth from returns</dt>
+                    <dd id="sg-growth">₹0</dd>
+                </div>
+                <div>
+                    <dt>Total at the goal</dt>
+                    <dd id="sg-total">₹0</dd>
+                </div>
+            </dl>
+
+            <p class="tool-status" id="tool-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="tool-seo">
+            <h2>Free Online Savings Goal Calculator</h2>
+
+            <h3>About this tool</h3>
+            <p>
+                The MohakTools Savings Goal Calculator works backwards from a
+                target. Instead of asking what your savings will become, it
+                answers the question most people ask first: how much do I need
+                to save each month to reach my goal by a set date? It is useful
+                for a down payment, a wedding, a vehicle, an emergency fund or
+                a planned trip.
+            </p>
+            <p>
+                The calculation treats any existing savings as growing at the
+                return you enter, compounded monthly. Your monthly deposits are
+                added at the end of each month. Enter 0 for the return if you
+                are saving in a plain account with no interest.
+            </p>
+
+            <h2>FAQ</h2>
+
+            <h3>Does the result include tax?</h3>
+            <p>
+                No. The calculator does not deduct tax on interest or
+                investment gains. Taxes and fees reduce your real return, so
+                enter a conservative rate if they apply to your savings.
+            </p>
+
+            <h3>Why is the monthly amount rounded up?</h3>
+            <p>
+                The result is rounded up to the next rupee so that saving that
+                amount will meet the goal rather than fall just short.
+            </p>
+
+            <h3>What if I already have enough?</h3>
+            <p>
+                If your current savings will grow to the goal in the time you
+                entered, the calculator shows zero to save each month. The
+                results then show how much your existing savings will reach.
+            </p>
+        </section>
+
+        <section class="tool-related" aria-labelledby="related-tools-heading">
+            <h2 id="related-tools-heading">Related savings and investment calculators</h2>
+
+            <ul class="tool-related-grid">
+                <li>
+                    <a href="/tools/compound-interest-calculator/">
+                        <span class="tool-related-name">Compound Interest Calculator</span>
+                        <span class="tool-related-desc">See how an investment grows when interest is added back to the principal.</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/tools/sip-calculator/">
+                        <span class="tool-related-name">SIP Calculator</span>
+                        <span class="tool-related-desc">Estimate mutual fund SIP returns and the maturity value.</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/tools/fixed-deposit-maturity-calculator/">
+                        <span class="tool-related-name">Fixed Deposit Maturity Calculator</span>
+                        <span class="tool-related-desc">Calculate FD maturity value and the interest you will earn.</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/tools/simple-interest-calculator/">
+                        <span class="tool-related-name">Simple Interest Calculator</span>
+                        <span class="tool-related-desc">Work out simple interest on a principal amount.</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script>
+    (() => {
+        "use strict";
+
+        const form = document.getElementById("sg-form");
+        const goalInput = document.getElementById("sg-goal");
+        const savedInput = document.getElementById("sg-saved");
+        const rateInput = document.getElementById("sg-rate");
+        const yearsInput = document.getElementById("sg-years");
+        const monthlyOutput = document.getElementById("sg-monthly");
+        const contributedOutput = document.getElementById("sg-contributed");
+        const growthOutput = document.getElementById("sg-growth");
+        const totalOutput = document.getElementById("sg-total");
+        const status = document.getElementById("tool-status");
+
+        const money = (value) => value.toLocaleString("en-IN", {
+            style: "currency",
+            currency: "INR",
+            maximumFractionDigits: 0
+        });
+
+        function setStatus(message, isError = false) {
+            status.textContent = message;
+            status.classList.toggle("error", isError);
+        }
+
+        function showResults(monthly, contributed, growth, total) {
+            monthlyOutput.textContent = money(monthly);
+            contributedOutput.textContent = money(contributed);
+            growthOutput.textContent = money(growth);
+            totalOutput.textContent = money(total);
+        }
+
+        function calculate() {
+            const goal = Number(goalInput.value);
+            const saved = Number(savedInput.value);
+            const rate = Number(rateInput.value);
+            const years = Number(yearsInput.value);
+
+            if (!(goal > 0) || !(saved >= 0) || !(rate >= 0) || !(years > 0)) {
+                setStatus("Enter a goal above zero, savings of zero or more, a return of zero or more and a time above zero.", true);
+                return;
+            }
+
+            const months = Math.round(years * 12);
+            if (months < 1) {
+                setStatus("The time must be at least one month.", true);
+                return;
+            }
+
+            const monthlyRate = rate / 100 / 12;
+            const growth = Math.pow(1 + monthlyRate, months);
+            const savedAtGoal = saved * growth;
+
+            if (savedAtGoal >= goal) {
+                showResults(0, 0, savedAtGoal - saved, savedAtGoal);
+                setStatus("Your current savings will reach the goal in this time, so no monthly saving is needed.");
+                return;
+            }
+
+            const monthly = monthlyRate === 0
+                ? (goal - saved) / months
+                : (goal - savedAtGoal) * monthlyRate / (growth - 1);
+
+            const roundedMonthly = Math.ceil(monthly);
+            const contributed = monthly * months;
+            const interest = goal - saved - contributed;
+
+            showResults(roundedMonthly, contributed, Math.max(0, interest), goal);
+            setStatus("Saving " + money(roundedMonthly) + " a month for " + months + " months reaches your goal.");
+        }
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            calculate();
+        });
+
+        form.addEventListener("input", calculate);
+
+        calculate();
+    })();
+    </script>
+
+    <!-- Keep the shared scripts consistent with the rest of MohakTools. -->
+    <script src="/assets/js/theme.js" defer></script>
+    <script src="/assets/js/header.js" defer></script>
+    <script src="/assets/js/footer.js" defer></script>
+    <script src="/assets/js/bookmark-prompt.js" defer></script>
+</body>
+</html>

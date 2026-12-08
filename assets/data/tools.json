@@ -139,6 +139,66 @@
       "featured": true,
       "popularity": 90
     },
+      {
+    "id": "kanban-board",
+    "name": "Kanban Board",
+    "category": "time-tools",
+    "url": "/tools/kanban-board/",
+    "description": "Organise tasks into To do, Doing and Done columns. Saved in your browser.",
+    "keywords": ["kanban", "task board", "to do list", "project board", "productivity"],
+    "icon": "▥",
+    "popularity": 65
+  },
+  {
+    "id": "flashcard-maker",
+    "name": "Flashcard Maker",
+    "category": "time-tools",
+    "url": "/tools/flashcard-maker/",
+    "description": "Create study flashcards from your own terms and definitions, then flip and review them.",
+    "keywords": ["flashcards", "study cards", "revision", "memorise", "quiz"],
+    "icon": "◧",
+    "popularity": 66
+  },
+  {
+    "id": "savings-goal-calculator",
+    "name": "Savings Goal Calculator",
+    "category": "calculators",
+    "url": "/tools/savings-goal-calculator/",
+    "description": "Find out how much to save each month to reach a savings goal by a chosen date.",
+    "keywords": ["savings goal", "monthly savings", "saving plan", "target savings", "goal calculator"],
+    "icon": "₹",
+    "popularity": 67
+  },
+  {
+    "id": "mortgage-calculator",
+    "name": "Mortgage Calculator",
+    "category": "calculators",
+    "url": "/tools/mortgage-calculator/",
+    "description": "Estimate your home loan EMI, total interest and a year-by-year repayment schedule.",
+    "keywords": ["mortgage", "home loan", "emi", "house loan", "down payment"],
+    "icon": "⌂",
+    "popularity": 68
+  },
+  {
+    "id": "passphrase-generator",
+    "name": "Passphrase Generator",
+    "category": "everyday-utilities",
+    "url": "/tools/passphrase-generator/",
+    "description": "Generate random word-based passphrases that are easy to remember and hard to guess.",
+    "keywords": ["passphrase", "random words", "password", "secure password", "memorable password"],
+    "icon": "✱",
+    "popularity": 69
+  },
+  {
+    "id": "color-extractor",
+    "name": "Color Extractor",
+    "category": "developer-tools",
+    "url": "/tools/color-extractor/",
+    "description": "Upload an image and extract its main colours as HEX and RGB codes.",
+    "keywords": ["color extractor", "image colours", "dominant color", "hex from image", "palette from photo"],
+    "icon": "◐",
+    "popularity": 70
+  },
     {
       "id": "age-calculator",
       "name": "Age Calculator",
