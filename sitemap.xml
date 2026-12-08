@@ -1,5 +1,6 @@
-
-  <url>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url>
     <loc>https://mohaktools.com/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
@@ -1098,4 +1099,5 @@
 <url>
 <loc>https://mohaktools.com/tools/color-extractor/</loc>
 </url>
+</urlset> 
 
