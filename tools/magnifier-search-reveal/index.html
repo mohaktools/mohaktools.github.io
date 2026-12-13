@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Let a Magnifier Hunt Down Your Words | MohakTools</title>
+<meta name="description" content="Paste a page of text and the words to find. A magnifying glass moves across the page, zooms in and highlights each match. Download a search reveal video for Reels, Shorts and TikTok.">
+<meta name="keywords" content="magnifier search reveal, magnifying glass video, find text animation, highlight words video, search effect, documentary search video">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mohaktools.com/tools/magnifier-search-reveal/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MohakTools">
+<meta property="og:title" content="Let a Magnifier Hunt Down Your Words | MohakTools">
+<meta property="og:description" content="A magnifying glass finds your words on the page and highlights them. Download the video in seconds.">
+<meta property="og:url" content="https://mohaktools.com/tools/magnifier-search-reveal/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Let a Magnifier Hunt Down Your Words | MohakTools">
+<meta name="twitter:description" content="A magnifying glass finds your words on the page and highlights them. Download the video in seconds.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" type="image/svg+xml" href="/tools/magnifier-search-reveal/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Magnifier Search Reveal","url":"https://mohaktools.com/tools/magnifier-search-reveal/","applicationCategory":"MultimediaApplication","operatingSystem":"Any web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Render a video of a magnifying glass moving across a page of text, zooming in and highlighting the words you choose."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the Magnifier Search Reveal free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste your text, preview the search and download the video at no cost. Nothing is uploaded."}},{"@type":"Question","name":"How does it find the words?","acceptedAnswer":{"@type":"Answer","text":"It matches each word in your find list against the page, ignoring capitals and punctuation, and highlights every match in the order it appears."}},{"@type":"Question","name":"What if a word is not on the page?","acceptedAnswer":{"@type":"Answer","text":"It is skipped. The status line shows how many matches were found, and at least one match is needed to record."}},{"@type":"Question","name":"Can I change the speed?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose slow, normal or fast. Faster speeds make a shorter video with quicker jumps between matches."}}]}]}</script>
+<script src="/assets/js/tools-registry.js" defer></script>
+<link rel="stylesheet" href="/assets/css/global.css">
+<link rel="stylesheet" href="/assets/css/themes.css">
+<link rel="stylesheet" href="/assets/css/tool-page.css">
+<style>
+.mt-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.mt-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mt-panel{background:var(--color-surface,#fff);border:1px solid var(--color-border,#e2e8f0);border-radius:var(--radius-lg,16px);padding:20px;margin-bottom:16px}
+.mt-panel h2{font-size:18px;font-weight:700;margin:0 0 14px;color:var(--color-text,#0f172a)}
+.mt-field{margin-bottom:12px}
+.mt-field label{display:block;font-size:13px;font-weight:600;color:var(--color-text-secondary,#64748b);margin-bottom:6px}
+.mt-field input,.mt-field select,.mt-field textarea{width:100%;padding:10px 12px;border:1px solid var(--color-border,#e2e8f0);border-radius:var(--radius-md,10px);background:var(--color-surface,#fff);color:var(--color-text,#0f172a);font:inherit;font-size:14px;box-sizing:border-box}
+.mt-field textarea{min-height:110px;resize:vertical}
+.mt-field input[type=color]{height:42px;padding:4px}
+.mt-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.mt-btn{padding:11px 18px;border-radius:var(--radius-md,10px);border:1px solid var(--color-border,#e2e8f0);background:var(--color-surface-secondary,#f1f5f9);color:var(--color-text,#0f172a);font:600 14px system-ui,sans-serif;cursor:pointer}
+.mt-btn-primary{background:var(--color-primary,#2563eb);color:var(--color-primary-text,#fff);border-color:transparent}
+.mt-btn:disabled{opacity:.5;cursor:not-allowed}
+.mt-bar{height:6px;border-radius:6px;background:var(--color-surface-secondary,#e2e8f0);overflow:hidden;margin-top:12px}
+.mt-bar span{display:block;height:100%;width:0;background:var(--color-primary,#2563eb)}
+.mt-status{min-height:20px;font-size:13px;color:var(--color-text-secondary,#64748b);margin-top:10px}
+.mt-canvas{display:block;margin:0 auto;max-width:100%;max-height:70vh;width:auto;height:auto;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.mt-prose p{font-size:15px;line-height:1.75;color:var(--color-text-secondary,#475569);margin:0 0 12px}
+.mt-faq{padding:14px 0;border-top:1px solid var(--color-border,#e2e8f0)}
+.mt-faq h3{font-size:15px;margin:0 0 6px;color:var(--color-text,#0f172a)}
+.mt-faq p{margin:0;font-size:14px;line-height:1.7;color:var(--color-text-secondary,#64748b)}
+.mt-crumbs{font-size:13px;color:var(--color-text-secondary,#64748b);margin-bottom:16px}
+.mt-crumbs a{color:var(--color-primary,#2563eb);text-decoration:none}
+.mt-chip{display:inline-block;padding:8px 14px;margin:0 8px 8px 0;border-radius:999px;border:1px solid var(--color-border,#e2e8f0);color:var(--color-primary,#2563eb);text-decoration:none;font-size:14px}
+@media(max-width:760px){.mt-grid,.mt-row{grid-template-columns:1fr}.mt-panel{padding:16px}}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main style="max-width:1120px;margin:0 auto;padding:24px 18px 56px">
+  <nav class="mt-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/?category=match-cut">Match Cut</a> / <span>Magnifier Search Reveal</span></nav>
+
+  <header style="margin-bottom:22px">
+    <h1 style="font-size:clamp(24px,4vw,34px);font-weight:800;margin:0 0 8px;color:var(--color-text,#0f172a)">Let a Magnifier Hunt Down Your Words</h1>
+    <p style="margin:0;color:var(--color-text-secondary,#64748b);font-size:15px;line-height:1.6;max-width:680px">Paste a page of text and the words to find. A magnifying glass searches the page, zooms in on each match and highlights it. Download the search as a video.</p>
+  </header>
+
+  <div class="mt-grid">
+    <section class="mt-panel" aria-labelledby="ctl">
+      <h2 id="ctl">Build your search</h2>
+      <div class="mt-field">
+        <label for="mg-text">Page text (up to 1,200 characters)</label>
+        <textarea id="mg-text" maxlength="1200">The investigation began on a quiet Monday morning when the archive opened its doors. Reporters noticed a document that had never been filed, and the story spread quickly across the city. By evening, the truth had started to surface.</textarea>
+      </div>
+      <div class="mt-field">
+        <label for="mg-find">Words to find (one per line or separated by commas)</label>
+        <textarea id="mg-find" style="min-height:70px">investigation, archive, truth</textarea>
+      </div>
+      <div class="mt-row">
+        <div class="mt-field"><label for="mg-ratio">Frame</label>
+          <select id="mg-ratio"><option value="9:16">9:16 · Reels, Shorts, TikTok</option><option value="1:1">1:1 · Square post</option><option value="16:9">16:9 · YouTube</option></select></div>
+        <div class="mt-field"><label for="mg-fps">Frame rate</label>
+          <select id="mg-fps"><option value="24">24 fps · film</option><option value="30" selected>30 fps · social</option><option value="60">60 fps · smooth</option></select></div>
+        <div class="mt-field"><label for="mg-speed">Search speed</label>
+          <select id="mg-speed"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option></select></div>
+        <div class="mt-field"><label for="mg-color">Highlight colour</label>
+          <input id="mg-color" type="color" value="#facc15"></div>
+      </div>
+      <div class="mt-btns">
+        <button class="mt-btn" id="mg-play" type="button">Preview</button>
+        <button class="mt-btn mt-btn-primary" id="mg-rec" type="button">Record video</button>
+        <button class="mt-btn" id="mg-dl" type="button" disabled>Download</button>
+      </div>
+      <div class="mt-bar"><span id="mg-bar"></span></div>
+      <p class="mt-status" id="mg-status" role="status" aria-live="polite">Preview first, then record when it looks right.</p>
+    </section>
+
+    <section class="mt-panel" aria-labelledby="pv">
+      <h2 id="pv">Preview</h2>
+      <canvas id="mg-canvas" class="mt-canvas" width="720" height="1280" aria-label="Magnifier search video preview"></canvas>
+    </section>
+  </div>
+
+  <section class="mt-panel">
+    <h2>About the Magnifier Search Reveal</h2>
+    <div class="mt-prose">
+      <p>This tool makes a search-and-find video. A magnifying glass moves across a page of text, stops on each word from your list, zooms in to show it and leaves a highlight behind. It suits investigations, documentaries, study notes, proofreading demos and quote reveals.</p>
+      <p>Matching ignores capital letters and punctuation, so Truth, truth and TRUTH all match. The video is drawn and recorded in your browser, with no watermark and no account.</p>
+    </div>
+  </section>
+
+  <section class="mt-panel">
+    <h2>Common questions</h2>
+    <div class="mt-faq"><h3>Is the Magnifier Search Reveal free?</h3><p>Yes. Paste your text, preview the search and download the video at no cost. Nothing is uploaded.</p></div>
+    <div class="mt-faq"><h3>How does it find the words?</h3><p>It matches each word in your find list against the page, ignoring capitals and punctuation, and highlights every match in the order it appears.</p></div>
+    <div class="mt-faq"><h3>What if a word is not on the page?</h3><p>It is skipped. The status line shows how many matches were found, and at least one match is needed to record.</p></div>
+    <div class="mt-faq"><h3>Can I change the speed?</h3><p>Yes. Choose slow, normal or fast. Faster speeds make a shorter video with quicker jumps between matches.</p></div>
+  </section>
+
+  <section style="margin-top:24px">
+    <h2 style="font-size:14px;font-weight:700;color:var(--color-text-secondary,#64748b);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">Related tools in Match Cut</h2>
+    <a class="mt-chip" href="/tools/handwriting-video-maker/">Handwriting Video Maker</a>
+    <a class="mt-chip" href="/tools/sticky-note-board/">Sticky Note Board</a>
+    <a class="mt-chip" href="/tools/word-counter/">Word Counter</a>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/header.js" defer></script>
+<script src="/assets/js/footer.js" defer></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const cv = $('#mg-canvas'), ctx = cv.getContext('2d');
+  const ui = { text: $('#mg-text'), find: $('#mg-find'), ratio: $('#mg-ratio'), fps: $('#mg-fps'), speed: $('#mg-speed'), color: $('#mg-color'), play: $('#mg-play'), rec: $('#mg-rec'), dl: $('#mg-dl'), bar: $('#mg-bar'), status: $('#mg-status') };
+  const SIZES = { '9:16': [720, 1280], '1:1': [720, 720], '16:9': [1280, 720] };
+  const STEP = { slow: 1.6, normal: 1.2, fast: 0.8 };
+  const SERIF = 'Georgia, "Times New Roman", serif';
+  const HOLD = 1.2, MARK = 0.25, PAPER = '#f7f1e3', INK = '#1c1917';
+  const canRecord = !!(window.MediaRecorder && cv.captureStream);
+  const TYPES = ['video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+  const norm = s => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  let L = null, prog = [], busy = false, raf = 0, dlUrl = '';
+
+  const setStatus = m => { ui.status.textContent = m; };
+  const step = () => STEP[ui.speed.value] || 1.2;
+  const total = () => (L && L.marks.length ? L.marks.length * step() : 0) + HOLD;
+  const ease = k => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+
+  function flow(words, maxW) {
+    const lines = [], sp = ctx.measureText(' ').width;
+    let line = [], x = 0;
+    for (const t of words) {
+      const w = ctx.measureText(t).width;
+      if (line.length && x + w > maxW) { lines.push(line); line = []; x = 0; }
+      line.push({ t, n: norm(t), x, w });
+      x += w + sp;
+    }
+    if (line.length) lines.push(line);
+    return lines;
+  }
+
+  function layout() {
+    const W = cv.width, H = cv.height;
+    const words = (ui.text.value.trim() || 'Type the page text here.').split(/\s+/).filter(Boolean);
+    const find = new Set(ui.find.value.split(/[\n,]+/).map(s => norm(s.trim())).filter(Boolean));
+    let fs = Math.floor(H * 0.05), lh, lines;
+    for (;;) {
+      ctx.font = `${fs}px ${SERIF}`;
+      lh = fs * 1.45;
+      lines = flow(words, W * 0.84);
+      if (lines.length * lh <= H * 0.6 || fs <= 14) break;
+      fs--;
+    }
+    const marks = [];
+    lines.forEach((ln, i) => ln.forEach(wd => {
+      wd.x += W * 0.08;
+      wd.y = H * 0.2 + (i + 1) * lh;
+      if (find.has(wd.n)) marks.push(wd);
+    }));
+    return { fs, lines, marks };
+  }
+
+  function drawContent() {
+    const color = ui.color.value;
+    ctx.fillStyle = PAPER; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.font = `${L.fs}px ${SERIF}`;
+    L.marks.forEach((m, i) => {
+      const pr = prog[i] || 0;
+      if (pr > 0) {
+        ctx.globalAlpha = 0.55; ctx.fillStyle = color;
+        ctx.fillRect(m.x - 4, m.y - L.fs * 0.95, (m.w + 8) * pr, L.fs * 1.15);
+        ctx.globalAlpha = 1;
+      }
+    });
+    ctx.fillStyle = INK;
+    L.lines.forEach(ln => ln.forEach(wd => ctx.fillText(wd.t, wd.x, wd.y)));
+  }
+
+  function drawLens(lx, ly) {
+    const W = cv.width, H = cv.height, Z = 2;
+    const R = Math.min(W, H) * 0.14;
+    const cx = Math.max(R, Math.min(W - R, lx)), cy = Math.max(R, Math.min(H - R, ly));
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+    ctx.translate(cx, cy); ctx.scale(Z, Z); ctx.translate(-cx, -cy);
+    drawContent();
+    ctx.restore();
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 18; ctx.lineCap = 'round';
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = R * 0.12;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = R * 0.24;
+    ctx.beginPath(); ctx.moveTo(cx + R * 0.72, cy + R * 0.72); ctx.lineTo(cx + R * 1.5, cy + R * 1.5); ctx.stroke();
+    ctx.restore();
+  }
+
+  // Works out where the lens is and how far each highlight has grown at time t
+  function state(t) {
+    const N = L.marks.length, T = step(), MOVE = T * 0.6, W = cv.width, H = cv.height;
+    prog = new Array(N).fill(0);
+    if (!N) return { lens: null };
+    let px = W * 0.5, py = H * 0.08;
+    for (let k = 0; k < N; k++) {
+      const m = L.marks[k], tx = m.x + m.w / 2, ty = m.y - L.fs * 0.35, s = k * T;
+      if (t < s + MOVE) {
+        const e = ease(Math.max(0, (t - s) / MOVE));
+        return { lens: [px + (tx - px) * e, py + (ty - py) * e] };
+      }
+      prog[k] = Math.min(1, (t - s - MOVE) / MARK);
+      if (t < s + T) return { lens: [tx, ty] };
+      prog[k] = 1;
+      px = tx; py = ty;
+    }
+    return { lens: [px, py] };
+  }
+
+  // t = seconds into the video
+  function frame(t) {
+    if (!L) return;
+    const s = t === Infinity ? { lens: null } : state(t);
+    if (t === Infinity) prog = L.marks.map(() => 1);
+    drawContent();
+    if (s.lens) drawLens(s.lens[0], s.lens[1]);
+  }
+
+  function setButtons() {
+    ui.play.disabled = busy;
+    ui.rec.disabled = busy || !canRecord || !L || !L.marks.length;
+    ui.dl.disabled = busy || !dlUrl;
+  }
+
+  function run(done) {
+    const fps = +ui.fps.value, D = total(), end = Math.round(D * fps), t0 = performance.now();
+    let last = -1;
+    busy = true; setButtons();
+    const tick = () => {
+      const t = (performance.now() - t0) / 1000, idx = Math.min(end, Math.floor(t * fps));
+      if (idx !== last) { last = idx; frame(Math.min(D, idx / fps)); }
+      ui.bar.style.width = Math.min(100, t / D * 100) + '%';
+      if (idx < end) raf = requestAnimationFrame(tick);
+      else { busy = false; ui.bar.style.width = '100%'; setButtons(); if (done) done(); }
+    };
+    raf = requestAnimationFrame(tick);
+  }
+
+  function record() {
+    const type = canRecord && TYPES.find(t => MediaRecorder.isTypeSupported(t));
+    if (!type) { setStatus('This browser cannot record video. Try Chrome, Edge, Safari or Firefox.'); return; }
+    const chunks = [];
+    const rec = new MediaRecorder(cv.captureStream(+ui.fps.value), { mimeType: type, videoBitsPerSecond: 8000000 });
+    rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      if (dlUrl) URL.revokeObjectURL(dlUrl);
+      const ext = type.startsWith('video/mp4') ? 'mp4' : 'webm';
+      dlUrl = URL.createObjectURL(new Blob(chunks, { type: type.split(';')[0] }));
+      ui.dl.dataset.name = 'magnifier-search-reveal.' + ext;
+      setStatus('Done. Download your video.');
+      setButtons();
+    };
+    rec.start();
+    setStatus('Recording in real time. Keep this tab open…');
+    run(() => setTimeout(() => rec.stop(), 250));
+  }
+
+  function refresh() {
+    const [w, h] = SIZES[ui.ratio.value];
+    cv.width = w; cv.height = h;
+    L = layout();
+    if (!L.marks.length) setStatus('No matching words found. Check the words to find against the page text.');
+    else if (!busy) setStatus(`${L.marks.length} matches · about ${total().toFixed(1)} seconds`);
+    if (!busy) frame(Infinity);
+    setButtons();
+  }
+
+  ui.play.onclick = () => { setStatus('Previewing…'); run(() => setStatus('Preview finished. Record when you are happy with it.')); };
+  ui.rec.onclick = record;
+  ui.dl.onclick = () => {
+    const a = document.createElement('a');
+    a.href = dlUrl; a.download = ui.dl.dataset.name;
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  [ui.text, ui.find, ui.ratio, ui.speed, ui.color].forEach(el => {
+    el.addEventListener('input', refresh);
+    el.addEventListener('change', refresh);
+  });
+
+  if (!canRecord) setStatus('Recording is not supported in this browser. Preview still works.');
+  refresh();
+})();
+</script>
+</body>
+</html>

@@ -9,6 +9,10 @@
       "name": "Time & Productivity"
     },
     {
+      "id": "match-cut",
+      "name": "Match Cut"
+    },
+    {
       "id": "converters",
       "name": "Converters"
     },
@@ -139,6 +143,39 @@
       "featured": true,
       "popularity": 90
     },
+    {
+  "id": "handwriting-video-maker",
+  "name": "Handwriting Video Maker",
+  "category": "match-cut",
+  "url": "/tools/handwriting-video-maker/",
+  "description": "Type your words and get a video of a pen writing them letter by letter, then download it as MP4 or WebM.",
+  "keywords": ["handwriting video maker", "text writing animation", "pen writing video", "handwriting animation", "write text on screen"],
+  "icon": "✍",
+  "featured": true,
+  "popularity": 69
+},
+{
+  "id": "sticky-note-board",
+  "name": "Sticky Note Board",
+  "category": "match-cut",
+  "url": "/tools/sticky-note-board/",
+  "description": "Add one sticky note per line and slap them onto a board in order, then download the video.",
+  "keywords": ["sticky note board", "sticky note video maker", "post-it video", "note board animation", "brainstorm video"],
+  "icon": "▰",
+  "featured": false,
+  "popularity": 64
+},
+{
+  "id": "magnifier-search-reveal",
+  "name": "Magnifier Search Reveal",
+  "category": "match-cut",
+  "url": "/tools/magnifier-search-reveal/",
+  "description": "A magnifying glass searches your page, zooms in on each word you choose and highlights it, then exports the video.",
+  "keywords": ["magnifier search reveal", "magnifying glass video", "find text animation", "highlight words video", "search effect"],
+  "icon": "⌕",
+  "featured": false,
+  "popularity": 66
+},
       {
     "id": "kanban-board",
     "name": "Kanban Board",
