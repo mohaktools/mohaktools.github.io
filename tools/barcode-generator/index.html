@@ -1,172 +1,266 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261116" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116" />
-  <link rel="shortcut icon" href="/favicon.ico?v=20261116" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261116" />
-  <meta name="apple-mobile-web-app-title" content="MohakTools" />
-  <link rel="manifest" href="/site.webmanifest?v=20261116" />
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#2563eb">
-<title>Barcode Generator | MohakTools</title>
-<meta name="description" content="Create barcodes from numbers and text. Add a few details and get a clear result.">
-<meta name="keywords" content="barcode generator, EAN barcode, Code128">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Make a Scannable Barcode in Seconds | MohakTools</title>
+<meta name="description" content="Create a scannable barcode from any number or text. Pick Code 128, EAN-13, UPC or more, see the preview live, then download it as PNG or SVG. Free, no sign-up.">
+<meta name="keywords" content="barcode generator, free barcode maker, EAN-13 generator, Code 128 generator, UPC barcode, product barcode, barcode PNG, barcode SVG">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mohaktools.com/tools/barcode-generator/">
-<meta property="og:title" content="Barcode Generator | MohakTools">
-<meta property="og:description" content="Generate EAN-13, Code-128 and other barcodes from any value.">
-<meta property="og:url" content="https://mohaktools.com/tools/barcode-generator/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MohakTools">
+<meta property="og:title" content="Make a Scannable Barcode in Seconds | MohakTools">
+<meta property="og:description" content="Type a number or text, get a scannable barcode instantly, and download it as PNG or SVG.">
+<meta property="og:url" content="https://mohaktools.com/tools/barcode-generator/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Barcode Generator | MohakTools">
-<meta name="twitter:description" content="Generate EAN-13, Code-128 and other barcodes from any value.">
+<meta name="twitter:title" content="Make a Scannable Barcode in Seconds | MohakTools">
+<meta name="twitter:description" content="Type a number or text, get a scannable barcode instantly, and download it as PNG or SVG.">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Barcode Generator","url":"https://mohaktools.com/tools/barcode-generator/","applicationCategory":"BusinessApplication","operatingSystem":"Any web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Generate Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF-14 and MSI barcodes, then download them as PNG or SVG."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which barcode format should I use?","acceptedAnswer":{"@type":"Answer","text":"Use Code 128 for general text, serial numbers and internal labels. Use EAN-13 or UPC-A for retail products that need a standard barcode."}},{"@type":"Question","name":"Why does EAN-13 reject my number?","acceptedAnswer":{"@type":"Answer","text":"EAN-13 needs exactly 12 digits, with the check digit added automatically, or 13 digits where the last one is a correct check digit."}},{"@type":"Question","name":"How big should I print a barcode?","acceptedAnswer":{"@type":"Answer","text":"Print at least 2 to 3 cm wide and keep a clear margin on both sides so scanners can read it."}},{"@type":"Question","name":"Can I download the barcode?","acceptedAnswer":{"@type":"Answer","text":"Yes. Download a PNG for documents and slides, or an SVG that stays sharp at any print size."}},{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The barcode is drawn in your browser. Only the barcode library is downloaded from a CDN."}}]}]}</script>
+<link rel="stylesheet" href="/assets/css/global.css">
+<link rel="stylesheet" href="/assets/css/themes.css">
+<link rel="stylesheet" href="/assets/css/tool-page.css">
 <script src="/assets/js/tools-registry.js" defer></script>
 <style>
-.mt-panel{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg,16px);padding:20px;margin-bottom:16px}
-.mt-field{margin-bottom:14px}
-.mt-field label{display:block;font-size:13px;font-weight:600;color:var(--color-text-secondary);margin-bottom:6px;letter-spacing:.3px}
-.mt-field input[type="text"],.mt-field input[type="number"],.mt-field input[type="email"],.mt-field input[type="date"],.mt-field input[type="time"],.mt-field input[type="datetime-local"],.mt-field input[type="color"],.mt-field input[type="range"],.mt-field input[type="file"],.mt-field select,.mt-field textarea{display:block;width:100%;padding:10px 12px;border:1px solid var(--color-border);border-radius:var(--radius-md,10px);background:var(--color-surface);color:var(--color-text);font:inherit;font-size:14px;outline:none;transition:border-color .2s;box-sizing:border-box}
-.mt-field input:focus,.mt-field select:focus,.mt-field textarea:focus{border-color:var(--color-primary)}
-.mt-field textarea{resize:vertical;min-height:120px;font-family:inherit}
-.mt-output{display:block;width:100%;min-height:160px;padding:12px;border:1px solid var(--color-border);border-radius:var(--radius-md,10px);background:var(--color-surface);color:var(--color-text);font:13px/1.6 inherit;resize:vertical;box-sizing:border-box}
-.mt-button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.mt-button{padding:10px 20px;border-radius:var(--radius-md,10px);font:600 14px/1 inherit;cursor:pointer;border:none;transition:opacity .2s,transform .1s;white-space:nowrap}
-.mt-button:active{transform:scale(.97)}
-.mt-primary{background:var(--color-primary);color:var(--color-primary-text)}
-.mt-secondary{background:var(--color-surface-secondary);color:var(--color-text)}
-.mt-stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.mt-stat{background:var(--color-surface-secondary);border:1px solid var(--color-border);border-radius:var(--radius-md,10px);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
-.mt-stat span{font-size:12px;color:var(--color-text-secondary);font-weight:500}
-.mt-stat strong{font-size:20px;font-weight:700;color:var(--color-text)}
-.mt-status{font-size:13px;color:var(--color-text-secondary);min-height:20px;margin-top:8px}
-.mt-help{font-size:12px;color:var(--color-text-secondary);margin-top:8px;line-height:1.5}
-.mt-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.mt-option{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--color-text);cursor:pointer;user-select:none}
-.mt-option input{accent-color:var(--color-primary)}
-.mt-tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.mt-prose p{font-size:14px;color:var(--color-text-secondary);line-height:1.75;margin:0 0 12px}
-.mt-prose p:last-child{margin-bottom:0}
-.mt-faq{padding:14px 0;border-bottom:1px solid var(--color-border)}
-.mt-faq:first-of-type{padding-top:0}
-.mt-faq:last-of-type{padding-bottom:0;border-bottom:none}
-.mt-faq h3{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--color-text);line-height:1.5}
-.mt-faq p{margin:0;font-size:14px;color:var(--color-text-secondary);line-height:1.75}
-@media(max-width:600px){
-.mt-panel{padding:16px}
-.mt-stat-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
-.mt-stat strong{font-size:17px}
-.mt-button-row{gap:8px}
-.mt-button{flex:1 1 auto;padding:10px 12px;font-size:13px}
-.mt-prose p,.mt-faq p{font-size:13.5px}
-}
-@media(max-width:600px){.mt-tool-grid{grid-template-columns:1fr}.mt-button{padding:10px 14px;font-size:13px}}
+.mt-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.mt-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mt-panel{background:var(--color-surface,#fff);border:1px solid var(--color-border,#e2e8f0);border-radius:var(--radius-lg,16px);padding:20px;margin-bottom:16px}
+.mt-panel h2{font-size:18px;font-weight:700;margin:0 0 14px;color:var(--color-text,#0f172a)}
+.mt-field{margin-bottom:12px}
+.mt-field label{display:block;font-size:13px;font-weight:600;color:var(--color-text-secondary,#64748b);margin-bottom:6px}
+.mt-field input[type=text],.mt-field input[type=number],.mt-field select{width:100%;padding:10px 12px;border:1px solid var(--color-border,#e2e8f0);border-radius:var(--radius-md,10px);background:var(--color-surface,#fff);color:var(--color-text,#0f172a);font:inherit;font-size:14px;box-sizing:border-box}
+.mt-field input[type=text]{font-family:ui-monospace,Consolas,monospace;font-size:16px}
+.mt-hint{font-size:12px;color:var(--color-text-secondary,#64748b);margin:6px 0 0;line-height:1.5}
+.mt-check{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--color-text,#0f172a)}
+.mt-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.mt-btn{padding:11px 18px;border-radius:var(--radius-md,10px);border:1px solid var(--color-border,#e2e8f0);background:var(--color-surface-secondary,#f1f5f9);color:var(--color-text,#0f172a);font:600 14px system-ui,sans-serif;cursor:pointer}
+.mt-btn-primary{background:var(--color-primary,#2563eb);color:var(--color-primary-text,#fff);border-color:transparent}
+.mt-btn:disabled{opacity:.5;cursor:not-allowed}
+.mt-status{min-height:20px;font-size:13px;color:var(--color-text-secondary,#64748b);margin-top:10px}
+.mt-status.is-error{color:#b91c1c}
+.mt-preview{background:#fff;border:1px solid var(--color-border,#e2e8f0);border-radius:12px;padding:20px;display:flex;justify-content:center;align-items:center;min-height:220px;overflow:auto}
+.mt-preview svg{max-width:100%;height:auto}
+.mt-prose p{font-size:15px;line-height:1.75;color:var(--color-text-secondary,#475569);margin:0 0 12px}
+.mt-faq{padding:14px 0;border-top:1px solid var(--color-border,#e2e8f0)}
+.mt-faq h3{font-size:15px;margin:0 0 6px;color:var(--color-text,#0f172a)}
+.mt-faq p{margin:0;font-size:14px;line-height:1.7;color:var(--color-text-secondary,#64748b)}
+.mt-crumbs{font-size:13px;color:var(--color-text-secondary,#64748b);margin-bottom:16px}
+.mt-crumbs a{color:var(--color-primary,#2563eb);text-decoration:none}
+.mt-chip{display:inline-block;padding:8px 14px;margin:0 8px 8px 0;border-radius:999px;border:1px solid var(--color-border,#e2e8f0);color:var(--color-primary,#2563eb);text-decoration:none;font-size:14px}
+.mt-chip:hover{background:var(--color-surface-secondary,#f1f5f9)}
+@media(max-width:760px){.mt-grid,.mt-row{grid-template-columns:1fr}.mt-panel{padding:16px}}
 </style>
-  <link rel="stylesheet" href="/assets/css/global.css">
-  <link rel="stylesheet" href="/assets/css/themes.css">
-  <link rel="stylesheet" href="/assets/css/tool-page.css">
 </head>
 <body>
 <div id="site-header"></div>
 
-<main class="tool-main" style="max-width:860px;margin:0 auto;padding:20px 16px 48px">
-  <nav aria-label="Breadcrumb" style="font-size:13px;color:var(--color-text-secondary);margin-bottom:16px">
-    <a href="/" style="color:var(--color-primary);text-decoration:none">Home</a>
-    <span style="margin:0 6px">/</span>
-    <a href="/tools/?category=everyday-utilities" style="color:var(--color-primary);text-decoration:none">Everyday Utilities</a>
-    <span style="margin:0 6px">/</span>
-    <span>Barcode Generator</span>
-  </nav>
+<main style="max-width:1120px;margin:0 auto;padding:24px 18px 56px">
+  <nav class="mt-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/?category=everyday-utilities">Everyday Utilities</a> / <span>Barcode Generator</span></nav>
 
-  <header style="margin-bottom:24px">
-    <h1 style="font-size:clamp(22px,4vw,32px);font-weight:800;color:var(--color-text);margin:0 0 8px">Barcode Generator</h1>
-    <p style="font-size:15px;color:var(--color-text-secondary);line-height:1.6;max-width:640px;margin:0">Generate EAN-13, Code-128 and other barcodes from any value.</p>
+  <header style="margin-bottom:22px">
+    <h1 style="font-size:clamp(24px,4vw,34px);font-weight:800;margin:0 0 8px;color:var(--color-text,#0f172a)">Make a Scannable Barcode in Seconds</h1>
+    <p style="margin:0;color:var(--color-text-secondary,#64748b);font-size:15px;line-height:1.6;max-width:680px">Type a number or some text, pick a format, and see the barcode update live. Download it as a PNG or SVG for labels, products, stock and inventory.</p>
   </header>
 
-  <div class="mt-tool-grid">
-    
-<section class="mt-panel"><h2 id="tool-input-heading">Barcode Options</h2>
-<div class="mt-field"><label for="f0">Data / Value</label><input type="text" id="f0" placeholder="e.g. 1234567890128" style="font-family:monospace"></div>
-<div class="mt-field"><label for="f1">Format</label>
-<select id="f1"><option value="CODE128">Code 128 (text/alphanumeric)</option><option value="EAN13">EAN-13 (13 digits)</option><option value="EAN8">EAN-8 (8 digits)</option><option value="UPC">UPC-A (12 digits)</option><option value="CODE39">Code 39</option><option value="ITF14">ITF-14 (14 digits)</option><option value="MSI">MSI</option></select></div>
-<div class="mt-field"><label for="f2">Width (px)</label><input type="number" id="f2" value="2" min="1" max="5"></div>
-<div class="mt-field"><label for="f3">Height (px)</label><input type="number" id="f3" value="100" min="30" max="300"></div>
-<div class="mt-button-row"><button class="mt-button mt-primary" id="calc">Generate</button><button class="mt-button mt-secondary" id="dl">Download PNG</button></div>
-<p class="mt-status" id="mt-status" role="status" aria-live="polite"></p></section>
-<section class="mt-panel"><h2>Barcode Preview</h2>
-<div id="bc-wrap" style="background:#fff;padding:16px;border-radius:10px;display:inline-block;border:1px solid var(--color-border)">
-<svg id="bc-svg"></svg></div></section>
+  <div class="mt-grid">
+    <section class="mt-panel" aria-labelledby="bc-in">
+      <h2 id="bc-in">Barcode settings</h2>
+      <div class="mt-field">
+        <label for="bc-value">Number or text to encode</label>
+        <input type="text" id="bc-value" value="MOHAK-2026" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="mt-field">
+        <label for="bc-format">Format</label>
+        <select id="bc-format">
+          <option value="CODE128">Code 128 · text and numbers</option>
+          <option value="EAN13">EAN-13 · retail products (13 digits)</option>
+          <option value="EAN8">EAN-8 · small products (8 digits)</option>
+          <option value="UPC">UPC-A · US retail (12 digits)</option>
+          <option value="CODE39">Code 39 · capitals and digits</option>
+          <option value="ITF14">ITF-14 · shipping cartons (14 digits)</option>
+          <option value="MSI">MSI · digits only</option>
+        </select>
+        <p class="mt-hint" id="bc-hint"></p>
+      </div>
+      <div class="mt-row">
+        <div class="mt-field"><label for="bc-width">Bar width (px)</label><input type="number" id="bc-width" value="2" min="1" max="5" step="0.5"></div>
+        <div class="mt-field"><label for="bc-height">Bar height (px)</label><input type="number" id="bc-height" value="100" min="40" max="300" step="10"></div>
+      </div>
+      <div class="mt-field"><label class="mt-check"><input type="checkbox" id="bc-text" checked> Show the number under the bars</label></div>
+      <div class="mt-btns">
+        <button class="mt-btn mt-btn-primary" id="bc-png" type="button" disabled>Download PNG</button>
+        <button class="mt-btn" id="bc-svg-dl" type="button" disabled>Download SVG</button>
+      </div>
+      <p class="mt-status" id="bc-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="mt-panel" aria-labelledby="bc-pv">
+      <h2 id="bc-pv">Preview</h2>
+      <div class="mt-preview"><svg id="bc-svg" role="img" aria-label="Barcode preview"></svg></div>
+      <p class="mt-hint">Test the barcode with a phone scanner before printing. Keep it on a white background with clear space on both sides.</p>
+    </section>
   </div>
 
-  <section class="mt-panel" style="margin-top:16px">
-    <h2 style="font-size:18px;font-weight:700;color:var(--color-text);margin:0 0 12px">About the Barcode Generator</h2>
+  <section class="mt-panel">
+    <h2>About the Barcode Generator</h2>
     <div class="mt-prose">
-      <p>The Barcode Generator turns a number or string into a scannable barcode. Choose the format, set the width and height, and the preview updates; you can then download it as an SVG.</p>
-      <p>The format has to match the data. EAN-13 and UPC-A are fixed-length retail codes with a check digit, so they accept twelve or thirteen digits and nothing else. Code 128 is the flexible one: it encodes arbitrary text and is what you use for inventory labels, serial numbers and internal IDs.</p>
-      <p>The barcode is drawn by a small JavaScript library loaded from a public CDN, so the page needs a working connection the first time it runs. Printing at a sensible size matters too: below about 2 cm wide, phone scanners start to struggle.</p>
+      <p>A barcode stores a number or short text as a pattern of bars that scanners read in a fraction of a second. This generator creates the most common formats in your browser, so you can label products, boxes, files and assets without signing up for anything.</p>
+      <p>The format has to match your data. EAN-13 and UPC-A are fixed-length retail codes with a check digit, so they accept only digits in the right length. Code 128 is the flexible choice: it encodes letters, numbers and symbols, which makes it the usual pick for internal labels, serial numbers and stock IDs.</p>
+      <p>Print at a readable size. Below about 2 cm wide, many phone scanners struggle, so test the printed label before you use it in bulk.</p>
     </div>
   </section>
 
-  <section class="mt-panel" style="margin-top:16px">
-    <h2 style="font-size:18px;font-weight:700;color:var(--color-text);margin:0 0 12px">Common questions about Barcode Generator</h2>
-    <div class="mt-faq">
-      <h3>Which format should I use?</h3>
-      <p>Code 128 for general text and internal labels. EAN-13 for retail products that need a standard barcode.</p>
-    </div>
-    <div class="mt-faq">
-      <h3>Why does EAN-13 reject my number?</h3>
-      <p>EAN-13 is fixed length: it expects twelve digits plus a check digit, or thirteen including it. Use Code 128 for other lengths.</p>
-    </div>
-    <div class="mt-faq">
-      <h3>Can I encode letters?</h3>
-      <p>Yes, with Code 128. EAN and UPC formats are numeric only.</p>
-    </div>
-    <div class="mt-faq">
-      <h3>How big should I print it?</h3>
-      <p>At least 2 to 3 cm wide for reliable phone scanning, with quiet space on both sides.</p>
-    </div>
-    <div class="mt-faq">
-      <h3>Can I download the barcode?</h3>
-      <p>Yes, as an SVG, which stays sharp at any print size.</p>
-    </div>
-    <div class="mt-faq">
-      <h3>Does it need an internet connection?</h3>
-      <p>The barcode library is fetched from a CDN on first use, so yes for the initial load.</p>
-    </div>
+  <section class="mt-panel">
+    <h2>Common questions</h2>
+    <div class="mt-faq"><h3>Which barcode format should I use?</h3><p>Use Code 128 for general text, serial numbers and internal labels. Use EAN-13 or UPC-A for retail products that need a standard barcode.</p></div>
+    <div class="mt-faq"><h3>Why does EAN-13 reject my number?</h3><p>EAN-13 needs exactly 12 digits, with the check digit added automatically, or 13 digits where the last one is a correct check digit.</p></div>
+    <div class="mt-faq"><h3>How big should I print a barcode?</h3><p>Print at least 2 to 3 cm wide and keep a clear margin on both sides so scanners can read it.</p></div>
+    <div class="mt-faq"><h3>Can I download the barcode?</h3><p>Yes. Download a PNG for documents and slides, or an SVG that stays sharp at any print size.</p></div>
+    <div class="mt-faq"><h3>Is my data uploaded?</h3><p>No. The barcode is drawn in your browser. Only the barcode library is downloaded from a CDN, the first time the page loads.</p></div>
   </section>
 
-  <section style="margin-top:32px">
-    <h2 style="font-size:14px;font-weight:700;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">Related Tools in Everyday Utilities</h2>
-    <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/password-generator/" class="mt-related-chip">Password Generator</a><a href="/tools/qr-code-generator/" class="mt-related-chip">QR Code Generator</a><a href="/tools/random-number-generator/" class="mt-related-chip">Random Number Generator</a></div>
+  <section style="margin-top:24px">
+    <h2 style="font-size:14px;font-weight:700;color:var(--color-text-secondary,#64748b);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">Suggested tools</h2>
+    <a class="mt-chip" href="/tools/qr-code-generator/">QR Code Generator</a>
+    <a class="mt-chip" href="/tools/qr-code-scanner/">QR Code Scanner</a>
+    <a class="mt-chip" href="/tools/invoice-generator/">Invoice Generator</a>
+    <a class="mt-chip" href="/tools/random-number-generator/">Random Number Generator</a>
   </section>
 </main>
 
 <div id="site-footer"></div>
 
-  <script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/theme.js" defer></script>
 <script src="/assets/js/header.js" defer></script>
 <script src="/assets/js/footer.js" defer></script>
 <script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const LIB = 'https://cdnjs.cloudflare.com/ajax/libs/JsBarcode/3.11.6/JsBarcode.all.min.js';
+  const HINTS = {
+    CODE128: 'Letters, numbers and symbols. Any length.',
+    EAN13: 'Enter 12 digits (the check digit is added) or 13 digits with a correct check digit.',
+    EAN8: 'Enter 7 digits (the check digit is added) or 8 digits with a correct check digit.',
+    UPC: 'Enter 11 digits (the check digit is added) or 12 digits with a correct check digit.',
+    CODE39: 'Capital letters, digits and - . $ / + % and space.',
+    ITF14: 'Enter 13 digits (the check digit is added) or 14 digits.',
+    MSI: 'Digits only.'
+  };
+  let libPromise = null, timer = 0;
 
-const JB_SRC="https://cdnjs.cloudflare.com/ajax/libs/JsBarcode/3.11.6/JsBarcode.all.min.js";
-function loadLib(src){return new Promise((res,rej)=>{if(window.JsBarcode)return res();const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
-document.getElementById("calc").onclick=async()=>{
-  const val=document.getElementById("f0").value.trim(),fmt=document.getElementById("f1").value;
-  if(!val){document.getElementById("mt-status").textContent="Enter a value.";return;}
-  document.getElementById("mt-status").textContent="Loading barcode library…";
-  await loadLib(JB_SRC);
-  try{
-    window.JsBarcode("#bc-svg",val,{format:fmt,width:+document.getElementById("f2").value,height:+document.getElementById("f3").value,displayValue:true,background:"#ffffff"});
-    document.getElementById("mt-status").textContent="";
-  }catch(e){document.getElementById("mt-status").textContent="Error: "+e.message;}
-};
-document.getElementById("dl").onclick=()=>{
-  const svg=document.getElementById("bc-svg");
-  const data=new XMLSerializer().serializeToString(svg);
-  const blob=new Blob([data],{type:"image/svg+xml"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="barcode.svg";a.click();
-};
+  const setStatus = (msg, isError) => {
+    const s = $('bc-status');
+    s.textContent = msg;
+    s.classList.toggle('is-error', !!isError);
+  };
+  const setDownloads = on => { $('bc-png').disabled = !on; $('bc-svg-dl').disabled = !on; };
+
+  function loadLib() {
+    if (window.JsBarcode) return Promise.resolve();
+    if (!libPromise) {
+      libPromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = LIB;
+        s.onload = resolve;
+        s.onerror = () => { libPromise = null; reject(new Error('Could not load the barcode library. Check your connection and try again.')); };
+        document.head.appendChild(s);
+      });
+    }
+    return libPromise;
+  }
+
+  function friendly(msg, fmt) {
+    if (/checksum|check digit/i.test(msg)) return 'The check digit is wrong for this number. ' + HINTS[fmt];
+    if (/valid|invalid|character|length/i.test(msg)) return 'This value does not fit the chosen format. ' + HINTS[fmt];
+    return msg;
+  }
+
+  async function render() {
+    const value = $('bc-value').value.trim(), fmt = $('bc-format').value;
+    $('bc-hint').textContent = HINTS[fmt];
+    if (!value) {
+      $('bc-svg').innerHTML = '';
+      setDownloads(false);
+      setStatus('Type a number or text to create your barcode.');
+      return;
+    }
+    try { await loadLib(); } catch (e) { setDownloads(false); setStatus(e.message, true); return; }
+    try {
+      $('bc-svg').innerHTML = '';
+      JsBarcode('#bc-svg', value, {
+        format: fmt,
+        width: Math.max(1, +$('bc-width').value || 2),
+        height: Math.max(40, +$('bc-height').value || 100),
+        displayValue: $('bc-text').checked,
+        fontSize: 16,
+        margin: 10,
+        background: '#ffffff',
+        lineColor: '#000000'
+      });
+      setDownloads(true);
+      setStatus('Ready. Test it with a scanner before printing.');
+    } catch (e) {
+      $('bc-svg').innerHTML = '';
+      setDownloads(false);
+      setStatus(friendly(e.message, fmt), true);
+    }
+  }
+
+  function svgText() {
+    const svg = $('bc-svg').cloneNode(true);
+    svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    const live = $('bc-svg').getBBox();
+    const w = +svg.getAttribute('width') || Math.ceil(live.width) + 20;
+    const h = +svg.getAttribute('height') || Math.ceil(live.height) + 20;
+    if (!svg.getAttribute('viewBox')) svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.setAttribute('width', w); svg.setAttribute('height', h);
+    return { text: new XMLSerializer().serializeToString(svg), w, h };
+  }
+
+  function save(blob, name) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  $('bc-svg-dl').onclick = () => {
+    const { text } = svgText();
+    save(new Blob([text], { type: 'image/svg+xml' }), 'barcode.svg');
+  };
+
+  $('bc-png').onclick = () => {
+    const { text, w, h } = svgText();
+    const width = w || 300, height = h || 150, scale = 3;
+    const img = new Image();
+    const url = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml;charset=utf-8' }));
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = width * scale; c.height = height * scale;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => save(b, 'barcode.png'), 'image/png');
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); setStatus('Could not create the PNG. Try the SVG download instead.', true); };
+    img.src = url;
+  };
+
+  const debounced = () => { clearTimeout(timer); timer = setTimeout(render, 250); };
+  $('bc-value').addEventListener('input', debounced);
+  $('bc-value').addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(timer); render(); } });
+  ['bc-format', 'bc-width', 'bc-height', 'bc-text'].forEach(id => $(id).addEventListener('change', render));
+  $('bc-width').addEventListener('input', debounced);
+  $('bc-height').addEventListener('input', debounced);
+
+  loadLib().catch(() => {});
+  render();
+})();
 </script>
 </body>
 </html>

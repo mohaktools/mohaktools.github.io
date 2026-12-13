@@ -1,173 +1,250 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261116" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116" />
-  <link rel="shortcut icon" href="/favicon.ico?v=20261116" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261116" />
-  <meta name="apple-mobile-web-app-title" content="MohakTools" />
-  <link rel="manifest" href="/site.webmanifest?v=20261116" />
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#2563eb">
-<title>Text to Handwriting | MohakTools</title>
-<meta name="description" content="Turn typed text into handwriting-style images. Paste your text, then copy the result once it reads right.">
-<meta name="keywords" content="text to handwriting, handwriting generator, write style">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Turn Typed Text Into Handwriting | MohakTools</title>
+<meta name="description" content="Turn any typed text into a handwriting-style image. Choose the ink colour, size and ruled, plain or transparent paper, see it live, then download a PNG for notes, posts and designs.">
+<meta name="keywords" content="text to handwriting, handwriting generator, handwriting font image, write text in handwriting, handwritten text PNG, transparent handwriting">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mohaktools.com/tools/text-to-handwriting/">
-<meta property="og:title" content="Text to Handwriting | MohakTools">
-<meta property="og:description" content="Render typed text in a handwriting style on a canvas.">
-<meta property="og:url" content="https://mohaktools.com/tools/text-to-handwriting/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MohakTools">
+<meta property="og:title" content="Turn Typed Text Into Handwriting | MohakTools">
+<meta property="og:description" content="Type your text and get a handwriting-style image in seconds. Download it as a PNG.">
+<meta property="og:url" content="https://mohaktools.com/tools/text-to-handwriting/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Text to Handwriting | MohakTools">
-<meta name="twitter:description" content="Render typed text in a handwriting style on a canvas.">
+<meta name="twitter:title" content="Turn Typed Text Into Handwriting | MohakTools">
+<meta name="twitter:description" content="Type your text and get a handwriting-style image in seconds. Download it as a PNG.">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Text to Handwriting","url":"https://mohaktools.com/tools/text-to-handwriting/","applicationCategory":"MultimediaApplication","operatingSystem":"Any web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Render typed text in a handwriting style on ruled, plain or transparent paper, then download it as a PNG."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this real handwriting?","acceptedAnswer":{"@type":"Answer","text":"No. It is typed text drawn in a handwriting-style font, so it looks even and regular rather than human."}},{"@type":"Question","name":"Can I get a transparent background?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose transparent paper and the PNG keeps a clear background, ready to place on photos or designs."}},{"@type":"Question","name":"Does it work for long text?","acceptedAnswer":{"@type":"Answer","text":"Yes. The image grows taller as the text wraps onto more lines. Very long passages become hard to read at a small size."}},{"@type":"Question","name":"Can I use it for assignments?","acceptedAnswer":{"@type":"Answer","text":"Only if your institution allows rendered text. Where handwriting is required, generated text is usually treated as misconduct."}},{"@type":"Question","name":"Is my text uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is drawn in your browser, and the text is never sent to MohakTools."}}]}]}</script>
+<link rel="stylesheet" href="/assets/css/global.css">
+<link rel="stylesheet" href="/assets/css/themes.css">
+<link rel="stylesheet" href="/assets/css/tool-page.css">
 <script src="/assets/js/tools-registry.js" defer></script>
 <style>
-.mt-panel{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg,16px);padding:20px;margin-bottom:16px}
-.mt-field{margin-bottom:14px}
-.mt-field label{display:block;font-size:13px;font-weight:600;color:var(--color-text-secondary);margin-bottom:6px;letter-spacing:.3px}
-.mt-field input[type="text"],.mt-field input[type="number"],.mt-field input[type="email"],.mt-field input[type="date"],.mt-field input[type="time"],.mt-field input[type="datetime-local"],.mt-field input[type="color"],.mt-field input[type="range"],.mt-field input[type="file"],.mt-field select,.mt-field textarea{display:block;width:100%;padding:10px 12px;border:1px solid var(--color-border);border-radius:var(--radius-md,10px);background:var(--color-surface);color:var(--color-text);font:inherit;font-size:14px;outline:none;transition:border-color .2s;box-sizing:border-box}
-.mt-field input:focus,.mt-field select:focus,.mt-field textarea:focus{border-color:var(--color-primary)}
-.mt-field textarea{resize:vertical;min-height:120px;font-family:inherit}
-.mt-output{display:block;width:100%;min-height:160px;padding:12px;border:1px solid var(--color-border);border-radius:var(--radius-md,10px);background:var(--color-surface);color:var(--color-text);font:13px/1.6 inherit;resize:vertical;box-sizing:border-box}
-.mt-button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.mt-button{padding:10px 20px;border-radius:var(--radius-md,10px);font:600 14px/1 inherit;cursor:pointer;border:none;transition:opacity .2s,transform .1s;white-space:nowrap}
-.mt-button:active{transform:scale(.97)}
-.mt-primary{background:var(--color-primary);color:var(--color-primary-text)}
-.mt-secondary{background:var(--color-surface-secondary);color:var(--color-text)}
-.mt-stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.mt-stat{background:var(--color-surface-secondary);border:1px solid var(--color-border);border-radius:var(--radius-md,10px);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
-.mt-stat span{font-size:12px;color:var(--color-text-secondary);font-weight:500}
-.mt-stat strong{font-size:20px;font-weight:700;color:var(--color-text)}
-.mt-status{font-size:13px;color:var(--color-text-secondary);min-height:20px;margin-top:8px}
-.mt-help{font-size:12px;color:var(--color-text-secondary);margin-top:8px;line-height:1.5}
-.mt-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.mt-option{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--color-text);cursor:pointer;user-select:none}
-.mt-option input{accent-color:var(--color-primary)}
-.mt-tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.mt-prose p{font-size:14px;color:var(--color-text-secondary);line-height:1.75;margin:0 0 12px}
-.mt-prose p:last-child{margin-bottom:0}
-.mt-faq{padding:14px 0;border-bottom:1px solid var(--color-border)}
-.mt-faq:first-of-type{padding-top:0}
-.mt-faq:last-of-type{padding-bottom:0;border-bottom:none}
-.mt-faq h3{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--color-text);line-height:1.5}
-.mt-faq p{margin:0;font-size:14px;color:var(--color-text-secondary);line-height:1.75}
-@media(max-width:600px){
-.mt-panel{padding:16px}
-.mt-stat-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
-.mt-stat strong{font-size:17px}
-.mt-button-row{gap:8px}
-.mt-button{flex:1 1 auto;padding:10px 12px;font-size:13px}
-.mt-prose p,.mt-faq p{font-size:13.5px}
-}
-@media(max-width:600px){.mt-tool-grid{grid-template-columns:1fr}.mt-button{padding:10px 14px;font-size:13px}}
+.mt-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.mt-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mt-panel{background:var(--color-surface,#fff);border:1px solid var(--color-border,#e2e8f0);border-radius:var(--radius-lg,16px);padding:20px;margin-bottom:16px}
+.mt-panel h2{font-size:18px;font-weight:700;margin:0 0 14px;color:var(--color-text,#0f172a)}
+.mt-field{margin-bottom:12px}
+.mt-field label{display:block;font-size:13px;font-weight:600;color:var(--color-text-secondary,#64748b);margin-bottom:6px}
+.mt-field textarea,.mt-field select{width:100%;padding:10px 12px;border:1px solid var(--color-border,#e2e8f0);border-radius:var(--radius-md,10px);background:var(--color-surface,#fff);color:var(--color-text,#0f172a);font:inherit;font-size:14px;box-sizing:border-box}
+.mt-field textarea{min-height:140px;resize:vertical}
+.mt-field input[type=range]{width:100%;accent-color:var(--color-primary,#2563eb)}
+.mt-field input[type=color]{width:64px;height:40px;padding:3px;border:1px solid var(--color-border,#e2e8f0);border-radius:10px;background:var(--color-surface,#fff)}
+.mt-count{font-size:12px;color:var(--color-text-secondary,#64748b);text-align:right;margin-top:4px}
+.mt-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.mt-btn{padding:11px 18px;border-radius:var(--radius-md,10px);border:1px solid var(--color-border,#e2e8f0);background:var(--color-surface-secondary,#f1f5f9);color:var(--color-text,#0f172a);font:600 14px system-ui,sans-serif;cursor:pointer}
+.mt-btn-primary{background:var(--color-primary,#2563eb);color:var(--color-primary-text,#fff);border-color:transparent}
+.mt-btn:disabled{opacity:.5;cursor:not-allowed}
+.mt-status{min-height:20px;font-size:13px;color:var(--color-text-secondary,#64748b);margin-top:10px}
+.mt-canvas-wrap{border:1px solid var(--color-border,#e2e8f0);border-radius:12px;overflow:hidden;background:repeating-conic-gradient(#e5e7eb 0% 25%,#fff 0% 50%) 0 0/20px 20px}
+.mt-canvas-wrap canvas{display:block;width:100%;height:auto}
+.mt-prose p{font-size:15px;line-height:1.75;color:var(--color-text-secondary,#475569);margin:0 0 12px}
+.mt-faq{padding:14px 0;border-top:1px solid var(--color-border,#e2e8f0)}
+.mt-faq h3{font-size:15px;margin:0 0 6px;color:var(--color-text,#0f172a)}
+.mt-faq p{margin:0;font-size:14px;line-height:1.7;color:var(--color-text-secondary,#64748b)}
+.mt-crumbs{font-size:13px;color:var(--color-text-secondary,#64748b);margin-bottom:16px}
+.mt-crumbs a{color:var(--color-primary,#2563eb);text-decoration:none}
+.mt-chip{display:inline-block;padding:8px 14px;margin:0 8px 8px 0;border-radius:999px;border:1px solid var(--color-border,#e2e8f0);color:var(--color-primary,#2563eb);text-decoration:none;font-size:14px}
+.mt-chip:hover{background:var(--color-surface-secondary,#f1f5f9)}
+@media(max-width:760px){.mt-grid,.mt-row{grid-template-columns:1fr}.mt-panel{padding:16px}}
 </style>
-  <link rel="stylesheet" href="/assets/css/global.css">
-  <link rel="stylesheet" href="/assets/css/themes.css">
-  <link rel="stylesheet" href="/assets/css/tool-page.css">
 </head>
 <body>
 <div id="site-header"></div>
 
-<main class="tool-main" style="max-width:860px;margin:0 auto;padding:20px 16px 48px">
-  <nav aria-label="Breadcrumb" style="font-size:13px;color:var(--color-text-secondary);margin-bottom:16px">
-    <a href="/" style="color:var(--color-primary);text-decoration:none">Home</a>
-    <span style="margin:0 6px">/</span>
-    <a href="/tools/?category=text-tools" style="color:var(--color-primary);text-decoration:none">Text Tools</a>
-    <span style="margin:0 6px">/</span>
-    <span>Text to Handwriting</span>
-  </nav>
+<main style="max-width:1120px;margin:0 auto;padding:24px 18px 56px">
+  <nav class="mt-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/?category=text-tools">Text Tools</a> / <span>Text to Handwriting</span></nav>
 
-  <header style="margin-bottom:24px">
-    <h1 style="font-size:clamp(22px,4vw,32px);font-weight:800;color:var(--color-text);margin:0 0 8px">Text to Handwriting</h1>
-    <p style="font-size:15px;color:var(--color-text-secondary);line-height:1.6;max-width:640px;margin:0">Render typed text in a handwriting style on a canvas.</p>
+  <header style="margin-bottom:22px">
+    <h1 style="font-size:clamp(24px,4vw,34px);font-weight:800;margin:0 0 8px;color:var(--color-text,#0f172a)">Turn Typed Text Into Handwriting</h1>
+    <p style="margin:0;color:var(--color-text-secondary,#64748b);font-size:15px;line-height:1.6;max-width:680px">Type your words and watch them turn into a handwriting-style image. Pick the ink, size and paper, then download a PNG for notes, posts and designs.</p>
   </header>
 
-  <div class="mt-tool-grid">
-    
-<section class="mt-panel"><h2 id="tool-input-heading">Text</h2>
-<div class="mt-field"><label for="mt-input">Text to render</label><textarea id="mt-input" placeholder="Write something…" style="min-height:120px"></textarea></div>
-<div class="mt-field"><label for="f1">Font Size</label><input type="range" id="f1" min="20" max="48" value="32"></div>
-<div class="mt-field"><label for="f2">Ink Color</label><input type="color" id="f2" value="#2a3d82"></div>
-<div class="mt-button-row"><button class="mt-button mt-primary" id="calc">Render</button><button class="mt-button mt-secondary" id="dlbtn">Download PNG</button><button class="mt-button mt-secondary" id="reset">Clear</button></div>
-<p class="mt-status" id="mt-status" role="status" aria-live="polite"></p></section>
-<section class="mt-panel"><h2>Preview</h2>
-<canvas id="hw-canvas" style="width:100%;border:1px solid var(--color-border);border-radius:10px;background:#fffff8"></canvas></section>
+  <div class="mt-grid">
+    <section class="mt-panel" aria-labelledby="th-in">
+      <h2 id="th-in">Your text</h2>
+      <div class="mt-field">
+        <label for="th-text">Text (press Enter for a new line)</label>
+        <textarea id="th-text" maxlength="800">Hello, this is my handwriting.</textarea>
+        <div class="mt-count"><span id="th-count">0</span> / 800</div>
+      </div>
+      <div class="mt-row">
+        <div class="mt-field">
+          <label for="th-size">Text size · <output id="th-size-out">44</output>px</label>
+          <input type="range" id="th-size" min="24" max="72" value="44">
+        </div>
+        <div class="mt-field">
+          <label for="th-ink">Ink colour</label>
+          <input type="color" id="th-ink" value="#1e3a8a">
+        </div>
+      </div>
+      <div class="mt-field">
+        <label for="th-paper">Paper</label>
+        <select id="th-paper">
+          <option value="ruled">Ruled notebook</option>
+          <option value="plain">Plain cream</option>
+          <option value="transparent">Transparent (PNG only)</option>
+        </select>
+      </div>
+      <div class="mt-btns">
+        <button class="mt-btn mt-btn-primary" id="th-dl" type="button" disabled>Download PNG</button>
+        <button class="mt-btn" id="th-clear" type="button">Clear</button>
+      </div>
+      <p class="mt-status" id="th-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="mt-panel" aria-labelledby="th-pv">
+      <h2 id="th-pv">Preview</h2>
+      <div class="mt-canvas-wrap"><canvas id="th-canvas" width="1000" height="400" aria-label="Handwriting preview"></canvas></div>
+      <p class="mt-status">The checkerboard shows transparent areas. They appear as clear in the PNG.</p>
+    </section>
   </div>
 
-  <section class="mt-panel" style="margin-top:16px">
-    <h2 style="font-size:18px;font-weight:700;color:var(--color-text);margin:0 0 12px">About the Text to Handwriting</h2>
+  <section class="mt-panel">
+    <h2>About Text to Handwriting</h2>
     <div class="mt-prose">
-      <p>Text to Handwriting renders your typed text onto a canvas in a handwriting-style font, so it can be saved as an image and used in notes, mockups or classroom material. Choose the text, the font size and the ink colour, and the preview updates.</p>
-      <p>The output is a flat image of rendered text, not editable handwriting and not a document. That matters if the result is going to be printed or pasted into a slide, since it will be as sharp as the canvas resolution allows and cannot be reflowed afterwards.</p>
-      <p>It is a design shortcut, not a substitute for actual handwriting. Anything that needs to look handwritten for a real purpose, a signature or a personal letter, should be handwritten. For assignments, check whether your institution allows rendered text before using it.</p>
+      <p>Text to Handwriting converts your typed words into a handwriting-style image. It is useful for notes, quote graphics, mockups and classroom material, where a personal touch helps and a photo of real handwriting isn't practical.</p>
+      <p>The result is a flat image of rendered text, not editable handwriting. It will be as sharp as the image size allows and cannot be reflowed afterwards, so choose the text and size before you download.</p>
+      <p>It is a design shortcut, not a substitute for real handwriting. Signatures, personal letters and work that must be handwritten should be done by hand.</p>
     </div>
   </section>
 
-  <section class="mt-panel" style="margin-top:16px">
-    <h2 style="font-size:18px;font-weight:700;color:var(--color-text);margin:0 0 12px">Common questions about Text to Handwriting</h2>
-    <div class="mt-faq">
-      <h3>Can I download the image?</h3>
-      <p>Yes, the rendered canvas can be saved as an image file from the preview.</p>
-    </div>
-    <div class="mt-faq">
-      <h3>Is this real handwriting?</h3>
-      <p>No. It is typed text rendered in a handwriting-style font, which is why it looks even and regular rather than human.</p>
-    </div>
-    <div class="mt-faq">
-      <h3>Can I change the paper or background?</h3>
-      <p>The preview uses the page background. For a lined or textured paper effect you would composite the image afterwards.</p>
-    </div>
-    <div class="mt-faq">
-      <h3>Does it work for long text?</h3>
-      <p>Short to medium passages fit comfortably. Very long text will overflow the canvas or become too small to read.</p>
-    </div>
-    <div class="mt-faq">
-      <h3>Is my text stored anywhere?</h3>
-      <p>No, rendering happens in the browser and the text is not uploaded.</p>
-    </div>
-    <div class="mt-faq">
-      <h3>Should I use this for assignments?</h3>
-      <p>Only if your institution allows rendered text. Submitting generated handwriting where handwriting is required is usually treated as misconduct.</p>
-    </div>
+  <section class="mt-panel">
+    <h2>Common questions</h2>
+    <div class="mt-faq"><h3>Is this real handwriting?</h3><p>No. It is typed text drawn in a handwriting-style font, so it looks even and regular rather than human.</p></div>
+    <div class="mt-faq"><h3>Can I get a transparent background?</h3><p>Yes. Choose transparent paper and the PNG keeps a clear background, ready to place on photos or designs.</p></div>
+    <div class="mt-faq"><h3>Does it work for long text?</h3><p>Yes. The image grows taller as the text wraps onto more lines. Very long passages become hard to read at a small size.</p></div>
+    <div class="mt-faq"><h3>Can I use it for assignments?</h3><p>Only if your institution allows rendered text. Where handwriting is required, generated text is usually treated as misconduct.</p></div>
+    <div class="mt-faq"><h3>Is my text uploaded?</h3><p>No. Everything is drawn in your browser, and the text is never sent to MohakTools.</p></div>
   </section>
 
-  <section style="margin-top:32px">
-    <h2 style="font-size:14px;font-weight:700;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">Related Tools in Text Tools</h2>
-    <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="/tools/word-counter/" class="mt-related-chip">Word Counter</a><a href="/tools/character-counter/" class="mt-related-chip">Character Counter</a><a href="/tools/case-converter/" class="mt-related-chip">Case Converter</a></div>
+  <section style="margin-top:24px">
+    <h2 style="font-size:14px;font-weight:700;color:var(--color-text-secondary,#64748b);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">Suggested tools</h2>
+    <a class="mt-chip" href="/tools/handwriting-video-maker/">Handwriting Video Maker</a>
+    <a class="mt-chip" href="/tools/text-to-speech-reader/">Text to Speech Reader</a>
+    <a class="mt-chip" href="/tools/word-counter/">Word Counter</a>
+    <a class="mt-chip" href="/tools/case-converter/">Case Converter</a>
   </section>
 </main>
 
 <div id="site-footer"></div>
 
-  <script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/theme.js" defer></script>
 <script src="/assets/js/header.js" defer></script>
 <script src="/assets/js/footer.js" defer></script>
 <script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('th-canvas'), ctx = cv.getContext('2d');
+  const FONT = '"Caveat","Segoe Print","Comic Sans MS",cursive';
+  const W = 1000, PAD = 60, PAPER = { ruled: '#fffdf5', plain: '#f8f4e8' };
+  let timer = 0;
 
-const canvas=document.getElementById("hw-canvas");const ctx2=canvas.getContext("2d");
-document.getElementById("calc").onclick=()=>{
-  const text=document.getElementById("mt-input").value;
-  if(!text){document.getElementById("mt-status").textContent="Enter text.";return;}
-  const fs=+document.getElementById("f1").value,color=document.getElementById("f2").value;
-  const W=800,lineH=fs*1.8,pad=30;
-  const words=text.split(" ");let lines=[],cur="";
-  ctx2.font=`italic ${fs}px "Dancing Script","Segoe Script",cursive`;
-  words.forEach(w=>{const test=cur?cur+" "+w:w;if(ctx2.measureText(test).width>W-pad*2){lines.push(cur);cur=w;}else cur=test;});
-  if(cur)lines.push(cur);
-  const H=pad*2+lines.length*lineH;
-  canvas.width=W;canvas.height=H;canvas.style.height=(H/2)+"px";
-  ctx2.fillStyle="#fffff8";ctx2.fillRect(0,0,W,H);
-  // Draw lines
-  for(let y=lineH+pad;y<H-pad+10;y+=lineH){{ctx2.strokeStyle="#add8e6";ctx2.lineWidth=1;ctx2.beginPath();ctx2.moveTo(pad,y-4);ctx2.lineTo(W-pad,y-4);ctx2.stroke();}}
-  ctx2.font=`italic ${fs}px "Dancing Script","Segoe Script",cursive`;
-  ctx2.fillStyle=color;ctx2.textBaseline="alphabetic";
-  lines.forEach((l,i)=>ctx2.fillText(l,pad,pad+lineH*(i+1)));
-  document.getElementById("mt-status").textContent="";
-};
-document.getElementById("dlbtn").onclick=()=>{const a=document.createElement("a");a.download="handwriting.png";a.href=canvas.toDataURL();a.click();};
-document.getElementById("reset").onclick=()=>{document.getElementById("mt-input").value="";ctx2.clearRect(0,0,canvas.width,canvas.height);};
+  const setStatus = (msg, err) => { $('th-status').textContent = msg; $('th-status').style.color = err ? '#b91c1c' : ''; };
+
+  // Wrap each paragraph (split by Enter) to the available width
+  function wrap(text, maxW, fs) {
+    ctx.font = `600 ${fs}px ${FONT}`;
+    const out = [];
+    for (const para of text.split('\n')) {
+      let line = '';
+      for (const word of para.split(/\s+/).filter(Boolean)) {
+        const test = line ? line + ' ' + word : word;
+        if (line && ctx.measureText(test).width > maxW) { out.push(line); line = word; }
+        else line = test;
+      }
+      out.push(line);
+    }
+    return out;
+  }
+
+  function draw() {
+    const text = $('th-text').value.replace(/\r/g, '');
+    const fs = +$('th-size').value, ink = $('th-ink').value, paper = $('th-paper').value;
+    const lh = fs * 1.6;
+    const lines = text.trim() ? wrap(text.trimEnd(), W - PAD * 2, fs) : [];
+    const H = Math.max(360, PAD * 2 + Math.max(1, lines.length) * lh);
+
+    cv.width = W; cv.height = H;
+    ctx.clearRect(0, 0, W, H);
+    if (paper !== 'transparent') { ctx.fillStyle = PAPER[paper]; ctx.fillRect(0, 0, W, H); }
+
+    if (!lines.length) {
+      ctx.font = `600 ${fs * 0.6}px ${FONT}`;
+      ctx.fillStyle = '#9ca3af';
+      ctx.fillText('Your handwriting appears here', PAD, PAD + fs);
+      $('th-dl').disabled = true;
+      setStatus('Type something to see it here.');
+      return;
+    }
+
+    if (paper === 'ruled') {
+      ctx.strokeStyle = '#b6d4ea'; ctx.lineWidth = 2;
+      lines.forEach((_, i) => {
+        const y = PAD + fs * 1.1 + i * lh + fs * 0.35;
+        ctx.beginPath(); ctx.moveTo(PAD / 2, y); ctx.lineTo(W - PAD / 2, y); ctx.stroke();
+      });
+    }
+
+    ctx.font = `600 ${fs}px ${FONT}`;
+    ctx.fillStyle = ink;
+    ctx.textBaseline = 'alphabetic';
+    lines.forEach((line, i) => {
+      const x = PAD, y = PAD + fs * 1.1 + i * lh;
+      const tilt = (((i * 37) % 7) - 3) * 0.004; // a slight, fixed tilt per line
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(tilt);
+      ctx.fillText(line, 0, 0);
+      ctx.restore();
+    });
+
+    $('th-dl').disabled = false;
+    setStatus(`${lines.length} line${lines.length === 1 ? '' : 's'} · ${W} × ${H} px`);
+  }
+
+  function refresh() {
+    const n = $('th-text').value.length;
+    $('th-count').textContent = n;
+    $('th-size-out').textContent = $('th-size').value;
+    draw();
+  }
+
+  function scheduleDraw() { clearTimeout(timer); timer = setTimeout(refresh, 120); }
+
+  $('th-text').addEventListener('input', scheduleDraw);
+  ['th-size', 'th-ink', 'th-paper'].forEach(id => $(id).addEventListener('input', refresh));
+  ['th-size', 'th-ink', 'th-paper'].forEach(id => $(id).addEventListener('change', refresh));
+
+  $('th-dl').onclick = () => {
+    cv.toBlob(blob => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'handwriting.png';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }, 'image/png');
+  };
+
+  $('th-clear').onclick = () => {
+    $('th-text').value = '';
+    refresh();
+    $('th-text').focus();
+  };
+
+  // Draw again once the handwriting font has loaded, so the first preview uses it
+  const ready = document.fonts ? document.fonts.load(`600 40px "Caveat"`) : Promise.resolve();
+  ready.catch(() => {}).then(refresh);
+  refresh();
+})();
 </script>
 </body>
 </html>
