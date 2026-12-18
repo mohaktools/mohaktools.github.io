@@ -155,6 +155,36 @@
   "popularity": 69
 },
 {
+  "id": "polaroid-photo-drop",
+  "name": "Polaroid Photo Drop",
+  "category": "match-cut",
+  "url": "/tools/polaroid-photo-drop/",
+  "description": "Drop polaroid photos onto a table one by one with captions, then download the video.",
+  "keywords": ["polaroid video", "photo drop animation", "photo reveal video", "scrapbook video"],
+  "icon": "▣",
+  "featured": false
+},
+{
+  "id": "split-flap-text-reveal",
+  "name": "Split-Flap Text Reveal",
+  "category": "match-cut",
+  "url": "/tools/split-flap-text-reveal/",
+  "description": "Show your words on a flip-board that clacks letter by letter, then download the video.",
+  "keywords": ["split flap animation", "flip board video", "departure board text", "text flip animation"],
+  "icon": "▤",
+  "featured": false
+},
+{
+  "id": "stamp-reveal-video",
+  "name": "Stamp Reveal Video",
+  "category": "match-cut",
+  "url": "/tools/stamp-reveal-video/",
+  "description": "Type a word, then watch a rubber stamp press it onto the page, and download the video.",
+  "keywords": ["stamp animation", "rubber stamp video", "approved stamp video", "ink stamp video"],
+  "icon": "✱",
+  "featured": false
+},
+{
   "id": "sticky-note-board",
   "name": "Sticky Note Board",
   "category": "match-cut",
