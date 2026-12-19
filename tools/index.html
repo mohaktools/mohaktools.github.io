@@ -183,11 +183,40 @@
 .directory-card-badges { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 5px; }
 .directory-card-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; color: var(--tools-muted); background: var(--tools-field); border: 1px solid var(--tools-border); border-radius: 999px; font-size: 9px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
 .directory-card-badge-external { color: var(--tools-accent); }
+.directory-card-badge-new { color: var(--color-success, #16804a); border-color: color-mix(in srgb, var(--color-success, #16804a) 35%, var(--tools-border)); }
+.category-new-badge { display: inline-flex; margin-left: 7px; padding: 3px 7px; color: var(--color-success, #16804a); border: 1px solid currentColor; border-radius: 999px; font-size: 9px; letter-spacing: .04em; vertical-align: middle; text-transform: uppercase; }
 .directory-tool-card h4 { margin: 0 0 5px; color: var(--color-text); font-size: 14px; font-weight: 750; line-height: 1.3; overflow-wrap: anywhere; }
 .directory-tool-card p { display: -webkit-box; margin: 0 0 8px; overflow: hidden; color: var(--tools-muted); font-size: 11px; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .directory-tool-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 7px; color: var(--tools-accent); border-top: 1px solid var(--tools-border); font-size: 10px; font-weight: 750; }
 .directory-tool-link span:last-child { font-size: 14px; transition: transform .2s ease; } .directory-tool-card:hover .directory-tool-link span:last-child { transform: translateX(3px); }
 .tool-featured-label { color: var(--color-success); }
+
+/* MATCH CUT SHOWCASE */
+.matchcut-showcase { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 16px; padding: 14px; background: linear-gradient(135deg, color-mix(in srgb, var(--tools-accent) 9%, var(--tools-card)), var(--tools-card)); border: 1px solid var(--tools-border); border-radius: 15px; }
+.matchcut-showcase-heading { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.matchcut-showcase-heading strong { color: var(--color-text); font-size: 13px; }
+.matchcut-showcase-heading span { color: var(--tools-muted); font-size: 11px; }
+.matchcut-preview { min-width: 0; overflow: hidden; border: 1px solid var(--tools-border); border-radius: 11px; background: #090b14; }
+.matchcut-stage { display: grid; place-items: center; height: 108px; overflow: hidden; color: #f8fafc; font-size: clamp(14px, 2vw, 21px); font-weight: 850; letter-spacing: .04em; text-align: center; }
+.matchcut-stage span { display: inline-block; animation: matchcut-type 2.8s steps(18, end) infinite; }
+.matchcut-stage-type { background: radial-gradient(circle at 50% 50%, #263b65, #090b14 72%); }
+.matchcut-stage-glitch { background: repeating-linear-gradient(0deg, #160f32 0 3px, #090b14 3px 7px); }
+.matchcut-stage-glitch span { text-shadow: 3px 0 #ff3355, -3px 0 #22d3ee; animation: matchcut-glitch 1.4s steps(2, end) infinite; }
+.matchcut-stage-neon { background: radial-gradient(circle, #123c51, #090b14 68%); }
+.matchcut-stage-neon span { color: #67e8f9; text-shadow: 0 0 6px #22d3ee, 0 0 22px #22d3ee; animation: matchcut-neon 1.8s ease-in-out infinite; }
+.matchcut-stage-count { background: radial-gradient(circle, #3e2613, #090b14 68%); }
+.matchcut-stage-count span { color: #fbbf24; animation: matchcut-count 2.5s ease-in-out infinite; }
+.matchcut-preview figcaption { padding: 8px 10px; color: var(--tools-muted); font-size: 10px; line-height: 1.4; }
+.matchcut-preview figcaption strong { display: block; margin-bottom: 2px; color: var(--color-text); font-size: 11px; }
+@keyframes matchcut-type { from { clip-path: inset(0 100% 0 0); } 48%, 72% { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 100% 0 0); } }
+@keyframes matchcut-glitch { 0%, 75%, 100% { transform: translate(0); opacity: 1; } 78% { transform: translate(-4px, 2px); opacity: .7; } 82% { transform: translate(4px, -2px); opacity: .85; } }
+@keyframes matchcut-neon { 0%, 100% { opacity: .45; filter: brightness(.7); } 50% { opacity: 1; filter: brightness(1.5); } }
+@keyframes matchcut-count { 0%, 35% { transform: scale(.55); opacity: 0; } 55%, 80% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
+@media (max-width: 760px) { .matchcut-showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .matchcut-showcase { grid-template-columns: 1fr; } .matchcut-showcase-heading { display: block; } }
+.matchcut-card-preview { position: relative; display: grid; place-items: center; height: 64px; margin: -2px 0 10px; overflow: hidden; border: 1px solid var(--tools-border); border-radius: 9px; background: #090b14; color: #f8fafc; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-align: center; }
+.matchcut-card-preview span { animation: matchcut-type 2.8s steps(18, end) infinite; }
+.matchcut-card-preview small { position: absolute; bottom: 4px; color: #94a3b8; font-size: 8px; font-weight: 600; letter-spacing: 0; }
 
 /* EMPTY STATE + CTA */
 .tools-empty-state { display: none; margin-top: 25px; padding: 50px 22px; text-align: center; background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 15px; }
@@ -570,6 +599,19 @@ body.search-mode #toolsPage .suggestions-footer {
       });
     }
 
+    function matchCutShowcase() {
+      const showcase = document.createElement("div");
+      showcase.className = "matchcut-showcase";
+      showcase.setAttribute("aria-label", "Live Match Cut output previews");
+      showcase.innerHTML = `
+        <div class="matchcut-showcase-heading"><strong>See the output before you start</strong><span>Live previews · browser-made animations</span></div>
+        <figure class="matchcut-preview"><div class="matchcut-stage matchcut-stage-type"><span>TYPE IT</span></div><figcaption><strong>Typewriter reveal</strong>Letters appear one by one.</figcaption></figure>
+        <figure class="matchcut-preview"><div class="matchcut-stage matchcut-stage-glitch"><span>GLITCH</span></div><figcaption><strong>Glitch title</strong>Color channels shift into place.</figcaption></figure>
+        <figure class="matchcut-preview"><div class="matchcut-stage matchcut-stage-neon"><span>NEON</span></div><figcaption><strong>Neon sign</strong>Glow fades in like a sign switching on.</figcaption></figure>
+        <figure class="matchcut-preview"><div class="matchcut-stage matchcut-stage-count"><span>3</span></div><figcaption><strong>Film countdown</strong>Numbers scale into the frame.</figcaption></figure>`;
+      return showcase;
+    }
+
     function renderCategories() {
       categoriesRoot.replaceChildren();
       categories.forEach(category => {
@@ -586,7 +628,7 @@ body.search-mode #toolsPage .suggestions-footer {
         heading.innerHTML = `
           <div class="category-heading-icon" aria-hidden="true">${escapeHTML(meta.icon)}</div>
           <div class="category-heading-copy">
-            <h3>${escapeHTML(name)}</h3>
+            <h3>${escapeHTML(name)}${id === "match-cut" ? ' <span class="category-new-badge">New</span>' : ""}</h3>
             <p>${escapeHTML(category.description || meta.description)}</p>
           </div>
           <span class="category-heading-count">${tools.filter(tool => toolCategoryId(tool) === id).length}</span>`;
@@ -618,11 +660,16 @@ body.search-mode #toolsPage .suggestions-footer {
               : ""
           ].filter(Boolean).join("");
 
+          const cardPreview = id === "match-cut"
+            ? `<div class="matchcut-card-preview matchcut-stage-${tool.id.includes("glitch") ? "glitch" : tool.id.includes("neon") ? "neon" : tool.id.includes("countdown") ? "count" : "type"}"><span>${escapeHTML(tool.name.split(" ").slice(0, 3).join(" "))}</span><small>Live output preview</small></div>`
+            : "";
+
           card.innerHTML = `
             <div class="directory-card-top">
               <span class="directory-tool-icon" aria-hidden="true">${escapeHTML(toolIcon(tool))}</span>
               <span class="directory-card-badges">${badges}</span>
             </div>
+            ${cardPreview}
             <h4>${escapeHTML(tool.name)}</h4>
             <p>${escapeHTML(toolDescription(tool))}</p>
             <span class="directory-tool-link"><span>${tool.external ? "Visit external tool" : "Open tool"}</span><span aria-hidden="true">→</span></span>`;
@@ -630,7 +677,8 @@ body.search-mode #toolsPage .suggestions-footer {
           grid.appendChild(card);
         });
 
-        section.append(heading, grid);
+        if (id === "match-cut") section.append(heading, matchCutShowcase(), grid);
+        else section.append(heading, grid);
         categoriesRoot.appendChild(section);
       });
     }

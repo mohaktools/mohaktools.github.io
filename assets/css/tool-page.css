@@ -179,3 +179,11 @@
     grid-template-columns: 1fr;
   }
 }
+/* Match Cut editor */
+.matchcut-editor-layout { display: grid; grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr); gap: 18px; align-items: start; }
+.matchcut-controls { min-width: 0; }
+.matchcut-controls h2 { margin-top: 0; }
+.matchcut-preview-pane { position: sticky; top: 18px; min-width: 0; padding: 12px; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-input-bg); }
+.matchcut-preview-label { display: flex; justify-content: space-between; margin-bottom: 9px; color: var(--color-text-secondary); font-size: 12px; font-weight: 700; }
+.matchcut-preview-pane canvas { display: block; width: 100%; height: auto; border-radius: 10px; background: #090b14; }
+@media (max-width: 760px) { .matchcut-editor-layout { grid-template-columns: 1fr; } .matchcut-preview-pane { position: static; order: -1; } }

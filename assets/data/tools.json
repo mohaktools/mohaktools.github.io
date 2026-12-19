@@ -40,7 +40,13 @@
       "category": "ai-tools",
       "url": "/tools/ai-email-writer/",
       "description": "Draft clear, polished emails from a short prompt and send them with Gmail.",
-      "keywords": ["AI", "email generator", "write email", "Gmail", "email assistant"],
+      "keywords": [
+        "AI",
+        "email generator",
+        "write email",
+        "Gmail",
+        "email assistant"
+      ],
       "icon": "✉",
       "featured": true,
       "popularity": 96
@@ -51,7 +57,13 @@
       "category": "ai-tools",
       "url": "/tools/ai-question-generator/",
       "description": "Generate comprehension questions and answers from any paragraph.",
-      "keywords": ["questions from paragraph", "comprehension questions", "quiz questions", "study questions", "AI question generator"],
+      "keywords": [
+        "questions from paragraph",
+        "comprehension questions",
+        "quiz questions",
+        "study questions",
+        "AI question generator"
+      ],
       "icon": "?",
       "featured": true,
       "popularity": 90
@@ -62,7 +74,13 @@
       "category": "ai-tools",
       "url": "/tools/make-a-paragraph-small/",
       "description": "Shorten a long paragraph while preserving its main meaning and key details.",
-      "keywords": ["AI paragraph shortener", "shorten paragraph", "make paragraph shorter", "summarize text", "concise writing"],
+      "keywords": [
+        "AI paragraph shortener",
+        "shorten paragraph",
+        "make paragraph shorter",
+        "summarize text",
+        "concise writing"
+      ],
       "icon": "¶",
       "featured": true,
       "popularity": 88
@@ -73,7 +91,13 @@
       "category": "ai-tools",
       "url": "/tools/ai-invitation-writer/",
       "description": "Write a warm, formal, playful, or casual invitation from your event details.",
-      "keywords": ["AI invitation writer", "invitation generator", "event invitation", "party invitation", "write invitation"],
+      "keywords": [
+        "AI invitation writer",
+        "invitation generator",
+        "event invitation",
+        "party invitation",
+        "write invitation"
+      ],
       "icon": "✉",
       "featured": true,
       "popularity": 86
@@ -109,7 +133,7 @@
       "icon": "π",
       "popularity": 85
     },
- {
+    {
       "id": "Plan-my-day",
       "name": "Plan My Day",
       "category": "time-tools",
@@ -119,10 +143,10 @@
         "day",
         "Plan my day",
         "Plan",
-        "manage", 
-        "man", 
-        "customize", 
-        "customise", 
+        "manage",
+        "man",
+        "customize",
+        "customise",
         "customise"
       ],
       "icon": "📝",
@@ -144,128 +168,197 @@
       "popularity": 90
     },
     {
-  "id": "handwriting-video-maker",
-  "name": "Handwriting Video Maker",
-  "category": "match-cut",
-  "url": "/tools/handwriting-video-maker/",
-  "description": "Type your words and get a video of a pen writing them letter by letter, then download it as MP4 or WebM.",
-  "keywords": ["handwriting video maker", "text writing animation", "pen writing video", "handwriting animation", "write text on screen"],
-  "icon": "✍",
-  "featured": true,
-  "popularity": 69
-},
-{
-  "id": "polaroid-photo-drop",
-  "name": "Polaroid Photo Drop",
-  "category": "match-cut",
-  "url": "/tools/polaroid-photo-drop/",
-  "description": "Drop polaroid photos onto a table one by one with captions, then download the video.",
-  "keywords": ["polaroid video", "photo drop animation", "photo reveal video", "scrapbook video"],
-  "icon": "▣",
-  "featured": false
-},
-{
-  "id": "split-flap-text-reveal",
-  "name": "Split-Flap Text Reveal",
-  "category": "match-cut",
-  "url": "/tools/split-flap-text-reveal/",
-  "description": "Show your words on a flip-board that clacks letter by letter, then download the video.",
-  "keywords": ["split flap animation", "flip board video", "departure board text", "text flip animation"],
-  "icon": "▤",
-  "featured": false
-},
-{
-  "id": "stamp-reveal-video",
-  "name": "Stamp Reveal Video",
-  "category": "match-cut",
-  "url": "/tools/stamp-reveal-video/",
-  "description": "Type a word, then watch a rubber stamp press it onto the page, and download the video.",
-  "keywords": ["stamp animation", "rubber stamp video", "approved stamp video", "ink stamp video"],
-  "icon": "✱",
-  "featured": false
-},
-{
-  "id": "sticky-note-board",
-  "name": "Sticky Note Board",
-  "category": "match-cut",
-  "url": "/tools/sticky-note-board/",
-  "description": "Add one sticky note per line and slap them onto a board in order, then download the video.",
-  "keywords": ["sticky note board", "sticky note video maker", "post-it video", "note board animation", "brainstorm video"],
-  "icon": "▰",
-  "featured": false,
-  "popularity": 64
-},
-{
-  "id": "magnifier-search-reveal",
-  "name": "Magnifier Search Reveal",
-  "category": "match-cut",
-  "url": "/tools/magnifier-search-reveal/",
-  "description": "A magnifying glass searches your page, zooms in on each word you choose and highlights it, then exports the video.",
-  "keywords": ["magnifier search reveal", "magnifying glass video", "find text animation", "highlight words video", "search effect"],
-  "icon": "⌕",
-  "featured": false,
-  "popularity": 66
-},
-      {
-    "id": "kanban-board",
-    "name": "Kanban Board",
-    "category": "time-tools",
-    "url": "/tools/kanban-board/",
-    "description": "Organise tasks into To do, Doing and Done columns. Saved in your browser.",
-    "keywords": ["kanban", "task board", "to do list", "project board", "productivity"],
-    "icon": "▥",
-    "popularity": 65
-  },
-  {
-    "id": "flashcard-maker",
-    "name": "Flashcard Maker",
-    "category": "time-tools",
-    "url": "/tools/flashcard-maker/",
-    "description": "Create study flashcards from your own terms and definitions, then flip and review them.",
-    "keywords": ["flashcards", "study cards", "revision", "memorise", "quiz"],
-    "icon": "◧",
-    "popularity": 66
-  },
-  {
-    "id": "savings-goal-calculator",
-    "name": "Savings Goal Calculator",
-    "category": "calculators",
-    "url": "/tools/savings-goal-calculator/",
-    "description": "Find out how much to save each month to reach a savings goal by a chosen date.",
-    "keywords": ["savings goal", "monthly savings", "saving plan", "target savings", "goal calculator"],
-    "icon": "₹",
-    "popularity": 67
-  },
-  {
-    "id": "mortgage-calculator",
-    "name": "Mortgage Calculator",
-    "category": "calculators",
-    "url": "/tools/mortgage-calculator/",
-    "description": "Estimate your home loan EMI, total interest and a year-by-year repayment schedule.",
-    "keywords": ["mortgage", "home loan", "emi", "house loan", "down payment"],
-    "icon": "⌂",
-    "popularity": 68
-  },
-  {
-    "id": "passphrase-generator",
-    "name": "Passphrase Generator",
-    "category": "everyday-utilities",
-    "url": "/tools/passphrase-generator/",
-    "description": "Generate random word-based passphrases that are easy to remember and hard to guess.",
-    "keywords": ["passphrase", "random words", "password", "secure password", "memorable password"],
-    "icon": "✱",
-    "popularity": 69
-  },
-  {
-    "id": "color-extractor",
-    "name": "Color Extractor",
-    "category": "developer-tools",
-    "url": "/tools/color-extractor/",
-    "description": "Upload an image and extract its main colours as HEX and RGB codes.",
-    "keywords": ["color extractor", "image colours", "dominant color", "hex from image", "palette from photo"],
-    "icon": "◐",
-    "popularity": 70
-  },
+      "id": "handwriting-video-maker",
+      "name": "Handwriting Video Maker",
+      "category": "match-cut",
+      "url": "/tools/handwriting-video-maker/",
+      "description": "Type your words and get a video of a pen writing them letter by letter, then download it as MP4 or WebM.",
+      "keywords": [
+        "handwriting video maker",
+        "text writing animation",
+        "pen writing video",
+        "handwriting animation",
+        "write text on screen"
+      ],
+      "icon": "✍",
+      "featured": true,
+      "popularity": 69
+    },
+    {
+      "id": "polaroid-photo-drop",
+      "name": "Polaroid Photo Drop",
+      "category": "match-cut",
+      "url": "/tools/polaroid-photo-drop/",
+      "description": "Drop polaroid photos onto a table one by one with captions, then download the video.",
+      "keywords": [
+        "polaroid video",
+        "photo drop animation",
+        "photo reveal video",
+        "scrapbook video"
+      ],
+      "icon": "▣",
+      "featured": false
+    },
+    {
+      "id": "split-flap-text-reveal",
+      "name": "Split-Flap Text Reveal",
+      "category": "match-cut",
+      "url": "/tools/split-flap-text-reveal/",
+      "description": "Show your words on a flip-board that clacks letter by letter, then download the video.",
+      "keywords": [
+        "split flap animation",
+        "flip board video",
+        "departure board text",
+        "text flip animation"
+      ],
+      "icon": "▤",
+      "featured": false
+    },
+    {
+      "id": "stamp-reveal-video",
+      "name": "Stamp Reveal Video",
+      "category": "match-cut",
+      "url": "/tools/stamp-reveal-video/",
+      "description": "Type a word, then watch a rubber stamp press it onto the page, and download the video.",
+      "keywords": [
+        "stamp animation",
+        "rubber stamp video",
+        "approved stamp video",
+        "ink stamp video"
+      ],
+      "icon": "✱",
+      "featured": false
+    },
+    {
+      "id": "sticky-note-board",
+      "name": "Sticky Note Board",
+      "category": "match-cut",
+      "url": "/tools/sticky-note-board/",
+      "description": "Add one sticky note per line and slap them onto a board in order, then download the video.",
+      "keywords": [
+        "sticky note board",
+        "sticky note video maker",
+        "post-it video",
+        "note board animation",
+        "brainstorm video"
+      ],
+      "icon": "▰",
+      "featured": false,
+      "popularity": 64
+    },
+    {
+      "id": "magnifier-search-reveal",
+      "name": "Magnifier Search Reveal",
+      "category": "match-cut",
+      "url": "/tools/magnifier-search-reveal/",
+      "description": "A magnifying glass searches your page, zooms in on each word you choose and highlights it, then exports the video.",
+      "keywords": [
+        "magnifier search reveal",
+        "magnifying glass video",
+        "find text animation",
+        "highlight words video",
+        "search effect"
+      ],
+      "icon": "⌕",
+      "featured": false,
+      "popularity": 66
+    },
+    {
+      "id": "kanban-board",
+      "name": "Kanban Board",
+      "category": "time-tools",
+      "url": "/tools/kanban-board/",
+      "description": "Organise tasks into To do, Doing and Done columns. Saved in your browser.",
+      "keywords": [
+        "kanban",
+        "task board",
+        "to do list",
+        "project board",
+        "productivity"
+      ],
+      "icon": "▥",
+      "popularity": 65
+    },
+    {
+      "id": "flashcard-maker",
+      "name": "Flashcard Maker",
+      "category": "time-tools",
+      "url": "/tools/flashcard-maker/",
+      "description": "Create study flashcards from your own terms and definitions, then flip and review them.",
+      "keywords": [
+        "flashcards",
+        "study cards",
+        "revision",
+        "memorise",
+        "quiz"
+      ],
+      "icon": "◧",
+      "popularity": 66
+    },
+    {
+      "id": "savings-goal-calculator",
+      "name": "Savings Goal Calculator",
+      "category": "calculators",
+      "url": "/tools/savings-goal-calculator/",
+      "description": "Find out how much to save each month to reach a savings goal by a chosen date.",
+      "keywords": [
+        "savings goal",
+        "monthly savings",
+        "saving plan",
+        "target savings",
+        "goal calculator"
+      ],
+      "icon": "₹",
+      "popularity": 67
+    },
+    {
+      "id": "mortgage-calculator",
+      "name": "Mortgage Calculator",
+      "category": "calculators",
+      "url": "/tools/mortgage-calculator/",
+      "description": "Estimate your home loan EMI, total interest and a year-by-year repayment schedule.",
+      "keywords": [
+        "mortgage",
+        "home loan",
+        "emi",
+        "house loan",
+        "down payment"
+      ],
+      "icon": "⌂",
+      "popularity": 68
+    },
+    {
+      "id": "passphrase-generator",
+      "name": "Passphrase Generator",
+      "category": "everyday-utilities",
+      "url": "/tools/passphrase-generator/",
+      "description": "Generate random word-based passphrases that are easy to remember and hard to guess.",
+      "keywords": [
+        "passphrase",
+        "random words",
+        "password",
+        "secure password",
+        "memorable password"
+      ],
+      "icon": "✱",
+      "popularity": 69
+    },
+    {
+      "id": "color-extractor",
+      "name": "Color Extractor",
+      "category": "developer-tools",
+      "url": "/tools/color-extractor/",
+      "description": "Upload an image and extract its main colours as HEX and RGB codes.",
+      "keywords": [
+        "color extractor",
+        "image colours",
+        "dominant color",
+        "hex from image",
+        "palette from photo"
+      ],
+      "icon": "◐",
+      "popularity": 70
+    },
     {
       "id": "age-calculator",
       "name": "Age Calculator",
@@ -287,7 +380,13 @@
       "category": "calculators",
       "url": "/tools/leap-year-checker/",
       "description": "Check whether a year is a leap year and find the nearby leap years.",
-      "keywords": ["leap year calculator", "leap year test", "366 days", "February 29", "calendar"],
+      "keywords": [
+        "leap year calculator",
+        "leap year test",
+        "366 days",
+        "February 29",
+        "calendar"
+      ],
       "icon": "📅",
       "featured": false,
       "popularity": 56
@@ -298,7 +397,13 @@
       "category": "converters",
       "url": "/tools/hours-to-decimal/",
       "description": "Convert hours and minutes to decimal hours, or convert decimal hours back to hours and minutes.",
-      "keywords": ["time card calculator", "timesheet converter", "decimal time", "minutes to decimal hours", "payroll hours"],
+      "keywords": [
+        "time card calculator",
+        "timesheet converter",
+        "decimal time",
+        "minutes to decimal hours",
+        "payroll hours"
+      ],
       "icon": "⏱",
       "featured": false,
       "popularity": 58
@@ -309,7 +414,13 @@
       "category": "calculators",
       "url": "/tools/pet-age-calculator/",
       "description": "Estimate a dog's or cat's human-equivalent age with a simple, clearly labeled guide.",
-      "keywords": ["dog age calculator", "cat age calculator", "pet years to human years", "dog years", "cat years"],
+      "keywords": [
+        "dog age calculator",
+        "cat age calculator",
+        "pet years to human years",
+        "dog years",
+        "cat years"
+      ],
       "icon": "🐾",
       "featured": false,
       "popularity": 55
@@ -969,7 +1080,6 @@
       "icon": "⌨",
       "popularity": 78
     },
-
     {
       "id": "anagram-solver",
       "name": "Anagram Solver",
@@ -2448,7 +2558,7 @@
       "icon": "<>",
       "popularity": 66
     },
-      {
+    {
       "id": "track-activity",
       "name": "Track My Activity",
       "category": "everyday-utilities",
@@ -2463,7 +2573,7 @@
       "icon": "📊",
       "popularity": 73
     },
-      {
+    {
       "id": "search-tool",
       "name": "Search on Youtube",
       "category": "everyday-utilities",
@@ -2477,7 +2587,6 @@
       "icon": "🔎",
       "popularity": 82
     },
-  
     {
       "id": "yaml-json-converter",
       "name": "YAML to JSON Converter",
@@ -2492,129 +2601,1138 @@
       ],
       "icon": "{ }",
       "popularity": 71
-    }, 
-    
-  {
-    "id": "commission-calculator",
-    "name": "Commission Calculator",
-    "category": "calculators",
-    "url": "/tools/commission-calculator/",
-    "description": "Work out sales commission and total pay from a sale amount and rate.",
-    "keywords": [
-      "commission",
-      "sales",
-      "salary",
-      "pay",
-      "percentage"
-    ],
-    "icon": "₹",
-    "popularity": 70
-  },
-  {
-    "id": "meeting-cost-calculator",
-    "name": "Meeting Cost Calculator",
-    "category": "calculators",
-    "url": "/tools/meeting-cost-calculator/",
-    "description": "Estimate what a meeting costs from attendees, hourly rates and length.",
-    "keywords": [
-      "meeting cost",
-      "hourly rate",
-      "productivity",
-      "business",
-      "time"
-    ],
-    "icon": "◷",
-    "popularity": 62
-  },
-  {
-    "id": "px-to-rem-converter",
-    "name": "PX to REM Converter",
-    "category": "converters",
-    "url": "/tools/px-to-rem-converter/",
-    "description": "Convert CSS pixels to rem and back using your base font size.",
-    "keywords": [
-      "px to rem",
-      "rem to px",
-      "css",
-      "font size",
-      "units"
-    ],
-    "icon": "↔",
-    "popularity": 65
-  },
-  {
-    "id": "pace-converter",
-    "name": "Pace Converter",
-    "category": "converters",
-    "url": "/tools/pace-converter/",
-    "description": "Convert running pace to km/h, mph and minutes per mile.",
-    "keywords": [
-      "running pace",
-      "min per km",
-      "min per mile",
-      "speed",
-      "running"
-    ],
-    "icon": "↔",
-    "popularity": 60
-  },
-{
-  "id": "track-your-mood",
-  "name": "Mood Tracker",
-  "category": "time-tools",
-  "url": "/tools/track-your-mood/",
-  "description": "Track your daily mood, energy and productivity, and review your mood history over time.",
-  "keywords": [
-    "mood tracker",
-    "daily mood journal",
-    "mood history",
-    "emotional wellness",
-    "energy tracker",
-    "productivity tracker"
-  ],
-  "icon": "😊",
-  "featured": false,
-  "popularity": 65
-},
-{
-  "id": "reading-time-calculator",
-  "name": "Reading Time Calculator",
-  "category": "text-tools",
-  "url": "/tools/reading-time-calculator/",
-  "description": "Estimate how long it takes to read text based on its word count and reading speed.",
-  "keywords": [
-    "reading time calculator",
-    "reading speed",
-    "word count",
-    "estimated reading time",
-    "minutes to read",
-    "WPM"
-  ],
-  "icon": "📖",
-  "featured": false,
-  "popularity": 70
-}, 
-  {
-    "id": "color-palette-generator",
-    "name": "Color Palette Generator",
-    "category": "everyday-utilities",
-    "url": "/tools/color-palette-generator/",
-    "description": "Build a colour palette from one base colour, with copyable HEX codes.",
-    "keywords": [
-      "color palette",
-      "colour scheme",
-      "complementary",
-      "triadic",
-      "hex"
-    ],
-    "icon": "◉",
-    "popularity": 72
-     },
-  {"id":"bill-splitter","name":"Bill Splitter","category":"calculators","url":"/tools/bill-splitter/","description":"Split a restaurant or group bill with tax and tip, and see each person's share.","keywords":["bill splitter","split bill","tip calculator","group expense","restaurant bill"],"icon":"%","popularity":74},
-  {"id":"electricity-bill-calculator","name":"Electricity Bill Calculator","category":"calculators","url":"/tools/electricity-bill-calculator/","description":"Estimate your electricity bill from units used, rate per unit, fixed charges, and tax.","keywords":["electricity bill","power bill","units to bill","electricity cost","kWh calculator"],"icon":"%","popularity":77},
-  {"id":"markdown-table-generator","name":"Markdown Table Generator","category":"developer-tools","url":"/tools/markdown-table-generator/","description":"Turn pasted rows into a Markdown table with a live preview and one-click copy.","keywords":["markdown table","table generator","github table","readme table","markdown"],"icon":"#","popularity":69},
-  {"id":"text-to-speech-reader","name":"Text to Speech Reader","category":"everyday-utilities","url":"/tools/text-to-speech-reader/","description":"Have your browser read any text aloud, with voice, speed, pause, and stop controls.","keywords":["text to speech","read aloud","speech reader","listen to text","voice reader"],"icon":">","popularity":71},
-  {"id":"invoice-generator","name":"Invoice Generator","category":"everyday-utilities","url":"/tools/invoice-generator/","description":"Create a simple invoice with line items, tax, and totals, then print or save it as a PDF.","keywords":["invoice generator","invoice maker","printable invoice","billing","freelancer invoice"],"icon":"=","popularity":78},
-  {"id":"reaction-time-test","name":"Reaction Time Test","category":"time-tools","url":"/tools/reaction-time-test/","description":"Test your reflexes over five rounds and see your best and average reaction time in milliseconds.","keywords":["reaction time test","reflex test","reaction speed","reflexes","online reaction game"],"icon":"*","popularity":68}
-]
+    },
+    {
+      "id": "commission-calculator",
+      "name": "Commission Calculator",
+      "category": "calculators",
+      "url": "/tools/commission-calculator/",
+      "description": "Work out sales commission and total pay from a sale amount and rate.",
+      "keywords": [
+        "commission",
+        "sales",
+        "salary",
+        "pay",
+        "percentage"
+      ],
+      "icon": "₹",
+      "popularity": 70
+    },
+    {
+      "id": "meeting-cost-calculator",
+      "name": "Meeting Cost Calculator",
+      "category": "calculators",
+      "url": "/tools/meeting-cost-calculator/",
+      "description": "Estimate what a meeting costs from attendees, hourly rates and length.",
+      "keywords": [
+        "meeting cost",
+        "hourly rate",
+        "productivity",
+        "business",
+        "time"
+      ],
+      "icon": "◷",
+      "popularity": 62
+    },
+    {
+      "id": "px-to-rem-converter",
+      "name": "PX to REM Converter",
+      "category": "converters",
+      "url": "/tools/px-to-rem-converter/",
+      "description": "Convert CSS pixels to rem and back using your base font size.",
+      "keywords": [
+        "px to rem",
+        "rem to px",
+        "css",
+        "font size",
+        "units"
+      ],
+      "icon": "↔",
+      "popularity": 65
+    },
+    {
+      "id": "pace-converter",
+      "name": "Pace Converter",
+      "category": "converters",
+      "url": "/tools/pace-converter/",
+      "description": "Convert running pace to km/h, mph and minutes per mile.",
+      "keywords": [
+        "running pace",
+        "min per km",
+        "min per mile",
+        "speed",
+        "running"
+      ],
+      "icon": "↔",
+      "popularity": 60
+    },
+    {
+      "id": "track-your-mood",
+      "name": "Mood Tracker",
+      "category": "time-tools",
+      "url": "/tools/track-your-mood/",
+      "description": "Track your daily mood, energy and productivity, and review your mood history over time.",
+      "keywords": [
+        "mood tracker",
+        "daily mood journal",
+        "mood history",
+        "emotional wellness",
+        "energy tracker",
+        "productivity tracker"
+      ],
+      "icon": "😊",
+      "featured": false,
+      "popularity": 65
+    },
+    {
+      "id": "reading-time-calculator",
+      "name": "Reading Time Calculator",
+      "category": "text-tools",
+      "url": "/tools/reading-time-calculator/",
+      "description": "Estimate how long it takes to read text based on its word count and reading speed.",
+      "keywords": [
+        "reading time calculator",
+        "reading speed",
+        "word count",
+        "estimated reading time",
+        "minutes to read",
+        "WPM"
+      ],
+      "icon": "📖",
+      "featured": false,
+      "popularity": 70
+    },
+    {
+      "id": "color-palette-generator",
+      "name": "Color Palette Generator",
+      "category": "everyday-utilities",
+      "url": "/tools/color-palette-generator/",
+      "description": "Build a colour palette from one base colour, with copyable HEX codes.",
+      "keywords": [
+        "color palette",
+        "colour scheme",
+        "complementary",
+        "triadic",
+        "hex"
+      ],
+      "icon": "◉",
+      "popularity": 72
+    },
+    {
+      "id": "bill-splitter",
+      "name": "Bill Splitter",
+      "category": "calculators",
+      "url": "/tools/bill-splitter/",
+      "description": "Split a restaurant or group bill with tax and tip, and see each person's share.",
+      "keywords": [
+        "bill splitter",
+        "split bill",
+        "tip calculator",
+        "group expense",
+        "restaurant bill"
+      ],
+      "icon": "%",
+      "popularity": 74
+    },
+    {
+      "id": "electricity-bill-calculator",
+      "name": "Electricity Bill Calculator",
+      "category": "calculators",
+      "url": "/tools/electricity-bill-calculator/",
+      "description": "Estimate your electricity bill from units used, rate per unit, fixed charges, and tax.",
+      "keywords": [
+        "electricity bill",
+        "power bill",
+        "units to bill",
+        "electricity cost",
+        "kWh calculator"
+      ],
+      "icon": "%",
+      "popularity": 77
+    },
+    {
+      "id": "markdown-table-generator",
+      "name": "Markdown Table Generator",
+      "category": "developer-tools",
+      "url": "/tools/markdown-table-generator/",
+      "description": "Turn pasted rows into a Markdown table with a live preview and one-click copy.",
+      "keywords": [
+        "markdown table",
+        "table generator",
+        "github table",
+        "readme table",
+        "markdown"
+      ],
+      "icon": "#",
+      "popularity": 69
+    },
+    {
+      "id": "text-to-speech-reader",
+      "name": "Text to Speech Reader",
+      "category": "everyday-utilities",
+      "url": "/tools/text-to-speech-reader/",
+      "description": "Have your browser read any text aloud, with voice, speed, pause, and stop controls.",
+      "keywords": [
+        "text to speech",
+        "read aloud",
+        "speech reader",
+        "listen to text",
+        "voice reader"
+      ],
+      "icon": ">",
+      "popularity": 71
+    },
+    {
+      "id": "invoice-generator",
+      "name": "Invoice Generator",
+      "category": "everyday-utilities",
+      "url": "/tools/invoice-generator/",
+      "description": "Create a simple invoice with line items, tax, and totals, then print or save it as a PDF.",
+      "keywords": [
+        "invoice generator",
+        "invoice maker",
+        "printable invoice",
+        "billing",
+        "freelancer invoice"
+      ],
+      "icon": "=",
+      "popularity": 78
+    },
+    {
+      "id": "reaction-time-test",
+      "name": "Reaction Time Test",
+      "category": "time-tools",
+      "url": "/tools/reaction-time-test/",
+      "description": "Test your reflexes over five rounds and see your best and average reaction time in milliseconds.",
+      "keywords": [
+        "reaction time test",
+        "reflex test",
+        "reaction speed",
+        "reflexes",
+        "online reaction game"
+      ],
+      "icon": "*",
+      "popularity": 68
+    },
+    {
+      "id": "class-10-percentage-calculator",
+      "name": "Class 10 Percentage Calculator",
+      "category": "calculators",
+      "url": "/tools/class-10-percentage-calculator/",
+      "description": "Calculate Class 10 subject totals and overall percentage with customizable maximum marks.",
+      "keywords": [
+        "Class 10 Percentage Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "class-12-percentage-calculator",
+      "name": "Class 12 Percentage Calculator",
+      "category": "calculators",
+      "url": "/tools/class-12-percentage-calculator/",
+      "description": "Calculate Class 12 aggregate marks and percentage with configurable subjects.",
+      "keywords": [
+        "Class 12 Percentage Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "exam-grade-calculator",
+      "name": "Exam Grade Calculator",
+      "category": "calculators",
+      "url": "/tools/exam-grade-calculator/",
+      "description": "Convert an exam score into a letter grade using a standard or custom grading scale.",
+      "keywords": [
+        "Exam Grade Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "test-score-calculator",
+      "name": "Test Score Calculator",
+      "category": "calculators",
+      "url": "/tools/test-score-calculator/",
+      "description": "Calculate test percentage, correct answers and missed marks from a score.",
+      "keywords": [
+        "Test Score Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "weighted-grade-calculator",
+      "name": "Weighted Grade Calculator",
+      "category": "calculators",
+      "url": "/tools/weighted-grade-calculator/",
+      "description": "Calculate a final grade from assignments, tests, projects and exams with different weights.",
+      "keywords": [
+        "Weighted Grade Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "final-exam-grade-needed-calculator",
+      "name": "Final Exam Grade Needed Calculator",
+      "category": "calculators",
+      "url": "/tools/final-exam-grade-needed-calculator/",
+      "description": "Find the final-exam score needed to reach a target overall course grade.",
+      "keywords": [
+        "Final Exam Grade Needed Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "attendance-percentage-calculator",
+      "name": "Attendance Percentage Calculator",
+      "category": "calculators",
+      "url": "/tools/attendance-percentage-calculator/",
+      "description": "Calculate attendance percentage and estimate classes needed to reach a target.",
+      "keywords": [
+        "Attendance Percentage Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "marks-required-calculator",
+      "name": "Marks Required Calculator",
+      "category": "calculators",
+      "url": "/tools/marks-required-calculator/",
+      "description": "Calculate the marks required in remaining assessments to reach a target aggregate.",
+      "keywords": [
+        "Marks Required Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "sgpa-to-cgpa-calculator",
+      "name": "SGPA to CGPA Calculator",
+      "category": "calculators",
+      "url": "/tools/sgpa-to-cgpa-calculator/",
+      "description": "Convert semester GPAs into a credit-weighted cumulative GPA.",
+      "keywords": [
+        "SGPA to CGPA Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "cgpa-to-percentage-calculator",
+      "name": "CGPA to Percentage Calculator",
+      "category": "calculators",
+      "url": "/tools/cgpa-to-percentage-calculator/",
+      "description": "Estimate percentage from CGPA using a clearly labelled custom conversion factor.",
+      "keywords": [
+        "CGPA to Percentage Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "car-loan-calculator",
+      "name": "Car Loan Calculator",
+      "category": "calculators",
+      "url": "/tools/car-loan-calculator/",
+      "description": "Estimate monthly car-loan payments, total repayment and total interest.",
+      "keywords": [
+        "Car Loan Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "car-affordability-calculator",
+      "name": "Car Affordability Calculator",
+      "category": "calculators",
+      "url": "/tools/car-affordability-calculator/",
+      "description": "Estimate a car budget from income, expenses, down payment and ownership costs.",
+      "keywords": [
+        "Car Affordability Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "lease-vs-buy-car-calculator",
+      "name": "Lease vs Buy Car Calculator",
+      "category": "calculators",
+      "url": "/tools/lease-vs-buy-car-calculator/",
+      "description": "Compare estimated lease and purchase costs across a selected ownership period.",
+      "keywords": [
+        "Lease vs Buy Car Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "retirement-calculator",
+      "name": "Retirement Calculator",
+      "category": "calculators",
+      "url": "/tools/retirement-calculator/",
+      "description": "Project retirement savings from current savings, contributions, time and return assumptions.",
+      "keywords": [
+        "Retirement Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "retirement-income-calculator",
+      "name": "Retirement Income Calculator",
+      "category": "calculators",
+      "url": "/tools/retirement-income-calculator/",
+      "description": "Estimate retirement income from pensions, withdrawals and other monthly income.",
+      "keywords": [
+        "Retirement Income Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "annuity-calculator",
+      "name": "Annuity Calculator",
+      "category": "calculators",
+      "url": "/tools/annuity-calculator/",
+      "description": "Estimate an annuity payment from principal, rate, frequency and term.",
+      "keywords": [
+        "Annuity Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "retirement-withdrawal-calculator",
+      "name": "Retirement Withdrawal Calculator",
+      "category": "calculators",
+      "url": "/tools/retirement-withdrawal-calculator/",
+      "description": "Estimate how long retirement savings may last under a withdrawal plan.",
+      "keywords": [
+        "Retirement Withdrawal Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "salary-increment-calculator",
+      "name": "Salary Increment Calculator",
+      "category": "calculators",
+      "url": "/tools/salary-increment-calculator/",
+      "description": "Calculate a new salary and increase percentage from an existing salary and raise.",
+      "keywords": [
+        "Salary Increment Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "pay-raise-calculator",
+      "name": "Pay Raise Calculator",
+      "category": "calculators",
+      "url": "/tools/pay-raise-calculator/",
+      "description": "Show the currency and percentage impact of a proposed pay raise.",
+      "keywords": [
+        "Pay Raise Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "hourly-to-annual-salary-calculator",
+      "name": "Hourly to Annual Salary Calculator",
+      "category": "calculators",
+      "url": "/tools/hourly-to-annual-salary-calculator/",
+      "description": "Convert hourly pay into weekly, monthly and annual salary estimates.",
+      "keywords": [
+        "Hourly to Annual Salary Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "annual-income-calculator",
+      "name": "Annual Income Calculator",
+      "category": "calculators",
+      "url": "/tools/annual-income-calculator/",
+      "description": "Combine salary, freelance, bonus and other income into annual and monthly totals.",
+      "keywords": [
+        "Annual Income Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "sales-tax-calculator",
+      "name": "Sales Tax Calculator",
+      "category": "calculators",
+      "url": "/tools/sales-tax-calculator/",
+      "description": "Add or remove sales tax from a price using a user-entered rate.",
+      "keywords": [
+        "Sales Tax Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "net-worth-calculator",
+      "name": "Net Worth Calculator",
+      "category": "calculators",
+      "url": "/tools/net-worth-calculator/",
+      "description": "Calculate net worth by organizing assets and liabilities into categories.",
+      "keywords": [
+        "Net Worth Calculator",
+        "Calculators",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "∑",
+      "popularity": 52
+    },
+    {
+      "id": "military-time-converter",
+      "name": "Military Time Converter",
+      "category": "converters",
+      "url": "/tools/military-time-converter/",
+      "description": "Convert between 12-hour time and 24-hour military time with clear midnight handling.",
+      "keywords": [
+        "Military Time Converter",
+        "Converters",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52
+    },
+    {
+      "id": "roman-numeral-date-converter",
+      "name": "Roman Numeral Date Converter",
+      "category": "converters",
+      "url": "/tools/roman-numeral-date-converter/",
+      "description": "Convert dates to Roman-numeral day, month and year components.",
+      "keywords": [
+        "Roman Numeral Date Converter",
+        "Converters",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52
+    },
+    {
+      "id": "image-metadata-viewer",
+      "name": "Image Metadata Viewer",
+      "category": "everyday-utilities",
+      "url": "/tools/image-metadata-viewer/",
+      "description": "Inspect image dimensions, type, size and available metadata in your browser.",
+      "keywords": [
+        "Image Metadata Viewer",
+        "Everyday Utilities",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52
+    },
+    {
+      "id": "exif-data-remover",
+      "name": "EXIF Data Remover",
+      "category": "everyday-utilities",
+      "url": "/tools/exif-data-remover/",
+      "description": "Create a clean copy of an image without embedded EXIF metadata.",
+      "keywords": [
+        "EXIF Data Remover",
+        "Everyday Utilities",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52
+    },
+    {
+      "id": "image-pixelate-tool",
+      "name": "Image Pixelate Tool",
+      "category": "everyday-utilities",
+      "url": "/tools/image-pixelate-tool/",
+      "description": "Pixelate an entire image or a selected region before sharing it.",
+      "keywords": [
+        "Image Pixelate Tool",
+        "Everyday Utilities",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52
+    },
+    {
+      "id": "social-media-image-size-resizer",
+      "name": "Social Media Image Size Resizer",
+      "category": "everyday-utilities",
+      "url": "/tools/social-media-image-size-resizer/",
+      "description": "Resize an image to common social-media dimensions with cover or contain fitting.",
+      "keywords": [
+        "Social Media Image Size Resizer",
+        "Everyday Utilities",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52
+    },
+    {
+      "id": "email-signature-generator",
+      "name": "Email Signature Generator",
+      "category": "everyday-utilities",
+      "url": "/tools/email-signature-generator/",
+      "description": "Create a professional copy-ready email signature in HTML and plain text.",
+      "keywords": [
+        "Email Signature Generator",
+        "Everyday Utilities",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52
+    },
+    {
+      "id": "business-card-maker",
+      "name": "Business Card Maker",
+      "category": "everyday-utilities",
+      "url": "/tools/business-card-maker/",
+      "description": "Design a simple printable business card from contact and brand details.",
+      "keywords": [
+        "Business Card Maker",
+        "Everyday Utilities",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52
+    },
+    {
+      "id": "invoice-template-maker",
+      "name": "Invoice Template Maker",
+      "category": "everyday-utilities",
+      "url": "/tools/invoice-template-maker/",
+      "description": "Build a reusable invoice with line items, taxes, totals and payment terms.",
+      "keywords": [
+        "Invoice Template Maker",
+        "Everyday Utilities",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52
+    },
+    {
+      "id": "resume-builder",
+      "name": "Resume Builder",
+      "category": "everyday-utilities",
+      "url": "/tools/resume-builder/",
+      "description": "Build a structured, printable resume from your experience, education and skills.",
+      "keywords": [
+        "Resume Builder",
+        "Everyday Utilities",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52
+    },
+    {
+      "id": "file-checksum-verifier",
+      "name": "File Checksum Verifier",
+      "category": "everyday-utilities",
+      "url": "/tools/file-checksum-verifier/",
+      "description": "Calculate a SHA-256 file hash and compare it with a trusted checksum.",
+      "keywords": [
+        "File Checksum Verifier",
+        "Everyday Utilities",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52
+    },
+    {
+      "id": "typewriter-text-video-maker",
+      "name": "Typewriter Text Video Maker",
+      "category": "match-cut",
+      "url": "/tools/typewriter-text-video-maker/",
+      "description": "Create a downloadable typewriter-style text animation video.",
+      "keywords": [
+        "Typewriter Text Video Maker",
+        "Match Cut",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52,
+      "new": true
+    },
+    {
+      "id": "newspaper-headline-reveal",
+      "name": "Newspaper Headline Reveal",
+      "category": "match-cut",
+      "url": "/tools/newspaper-headline-reveal/",
+      "description": "Create a newspaper-style headline reveal animation.",
+      "keywords": [
+        "Newspaper Headline Reveal",
+        "Match Cut",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52,
+      "new": true
+    },
+    {
+      "id": "film-countdown-intro-maker",
+      "name": "Film Countdown Intro Maker",
+      "category": "match-cut",
+      "url": "/tools/film-countdown-intro-maker/",
+      "description": "Create a retro countdown animation for a video intro or transition.",
+      "keywords": [
+        "Film Countdown Intro Maker",
+        "Match Cut",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52,
+      "new": true
+    },
+    {
+      "id": "glitch-text-reveal",
+      "name": "Glitch Text Reveal",
+      "category": "match-cut",
+      "url": "/tools/glitch-text-reveal/",
+      "description": "Create a digital glitch reveal animation from custom text.",
+      "keywords": [
+        "Glitch Text Reveal",
+        "Match Cut",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52,
+      "new": true
+    },
+    {
+      "id": "neon-sign-text-reveal",
+      "name": "Neon Sign Text Reveal",
+      "category": "match-cut",
+      "url": "/tools/neon-sign-text-reveal/",
+      "description": "Create a glowing neon sign text reveal animation.",
+      "keywords": [
+        "Neon Sign Text Reveal",
+        "Match Cut",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52,
+      "new": true
+    },
+    {
+      "id": "cursor-typing-screen-video-maker",
+      "name": "Cursor Typing Screen Video Maker",
+      "category": "match-cut",
+      "url": "/tools/cursor-typing-screen-video-maker/",
+      "description": "Create a screen-style typing animation with a blinking cursor.",
+      "keywords": [
+        "Cursor Typing Screen Video Maker",
+        "Match Cut",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52,
+      "new": true
+    },
+    {
+      "id": "spotlight-text-reveal",
+      "name": "Spotlight Text Reveal",
+      "category": "match-cut",
+      "url": "/tools/spotlight-text-reveal/",
+      "description": "Reveal a phrase through a moving spotlight against a dark background.",
+      "keywords": [
+        "Spotlight Text Reveal",
+        "Match Cut",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52,
+      "new": true
+    },
+    {
+      "id": "digital-clock-flip-video-maker",
+      "name": "Digital Clock Flip Video Maker",
+      "category": "match-cut",
+      "url": "/tools/digital-clock-flip-video-maker/",
+      "description": "Create a flip-clock style animation with a chosen time or digit sequence.",
+      "keywords": [
+        "Digital Clock Flip Video Maker",
+        "Match Cut",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "✦",
+      "popularity": 52,
+      "new": true
+    },
+    {
+      "id": "regex-replace-playground",
+      "name": "Regex Replace Playground",
+      "category": "developer-tools",
+      "url": "/tools/regex-replace-playground/",
+      "description": "Test a regular expression and preview replacement results with match highlighting.",
+      "keywords": [
+        "Regex Replace Playground",
+        "Developer Tools",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "{}",
+      "popularity": 52
+    },
+    {
+      "id": "markdown-editor-live-preview",
+      "name": "Markdown Editor with Live Preview",
+      "category": "developer-tools",
+      "url": "/tools/markdown-editor-live-preview/",
+      "description": "Write Markdown and see a synchronized rendered preview as you type.",
+      "keywords": [
+        "Markdown Editor with Live Preview",
+        "Developer Tools",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "{}",
+      "popularity": 52
+    },
+    {
+      "id": "sql-query-formatter-validator",
+      "name": "SQL Query Formatter and Validator",
+      "category": "developer-tools",
+      "url": "/tools/sql-query-formatter-validator/",
+      "description": "Format common SQL queries and run basic syntax checks in the browser.",
+      "keywords": [
+        "SQL Query Formatter and Validator",
+        "Developer Tools",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "{}",
+      "popularity": 52
+    },
+    {
+      "id": "xml-to-json-converter",
+      "name": "XML to JSON Converter",
+      "category": "developer-tools",
+      "url": "/tools/xml-to-json-converter/",
+      "description": "Convert XML into readable JSON while preserving attributes and repeated elements.",
+      "keywords": [
+        "XML to JSON Converter",
+        "Developer Tools",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "{}",
+      "popularity": 52
+    },
+    {
+      "id": "json-to-csv-converter",
+      "name": "JSON to CSV Converter",
+      "category": "developer-tools",
+      "url": "/tools/json-to-csv-converter/",
+      "description": "Convert an array of JSON records into CSV with selectable columns.",
+      "keywords": [
+        "JSON to CSV Converter",
+        "Developer Tools",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "{}",
+      "popularity": 52
+    },
+    {
+      "id": "html-to-markdown-converter",
+      "name": "HTML to Markdown Converter",
+      "category": "developer-tools",
+      "url": "/tools/html-to-markdown-converter/",
+      "description": "Convert common HTML headings, links, lists and emphasis into Markdown.",
+      "keywords": [
+        "HTML to Markdown Converter",
+        "Developer Tools",
+        "free online tool",
+        "browser tool"
+      ],
+      "icon": "{}",
+      "popularity": 52
+    },
+    {
+      "id": "comic-burst-text-reveal",
+      "name": "Comic Burst Text Reveal",
+      "category": "match-cut",
+      "url": "/tools/comic-burst-text-reveal/",
+      "description": "Create a bold comic-book burst animation for a title or announcement.",
+      "keywords": [
+        "Comic Burst Text Reveal",
+        "match cut",
+        "text animation",
+        "video maker"
+      ],
+      "icon": "✦",
+      "new": true,
+      "popularity": 54
+    },
+    {
+      "id": "kinetic-typography-maker",
+      "name": "Kinetic Typography Maker",
+      "category": "match-cut",
+      "url": "/tools/kinetic-typography-maker/",
+      "description": "Animate a phrase with energetic movement and changing scale.",
+      "keywords": [
+        "Kinetic Typography Maker",
+        "match cut",
+        "text animation",
+        "video maker"
+      ],
+      "icon": "✦",
+      "new": true,
+      "popularity": 54
+    },
+    {
+      "id": "confetti-celebration-reveal",
+      "name": "Confetti Celebration Reveal",
+      "category": "match-cut",
+      "url": "/tools/confetti-celebration-reveal/",
+      "description": "Reveal a message with a colorful confetti celebration animation.",
+      "keywords": [
+        "Confetti Celebration Reveal",
+        "match cut",
+        "text animation",
+        "video maker"
+      ],
+      "icon": "✦",
+      "new": true,
+      "popularity": 54
+    },
+    {
+      "id": "smoke-text-reveal",
+      "name": "Smoke Text Reveal",
+      "category": "match-cut",
+      "url": "/tools/smoke-text-reveal/",
+      "description": "Create a moody smoke-style title reveal with drifting particles.",
+      "keywords": [
+        "Smoke Text Reveal",
+        "match cut",
+        "text animation",
+        "video maker"
+      ],
+      "icon": "✦",
+      "new": true,
+      "popularity": 54
+    },
+    {
+      "id": "paper-tear-reveal",
+      "name": "Paper Tear Reveal",
+      "category": "match-cut",
+      "url": "/tools/paper-tear-reveal/",
+      "description": "Reveal a title through a paper-inspired tear animation.",
+      "keywords": [
+        "Paper Tear Reveal",
+        "match cut",
+        "text animation",
+        "video maker"
+      ],
+      "icon": "✦",
+      "new": true,
+      "popularity": 54
+    },
+    {
+      "id": "water-ripple-text-reveal",
+      "name": "Water Ripple Text Reveal",
+      "category": "match-cut",
+      "url": "/tools/water-ripple-text-reveal/",
+      "description": "Animate a title with expanding water-ripple rings.",
+      "keywords": [
+        "Water Ripple Text Reveal",
+        "match cut",
+        "text animation",
+        "video maker"
+      ],
+      "icon": "✦",
+      "new": true,
+      "popularity": 54
+    },
+    {
+      "id": "light-sweep-logo-reveal",
+      "name": "Light Sweep Logo Reveal",
+      "category": "match-cut",
+      "url": "/tools/light-sweep-logo-reveal/",
+      "description": "Reveal a brand name with a moving light sweep across the text.",
+      "keywords": [
+        "Light Sweep Logo Reveal",
+        "match cut",
+        "text animation",
+        "video maker"
+      ],
+      "icon": "✦",
+      "new": true,
+      "popularity": 54
+    },
+    {
+      "id": "zoom-blur-title-reveal",
+      "name": "Zoom Blur Title Reveal",
+      "category": "match-cut",
+      "url": "/tools/zoom-blur-title-reveal/",
+      "description": "Bring a title into focus with a zoom and blur reveal.",
+      "keywords": [
+        "Zoom Blur Title Reveal",
+        "match cut",
+        "text animation",
+        "video maker"
+      ],
+      "icon": "✦",
+      "new": true,
+      "popularity": 54
+    },
+    {
+      "id": "retro-vhs-title-reveal",
+      "name": "Retro VHS Title Reveal",
+      "category": "match-cut",
+      "url": "/tools/retro-vhs-title-reveal/",
+      "description": "Create a retro VHS-style title with scanlines and color drift.",
+      "keywords": [
+        "Retro VHS Title Reveal",
+        "match cut",
+        "text animation",
+        "video maker"
+      ],
+      "icon": "✦",
+      "new": true,
+      "popularity": 54
+    },
+    {
+      "id": "fireworks-message-reveal",
+      "name": "Fireworks Message Reveal",
+      "category": "match-cut",
+      "url": "/tools/fireworks-message-reveal/",
+      "description": "Reveal a celebration message with animated fireworks bursts.",
+      "keywords": [
+        "Fireworks Message Reveal",
+        "match cut",
+        "text animation",
+        "video maker"
+      ],
+      "icon": "✦",
+      "new": true,
+      "popularity": 54
+    },
+    {
+      "id": "ink-spread-text-reveal",
+      "name": "Ink Spread Text Reveal",
+      "category": "match-cut",
+      "url": "/tools/ink-spread-text-reveal/",
+      "description": "Reveal a title through an expanding ink-spread effect.",
+      "keywords": [
+        "Ink Spread Text Reveal",
+        "match cut",
+        "text animation",
+        "video maker"
+      ],
+      "icon": "✦",
+      "new": true,
+      "popularity": 54
+    },
+    {
+      "id": "typewriter-cursor-story-maker",
+      "name": "Typewriter Cursor Story Maker",
+      "category": "match-cut",
+      "url": "/tools/typewriter-cursor-story-maker/",
+      "description": "Create a story-like text animation with a typewriter cursor and line breaks.",
+      "keywords": [
+        "Typewriter Cursor Story Maker",
+        "match cut",
+        "text animation",
+        "video maker"
+      ],
+      "icon": "✦",
+      "new": true,
+      "popularity": 54
+    }
+  ]
 }
