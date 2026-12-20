@@ -69,13 +69,13 @@
     .mc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .mc-grid > div { min-width: 0; }
     .mc-grid > div:nth-child(2) { order: -1; }
-    @media (min-width: 1024px) {
-      .mc-grid { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
+    @media (min-width: 761px) {
+      .mc-grid { grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); align-items: start; }
       .mc-grid > div:nth-child(2) { order: 0; }
     }
 
     .mc-stage { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: 14px; border: 1px solid var(--color-border); background: #111; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
-    @media (min-width: 1024px) { .mc-stage { max-width: 340px; } }
+    @media (min-width: 761px) { .mc-stage { max-width: 340px; } }
 
     .mc-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
     .mc-btn { height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--color-border); background: transparent; color: inherit; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
