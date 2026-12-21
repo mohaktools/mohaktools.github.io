@@ -384,6 +384,12 @@
         ${toggle("bookmarkReminders", "Bookmark reminders", "Show the save-this-tool popup after a lookup")}
       </section>
 
+      <section class="mt-s-card mt-s-account-card" aria-labelledby="mt-s-account">
+        <h3 id="mt-s-account">Account</h3>
+        <p class="mt-s-note">Sign in with Google to manage your MohakTools account.</p>
+        <div data-mohak-account></div>
+      </section>
+
       <section class="mt-s-card" aria-labelledby="mt-s-data">
         <h3 id="mt-s-data">Data</h3>
         <p class="mt-s-note">Settings are saved in this browser only.</p>
@@ -513,6 +519,7 @@
 
     document.body.appendChild(panel);
     document.body.classList.add("mt-sp-lock");
+    document.dispatchEvent(new CustomEvent("mohaktools:settings-account-ready"));
 
     panel.addEventListener("click", onClick);
     panel.addEventListener("input", onInput);
@@ -611,6 +618,7 @@
       </header>
       ${buildUI()}
     `;
+    document.dispatchEvent(new CustomEvent("mohaktools:settings-account-ready"));
 
     if (!mount.dataset.bound) {
       mount.addEventListener("click", onClick);
