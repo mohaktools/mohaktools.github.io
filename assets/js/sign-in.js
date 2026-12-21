@@ -67,14 +67,9 @@
       button.disabled = true;
       status.hidden = false;
       status.textContent = "Connecting to Google…";
-      try {
-        const result = await api("/auth/google");
-        if (!result.url) throw new Error("Sign-in link unavailable.");
-        window.location.assign(result.url);
-      } catch (error) {
-        status.textContent = error.message;
-        button.disabled = false;
-      }
+      // A top-level navigation lets the Worker set its OAuth state cookie
+      // before Google redirects back to the Worker callback.
+      window.location.assign(`${WORKER_URL}/auth/google`);
     });
     return modal;
   }
