@@ -345,6 +345,8 @@ mount.dataset.initialized = "true";
           <a
             class="mt-icon-button"
             href="/settings/"
+            data-open-settings
+            id="mt-header-settings"
             aria-label="Settings"
             title="Settings"
           >
@@ -470,19 +472,45 @@ mount.dataset.initialized = "true";
   /* Load shared scripts on every page through the header,
      so individual pages don't need to include them. */
   function loadSharedScript(src) {
-    if (document.querySelector(`script[src="${src}"]`)) return;
+    const existing = document.querySelector(`script[src="${src}"]`);
+    if (existing) return existing;
 
     const script = document.createElement("script");
     script.src = src;
     script.async = false; // keeps the scripts running in this order
     document.head.appendChild(script);
+    return script;
   }
 
   loadSharedScript("/assets/js/theme.js");
-loadSharedScript("/assets/js/settings.js");
+  const settingsScript = loadSharedScript("/assets/js/settings.js");
 loadSharedScript("/assets/js/sign-in.js");
 loadSharedScript("/assets/js/bookmark.js");
 loadSharedScript("/assets/js/bookmark-prompt.js");
+
+  // Intercept the header link immediately, even if settings.js is still loading.
+  // This avoids a fast click navigating away to /settings/ before its handler exists.
+  let settingsOpenQueued = false;
+  function openSettingsFromHeader(event) {
+    const trigger = event.target.closest && event.target.closest("#mt-header-settings");
+    if (!trigger || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (window.location.pathname.replace(/\/+$/, "") === "/settings") return;
+    event.preventDefault();
+    if (window.MohakSettings && typeof window.MohakSettings.open === "function") {
+      window.MohakSettings.open();
+    } else {
+      settingsOpenQueued = true;
+    }
+  }
+  mount.addEventListener("click", openSettingsFromHeader);
+  if (settingsScript) {
+    settingsScript.addEventListener("load", () => {
+      if (settingsOpenQueued && window.MohakSettings && typeof window.MohakSettings.open === "function") {
+        settingsOpenQueued = false;
+        window.MohakSettings.open();
+      }
+    });
+  }
 
   function initializeNavigation() {
     // Render Home and All tools immediately; categories appear
