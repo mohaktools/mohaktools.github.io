@@ -480,6 +480,7 @@ mount.dataset.initialized = "true";
 
   loadSharedScript("/assets/js/theme.js");
 loadSharedScript("/assets/js/settings.js");
+loadSharedScript("/assets/js/sign-in.js");
 loadSharedScript("/assets/js/bookmark.js");
 loadSharedScript("/assets/js/bookmark-prompt.js");
 

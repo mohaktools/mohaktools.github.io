@@ -211,6 +211,7 @@
       <ul>
         <li><a href="#information">Information We Handle</a></li>
         <li><a href="#tool-data">How Our Tools Handle Data</a></li>
+        <li><a href="#accounts">Google Accounts and Deletion</a></li>
         <li><a href="#storage">Cookies and Local Storage</a></li>
         <li><a href="#usage">How Information Is Used</a></li>
         <li><a href="#sharing">Third-Party Services</a></li>
@@ -273,6 +274,14 @@
           business information, or other sensitive information into a tool
           unless you have confirmed that it is appropriate for that purpose.
         </p>
+      </section>
+
+      <section class="privacy-card" id="accounts">
+        <h2>Google Accounts and Account Deletion</h2>
+        <p>MohakTools offers optional Google sign-in. If you choose to sign in, Google provides account information such as your name, email address, profile image, and a unique account identifier so we can create and maintain your sign-in session. Authentication is handled by Firebase Authentication through our Cloudflare Worker. The Worker uses a secure, HttpOnly cookie for the session; the website does not receive your Google or Firebase tokens in page JavaScript.</p>
+        <p>Signed-in account information is processed to provide account features. Tool data is only stored in the account when a tool or feature explicitly offers and uses cloud saving. Signing out clears the browser's sign-in session; it does not delete saved account data.</p>
+        <p>You can request account deletion from the account menu. The confirmation requires typing <strong>DELETE</strong>. This removes the Firebase Authentication account and associated data that the deletion service is configured to remove. Copies retained by infrastructure providers, backups, or records required for security or legal purposes may persist for their applicable retention period. Deletion is permanent.</p>
+        <p>Google sign-in is optional. You can continue using tools that do not require an account without signing in. Google's processing is subject to <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
       </section>
 
       <section class="privacy-card" id="storage">
