@@ -1,0 +1,19 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && !newData.exists()",
+        "tools": {
+          "$tool": {
+            ".read": "auth != null && auth.uid === $uid && ($tool === 'todo-list' || $tool === 'calendar' || $tool === 'plan-my-day' || $tool === 'habit-tracker')",
+            ".write": "auth != null && auth.uid === $uid && ($tool === 'todo-list' || $tool === 'calendar' || $tool === 'plan-my-day' || $tool === 'habit-tracker')",
+            ".validate": "newData.isString() && newData.val().length <= 250000"
+          }
+        }
+      }
+    }
+  }
+}

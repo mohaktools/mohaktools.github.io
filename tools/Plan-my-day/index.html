@@ -336,7 +336,7 @@
       <h2 id="about-heading">About Plan My Day</h2>
       <p>Plan My Day is a simple daily planner that works in your browser. You write each task, give it a from time and a till time, and the table keeps the whole day in one place. It suits study sessions, work blocks, chores and any day where you want to see when each item starts and ends.</p>
       <p>Times are shown in 12-hour format, such as 9:00 AM or 4:30 PM, so the plan is easy to read at a glance. The table follows your site's light and dark mode, so the text stays readable in both.</p>
-      <p>Your plan is saved in your browser's local storage. Nothing is uploaded to a server, so your tasks stay on your device. You can export the plan as an SVG image, a PDF for printing, a CSV for spreadsheets, a TXT note, or a JSON file for developers.</p>
+      <p>Your plan is saved in this browser by default. Sign in with Google from Settings to sync it through Firebase across devices. You can use every planner feature without signing in and export your plan as SVG, PDF, CSV, TXT, or JSON.</p>
     </section>
 
     <section class="pmd-card pmd-faq" aria-labelledby="faq-heading">
@@ -355,7 +355,7 @@
       </details>
       <details>
         <summary>Is my plan saved if I close the page?</summary>
-        <p>Yes, in the same browser. Your tasks are stored locally, so they're still there when you come back. Clearing your browser data, or opening the page on a different browser or device, will not show them.</p>
+        <p>Yes. Without Google sign-in, your plan stays in the same browser. If you sign in from Settings, it can sync across devices. Clearing browser data removes the local copy, so keep an export backup if needed.</p>
       </details>
       <details>
         <summary>Can I edit a task after adding it?</summary>
@@ -409,6 +409,8 @@
       "use strict";
       const SHARE_URL = "https://mohaktools.com/tools/Plan-my-day/";
       const KEY = "mohaktools-plan-my-day-v5";
+      const CLOUD_KEY = "plan-my-day";
+      const OWNER_KEY = "mt-cloud-owner-plan-my-day";
       const BOOKMARK_KEY = "mohaktools-plan-my-day-bookmark-dismissed";
       const EXAMPLE = [
         { name: "Maths", from: "16:00", till: "17:00" },
@@ -446,7 +448,10 @@
           if (s && Array.isArray(s.tasks)) tasks = s.tasks;
         } catch (e) {}
       }
-      function save() { try { localStorage.setItem(KEY, JSON.stringify({ tasks })); } catch (e) {} }
+      function save() {
+        try { localStorage.setItem(KEY, JSON.stringify({ tasks })); } catch (e) {}
+        if (window.MohakAccount?.user) window.MohakAccount.saveData(CLOUD_KEY, { tasks }).catch(() => {});
+      }
 
       function sorted() {
         return tasks.slice().sort((a, b) => a.from.localeCompare(b.from));
@@ -622,6 +627,26 @@
       let dismissed = false;
       try { dismissed = localStorage.getItem(BOOKMARK_KEY) === "1"; } catch (e) {}
       if (desktop.matches && !dismissed) setTimeout(() => toast.classList.add("show"), 8000);
+
+      document.addEventListener("mohaktools:account-state", async event => {
+        const account = window.MohakAccount, uid = event.detail?.user?.uid;
+        if (!event.detail?.signedIn || !account || !uid) return;
+        try {
+          const previousOwner = localStorage.getItem(OWNER_KEY);
+          if (previousOwner && previousOwner !== uid) { tasks = []; localStorage.removeItem(KEY); }
+          localStorage.setItem(OWNER_KEY, uid);
+          const cloudPlan = await account.loadData(CLOUD_KEY);
+          if (cloudPlan && Array.isArray(cloudPlan.tasks)) {
+            const merged = new Map(tasks.map(task => [task.id, task]));
+            cloudPlan.tasks.filter(t => t && typeof t.name === "string" && typeof t.from === "string" && typeof t.till === "string").forEach(task => merged.set(task.id, task));
+            tasks = [...merged.values()];
+            localStorage.setItem(KEY, JSON.stringify({ tasks }));
+            render();
+            save();
+          } else save();
+        } catch (e) { /* Local planner remains available when cloud sync is offline. */ }
+      });
+      if (window.MohakAccount?.user) document.dispatchEvent(new CustomEvent("mohaktools:account-state", { detail: { signedIn: true, user: window.MohakAccount.user } }));
 
       load(); render();
     })();

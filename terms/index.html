@@ -264,7 +264,8 @@
       <section class="terms-card" id="accounts">
         <h2>Google Sign-in and Account Deletion</h2>
         <p>Google sign-in is optional and is provided for account features. By signing in, you authorize MohakTools to receive the basic profile information Google shares for authentication, such as your name, email address, profile image, and account identifier. Keep access to your Google account secure.</p>
-        <p>You may sign out from the account menu at any time. Signing out ends the current browser session but does not remove saved account data. To delete your account, choose “Delete all account data” and type <strong>DELETE</strong> in the confirmation prompt. Account deletion is permanent and removes the Firebase Authentication account and data the deletion service is configured to remove. Some provider backups or records retained for legal or security reasons may remain for their applicable retention period.</p>
+        <p>Google sign-in is optional. Without signing in, the Todo List, Calendar, Plan My Day, and Habit Tracker remain usable and save data in the current browser. When signed in, those tools can sync data through Firebase Realtime Database. Signing out does not delete cloud data.</p>
+        <p>To delete your account and saved Firebase data, choose “Delete all account data” in Settings and type <strong>Delete</strong> exactly. This permanently deletes the Firebase Authentication account, the account's Realtime Database data, and the four tools' local copies in the current browser. Provider backups or records retained for legal or security reasons may remain for their applicable retention period.</p>
         <p>Use the account deletion feature only for your own account. Account features depend on third-party services and may be unavailable during maintenance or service outages.</p>
       </section>
 

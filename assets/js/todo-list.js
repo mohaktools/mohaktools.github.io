@@ -2,6 +2,8 @@
   "use strict";
 
   const STORAGE_KEY = "mt-todos";
+  const CLOUD_KEY = "todo-list";
+  const OWNER_KEY = "mt-cloud-owner-todo-list";
   const PRIORITY_ORDER = { high: 0, medium: 1, med: 1, low: 2 };
   const PRIORITY_LABELS = { high: "High", medium: "Medium", low: "Low" };
   const list = document.getElementById("todo-list");
@@ -49,6 +51,7 @@
   function saveTasks() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+      if (window.MohakAccount?.user) window.MohakAccount.saveData(CLOUD_KEY, tasks).catch(() => { status.textContent = "Saved on this device; cloud sync is unavailable."; });
       return true;
     } catch (_) {
       status.textContent = "Could not save changes. Your browser storage may be full or unavailable.";
@@ -352,6 +355,27 @@
     event.currentTarget.setAttribute("aria-expanded", String(!form.hidden));
     if (!form.hidden) document.getElementById("todo-title").focus();
   });
+
+  document.addEventListener("mohaktools:account-state", async event => {
+    const account = window.MohakAccount, uid = event.detail?.user?.uid;
+    if (!event.detail?.signedIn || !account || !uid) return;
+    try {
+      const previousOwner = localStorage.getItem(OWNER_KEY);
+      if (previousOwner && previousOwner !== uid) { tasks = []; localStorage.removeItem(STORAGE_KEY); }
+      localStorage.setItem(OWNER_KEY, uid);
+      const cloudTasks = await account.loadData(CLOUD_KEY);
+      if (Array.isArray(cloudTasks)) {
+        const merged = new Map(tasks.map(task => [task.id, task]));
+        cloudTasks.map(normalizeTask).filter(Boolean).forEach(task => merged.set(task.id, task));
+        tasks = [...merged.values()];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        render();
+        saveTasks();
+      }
+      else saveTasks();
+    } catch (_) { status.textContent = "Could not sync tasks. They remain saved on this device."; }
+  });
+  if (window.MohakAccount?.user) document.dispatchEvent(new CustomEvent("mohaktools:account-state", { detail: { signedIn: true, user: window.MohakAccount.user } }));
 
   render();
 })();

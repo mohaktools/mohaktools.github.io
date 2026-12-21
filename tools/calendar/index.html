@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Free Online Calendar 2026 with Holidays (India &amp; World) - Month, Week &amp; Day Planner</title>
-  <meta name="description" content="A free online calendar with month, week and day views, Indian and world holidays, events, daily tasks, print, PNG download and JSON backup. Everything is saved privately in your browser - no sign in.">
+  <meta name="description" content="A free online calendar with month, week and day views, holidays, events and daily tasks. Use local storage without an account or sign in to sync across devices.">
   <meta name="keywords" content="online calendar, calendar 2026, indian calendar with holidays, hindu festival calendar 2026, free calendar planner, monthly calendar, weekly planner, event planner">
   <meta name="robots" content="index, follow">
   <meta name="author" content="MohakTools">
@@ -26,11 +26,11 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MohakTools">
   <meta property="og:title" content="Free Online Calendar 2026 with Holidays (India &amp; World)">
-  <meta property="og:description" content="Month, week and day planner with Indian and world holidays, events, daily tasks, print, download and private local storage. No sign in.">
+  <meta property="og:description" content="Month, week and day planner with holidays, events and daily tasks. Use it locally or sign in to sync your calendar across devices.">
   <meta property="og:url" content="https://mohaktools.com/tools/calendar/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Free Online Calendar 2026 with Holidays (India &amp; World)">
-  <meta name="twitter:description" content="Month, week and day planner with Indian and world holidays, events, daily tasks, print, download and private local storage. No sign in.">
+  <meta name="twitter:description" content="Month, week and day planner with holidays, events and daily tasks. Use it locally or sign in to sync your calendar across devices.">
 
   <script type="application/ld+json">
   {
@@ -267,7 +267,7 @@
 
     <header class="time-intro">
       <h1>Calendar</h1>
-      <p>A free online calendar with month, week and day views, optional Indian or world holidays, colour-coded events and a task list for each day. Print it, download it as an image, and back up your data - everything stays private in this browser, no sign in needed.</p>
+      <p>A free online calendar with month, week and day views, optional Indian or world holidays, colour-coded events and a task list for each day. Use it without an account or sign in from Settings to sync your calendar across devices.</p>
     </header>
 
     <div class="gc-app" id="gc-app">
@@ -389,7 +389,7 @@
           </div>
         </div>
         <hr class="gc-hr">
-        <p style="margin:0;font-size:13px;color:var(--color-text-secondary);line-height:1.6">Your events and tasks are stored only in this browser. Export a backup file to keep them safe or move them to another device, then import it back here.</p>
+        <p style="margin:0;font-size:13px;color:var(--color-text-secondary);line-height:1.6">Without Google sign-in, your events and tasks stay in this browser. Sign in from Settings to sync across devices. Export a backup file to keep a portable copy.</p>
         <div class="gc-actions">
           <button id="set-export" class="tool-button secondary" type="button">Export data</button>
           <label class="tool-button secondary" for="set-import" style="cursor:pointer">Import data</label>
@@ -408,7 +408,7 @@
     <section class="time-seo" style="margin-top:30px" aria-labelledby="time-seo-heading">
       <h2 id="time-seo-heading" style="font-size:22px;margin:0 0 12px;color:var(--color-text)">Calendar Online with Holidays</h2>
       <div class="mt-prose">
-        <p>A free, Google Calendar-style planner that runs entirely in your browser. Switch between month, week and day views, show Indian or world holidays, add colour-coded events and keep a small task list for every day. No account is needed and nothing is uploaded.</p>
+        <p>A free, Google Calendar-style planner. Switch between month, week and day views, show Indian or world holidays, add colour-coded events and keep a small task list for every day. It works without an account; signing in from Settings enables cloud sync.</p>
         <p>Click a day to see what is on it in the side panel, then add a task or an event from there. Click a date number to open the day view, click a time slot to create a timed event, and click an event chip to edit it. Use Print for a paper copy or Download image to save the current month as a PNG. Shortcuts: T today, M/W/D views, C create, arrow keys to move.</p>
       </div>
     </section>
@@ -437,7 +437,7 @@
       </div>
       <div class="mt-faq">
         <h3>Where is my data stored?</h3>
-        <p>Only in this browser's local storage on this device. Nothing is uploaded or synced, which also means clearing site data removes it. Use Settings &rarr; Export data to download a JSON backup, and Import data to restore it here or on another device.</p>
+        <p>Without Google sign-in, your calendar stays in this browser on this device. If you sign in from Settings, it can sync through Firebase across devices. You can still use Export data to keep a JSON backup and Import data to restore it.</p>
       </div>
       <div class="mt-faq">
         <h3>Can I print the calendar or save it as an image?</h3>
@@ -470,6 +470,8 @@
 
     const $ = id => document.getElementById(id);
     const KEY = "mohaktools-calendar-v1";
+    const CLOUD_KEY = "calendar";
+    const OWNER_KEY = "mt-cloud-owner-calendar";
     const HOUR = 48; // px per hour, keep in sync with --gc-hour
     const COLORS = [["Blue","#1a73e8"],["Red","#d93025"],["Green","#188038"],["Orange","#e37400"],["Purple","#8e24aa"],["Teal","#00796b"]];
 
@@ -563,7 +565,10 @@
       if (!["world", "india"].includes(state.prefs.region)) state.prefs.region = "world";
       ["h24", "weekends", "showHolidays"].forEach(k => { state.prefs[k] = !!state.prefs[k]; });
     }
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage full or blocked: session-only */ } }
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage full or blocked: session-only */ }
+      if (window.MohakAccount?.user) window.MohakAccount.saveData(CLOUD_KEY, state).catch(() => {});
+    }
     load();
     Object.assign(P, state.prefs);
 
@@ -1149,6 +1154,35 @@
       lastW = window.innerWidth;
     });
     setInterval(() => { if (!dlg.open && !setDlg.open && view !== "month") render(); }, 60000);
+
+    document.addEventListener("mohaktools:account-state", async event => {
+      const account = window.MohakAccount, uid = event.detail?.user?.uid;
+      if (!event.detail?.signedIn || !account || !uid) return;
+      try {
+        const previousOwner = localStorage.getItem(OWNER_KEY);
+        if (previousOwner && previousOwner !== uid) {
+          state.events = []; state.tasks = [];
+          state.prefs = { weekStart: 0, h24: false, weekends: true, showHolidays: true, region: "world" };
+          localStorage.removeItem(KEY);
+        }
+        localStorage.setItem(OWNER_KEY, uid);
+        const cloudState = await account.loadData(CLOUD_KEY);
+        if (cloudState && Array.isArray(cloudState.events) && Array.isArray(cloudState.tasks)) {
+          const events = new Map(state.events.filter(validEv).map(item => [item.id, item]));
+          cloudState.events.filter(validEv).forEach(item => events.set(item.id, item));
+          const tasks = new Map(state.tasks.filter(validTask).map(item => [item.id, item]));
+          cloudState.tasks.filter(validTask).forEach(item => tasks.set(item.id, Object.assign({ done: false }, item)));
+          state.events = [...events.values()];
+          state.tasks = [...tasks.values()];
+          if (cloudState.prefs && typeof cloudState.prefs === "object") Object.assign(state.prefs, cloudState.prefs);
+          Object.assign(P, state.prefs);
+          localStorage.setItem(KEY, JSON.stringify(state));
+          render();
+          save();
+        } else save();
+      } catch (_) { /* Keep the local calendar available if cloud sync is offline. */ }
+    });
+    if (window.MohakAccount?.user) document.dispatchEvent(new CustomEvent("mohaktools:account-state", { detail: { signedIn: true, user: window.MohakAccount.user } }));
 
     render();
   })();

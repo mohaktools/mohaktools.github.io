@@ -2,6 +2,8 @@
   "use strict";
 
   const STORAGE_KEY = "mt-habits";
+  const CLOUD_KEY = "habit-tracker";
+  const OWNER_KEY = "mt-cloud-owner-habit-tracker";
   const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const LONG_DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const habitList = document.getElementById("habit-list");
@@ -75,6 +77,7 @@
   function saveHabits() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(habits));
+      if (window.MohakAccount?.user) window.MohakAccount.saveData(CLOUD_KEY, habits).catch(() => { status.textContent = "Saved on this device; cloud sync is unavailable."; });
       return true;
     } catch (_) {
       status.textContent = "Could not save changes. Your browser storage may be full or unavailable.";
@@ -427,6 +430,27 @@
     event.currentTarget.setAttribute("aria-expanded", String(!form.hidden));
     if (!form.hidden) nameInput.focus();
   });
+
+  document.addEventListener("mohaktools:account-state", async event => {
+    const account = window.MohakAccount, uid = event.detail?.user?.uid;
+    if (!event.detail?.signedIn || !account || !uid) return;
+    try {
+      const previousOwner = localStorage.getItem(OWNER_KEY);
+      if (previousOwner && previousOwner !== uid) { habits = []; localStorage.removeItem(STORAGE_KEY); }
+      localStorage.setItem(OWNER_KEY, uid);
+      const cloudHabits = await account.loadData(CLOUD_KEY);
+      if (Array.isArray(cloudHabits)) {
+        const merged = new Map(habits.map(habit => [habit.id, habit]));
+        cloudHabits.map(normalizeHabit).filter(Boolean).forEach(habit => merged.set(habit.id, habit));
+        habits = [...merged.values()];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(habits));
+        render();
+        saveHabits();
+      }
+      else saveHabits();
+    } catch (_) { setStatus("Could not sync habits. They remain saved on this device."); }
+  });
+  if (window.MohakAccount?.user) document.dispatchEvent(new CustomEvent("mohaktools:account-state", { detail: { signedIn: true, user: window.MohakAccount.user } }));
 
   buildCustomDayOptions();
   updateScheduleChoices();

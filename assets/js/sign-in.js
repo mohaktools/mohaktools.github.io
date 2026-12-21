@@ -79,15 +79,17 @@
   }
 
   async function deleteAccount(status) {
-    const typed = window.prompt("This permanently deletes your sign-in account and associated Firebase data. Type DELETE to confirm.");
-    if (typed !== "DELETE") {
-      if (typed !== null) window.alert("Deletion cancelled. Enter DELETE exactly to confirm.");
+    const typed = window.prompt('This permanently deletes your sign-in account and saved Firebase data. Type "Delete" to confirm.');
+    if (typed !== "Delete") {
+      if (typed !== null) window.alert('Deletion cancelled. Enter "Delete" exactly to confirm.');
       return;
     }
     try {
-      await api("/account", { method: "DELETE", body: JSON.stringify({ confirm: "DELETE" }) });
+      await api("/account", { method: "DELETE", body: JSON.stringify({ confirm: "Delete" }) });
+      ["mt-todos", "mt-habits", "mohaktools-calendar-v1", "mohaktools-plan-my-day-v5", "mt-cloud-owner-todo-list", "mt-cloud-owner-habit-tracker", "mt-cloud-owner-calendar", "mt-cloud-owner-plan-my-day"].forEach(key => localStorage.removeItem(key));
       user = null;
       render();
+      document.dispatchEvent(new CustomEvent("mohaktools:account-state", { detail: { signedIn: false, user: null } }));
       window.alert("Your account has been deleted.");
     } catch (error) {
       if (status) status.textContent = error.message;
@@ -110,7 +112,7 @@
         if (requestPending) return;
         requestPending = true;
         event.currentTarget.disabled = true;
-        try { await api("/auth/sign-out", { method: "POST" }); user = null; render(); }
+        try { await api("/auth/sign-out", { method: "POST" }); user = null; render(); document.dispatchEvent(new CustomEvent("mohaktools:account-state", { detail: { signedIn: false, user: null } })); }
         catch (error) { status.hidden = false; status.textContent = error.message; event.currentTarget.disabled = false; }
         finally { requestPending = false; }
       });
@@ -123,7 +125,20 @@
     try { const result = await api("/auth/session"); user = result.user || null; }
     catch (_) { user = null; }
     render();
+    document.dispatchEvent(new CustomEvent("mohaktools:account-state", { detail: { signedIn: Boolean(user), user } }));
   }
+
+  const cloudSaveQueues = new Map();
+  window.MohakAccount = Object.freeze({
+    get user() { return user; },
+    loadData: async key => (await api(`/data?key=${encodeURIComponent(key)}`)).value,
+    saveData(key, value) {
+      const previous = cloudSaveQueues.get(key) || Promise.resolve();
+      const next = previous.catch(() => {}).then(() => api("/data", { method: "PUT", body: JSON.stringify({ key, value }) }));
+      cloudSaveQueues.set(key, next);
+      return next;
+    }
+  });
 
   document.addEventListener("mohaktools:settings-account-ready", render);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
