@@ -18,10 +18,18 @@
   <link rel="stylesheet" href="/assets/css/global.css">
   <link rel="stylesheet" href="/assets/css/tool-page.css">
   <script src="/assets/js/theme.js" defer></script>
-  <script src="/assets/js/header.js" defer></script>
+  <script src="/assets/js/tools-registry.js" defer></script>
+<script src="/assets/js/header.js" defer></script>
   <script src="/assets/js/footer.js" defer></script>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261116" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116" />
+  <link rel="shortcut icon" href="/favicon.ico?v=20261116" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261116" />
+  <meta name="apple-mobile-web-app-title" content="MohakTools" />
+  <link rel="manifest" href="/site.webmanifest?v=20261116" />
 </head>
 <body>
+  <div id="site-header"></div>
   <main class="tool-wrap">
     <nav class="tool-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / Leap Year Checker</nav>
     <header class="tool-heading"><h1>Leap Year Checker</h1><p>Enter a year to find out whether it has 365 or 366 days. You’ll also see the closest leap years around it.</p></header>
@@ -37,6 +45,7 @@
       <details class="tool-faq"><summary>Why do century years have a special rule?</summary><p>The extra day keeps the calendar aligned with the time Earth takes to orbit the Sun. Skipping most century leap days makes the calendar more accurate over long periods.</p></details>
     </div></section>
   </main>
+  <div id="site-footer"></div>
   <script>
     (() => {
       const form = document.querySelector('#leap-form');

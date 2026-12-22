@@ -1373,320 +1373,17 @@
       const resultsList = document.getElementById("searchResultsList");
       const resultsHeading = document.getElementById("searchResultsHeading");
 
-      const tools = [
-        {
-          name: "AI Email Writer",
-          description: "Draft a polished email from a short prompt.",
-          url: "/tools/ai-email-writer/",
-          keywords: "AI email generator write Gmail assistant"
-        },
-        {
-          name: "AI Question Generator",
-          description: "Create comprehension questions from a paragraph.",
-          url: "/tools/ai-question-generator/",
-          keywords: "AI quiz study questions paragraph comprehension"
-        },
-        {
-          name: "Basic Calculator",
-          description: "Perform everyday arithmetic calculations.",
-          url: "/tools/calculator/",
-          keywords: "math addition subtraction multiplication division"
-        },
-        {
-          name: "Scientific Calculator",
-          description: "Perform advanced mathematical calculations.",
-          url: "/tools/scientific-calculator/",
-          keywords: "trigonometry logarithm advanced math"
-        },
-        {
-          name: "Percentage Calculator",
-          description: "Calculate percentages and percentage changes.",
-          url: "/tools/percentage-calculator/",
-          keywords: "percent increase decrease"
-        },
-        {
-          name: "Age Calculator",
-          description: "Calculate age from a date of birth.",
-          url: "/tools/age-calculator/",
-          keywords: "birthday years months days"
-        },
-        {
-          name: "BMI Calculator",
-          description: "Calculate body mass index.",
-          url: "/tools/bmi-calculator/",
-          keywords: "height weight body mass"
-        },
-        {
-          name: "Discount Calculator",
-          description: "Calculate discounts and final prices.",
-          url: "/tools/discount-calculator/",
-          keywords: "sale savings price shopping"
-        },
-        {
-          name: "GST Calculator",
-          description: "Calculate GST and tax-inclusive prices.",
-          url: "/tools/gst-calculator/",
-          keywords: "tax goods services"
-        },
-        {
-          name: "Loan EMI Calculator",
-          description: "Estimate monthly loan instalments.",
-          url: "/tools/loan-emi-calculator/",
-          keywords: "loan interest repayment monthly payment"
-        },
-        {
-          name: "Time Converter",
-          description: "Convert between common time units.",
-          url: "/tools/time-converter/",
-          keywords: "seconds minutes hours days"
-        },
-        {
-          name: "Area Converter",
-          description: "Convert common area measurement units.",
-          url: "/tools/area-converter/",
-          keywords: "square metre acre hectare"
-        },
-        {
-          name: "Length Converter",
-          description: "Convert length and distance units.",
-          url: "/tools/length-converter/",
-          keywords: "metres kilometres miles feet"
-        },
-        {
-          name: "Temperature Converter",
-          description: "Convert Celsius, Fahrenheit, and Kelvin.",
-          url: "/tools/temperature-converter/",
-          keywords: "degrees celsius fahrenheit kelvin"
-        },
-        {
-          name: "Word Counter",
-          description: "Count words, characters, and lines.",
-          url: "/tools/word-counter/",
-          keywords: "writing text document essay"
-        },
-        {
-          name: "Character Counter",
-          description: "Count characters in your text.",
-          url: "/tools/character-counter/",
-          keywords: "letters symbols spaces"
-        },
-        {
-          name: "Case Converter",
-          description: "Change text case and formatting.",
-          url: "/tools/case-converter/",
-          keywords: "uppercase lowercase title case"
-        },
-        {
-          name: "Text Sorter",
-          description: "Sort lines of text alphabetically.",
-          url: "/tools/text-sorter/",
-          keywords: "sort alphabetically list lines"
-        },
-        {
-          name: "JSON Formatter",
-          description: "Format JSON data for easier reading.",
-          url: "/tools/json-formatter/",
-          keywords: "developer code beautify format"
-        },
-        {
-          name: "JSON Validator",
-          description: "Check whether JSON syntax is valid.",
-          url: "/tools/json-validator/",
-          keywords: "developer debug syntax errors"
-        },
-        {
-          name: "Base64 Encoder / Decoder",
-          description: "Encode or decode Base64 text.",
-          url: "/tools/base64-encoder-decoder/",
-          keywords: "developer encode decode"
-        },
-        {
-          name: "URL Encoder / Decoder",
-          description: "Encode or decode URL components.",
-          url: "/tools/url-encoder-decoder/",
-          keywords: "web development links percent encoding"
-        },
-        {
-          name: "HTML Entity Encoder",
-          description: "Encode or decode HTML entities.",
-          url: "/tools/html-entity-encoder/",
-          keywords: "html special characters entities"
-        },
-        {
-          name: "UUID Generator",
-          description: "Generate UUID v4 identifiers.",
-          url: "/tools/uuid-generator/",
-          keywords: "developer unique identifier random id"
-        },
-        {
-          name: "Password Generator",
-          description: "Generate random passwords.",
-          url: "/tools/password-generator/",
-          keywords: "random secure password"
-        },
-        {
-          name: "QR Code Generator",
-          description: "Create QR codes from supported content.",
-          url: "/tools/qr-code-generator/",
-          keywords: "qr link url scan"
-        },
-        {
-          name: "Unix Timestamp Converter",
-          description: "Convert Unix timestamps and dates.",
-          url: "/tools/unix-timestamp-converter/",
-          keywords: "epoch timestamp unix date time"
-        },
-        {
-          name: "Date Difference Calculator",
-          description: "Calculate the time between two dates.",
-          url: "/tools/date-difference-calculator/",
-          keywords: "days between dates calendar"
-        },
-        {
-          name: "Time Duration Calculator",
-          description: "Calculate the duration between two times.",
-          url: "/tools/time-duration-calculator/",
-          keywords: "hours minutes elapsed duration"
-        },
-        {
-          name: "Digital Clock",
-          description: "View the current time digitally.",
-          url: "/tools/digital-clock/",
-          keywords: "current time clock"
-        },
-        {
-          name: "World Clock",
-          description: "Check times in different time zones.",
-          url: "/tools/world-clock/",
-          keywords: "international timezone city time"
-        },
-        {
-          name: "Countdown Timer",
-          description: "Count down to a selected time or event.",
-          url: "/tools/countdown-timer/",
-          keywords: "timer countdown event"
-        },
-        {
-          name: "Stopwatch",
-          description: "Measure elapsed time.",
-          url: "/tools/stopwatch/",
-          keywords: "timer stopwatch seconds"
-        },
-        {
-          name: "Alarm Clock",
-          description: "Set a browser-based alarm.",
-          url: "/tools/alarm-clock/",
-          keywords: "alarm reminder wake up"
-        },
-        {
-          name: "Pomodoro Timer",
-          description: "Organise work sessions and breaks.",
-          url: "/tools/pomodoro-timer/",
-          keywords: "productivity focus study break"
-        },
-        {
-          name: "Calendar",
-          description: "Explore dates on a calendar.",
-          url: "/tools/calendar/",
-          keywords: "date month year schedule"
-        },
-        {
-          name: "Image Compressor",
-          description: "Reduce image file sizes.",
-          url: "/tools/image-compressor/",
-          keywords: "image photo file size compression"
-        },
-        {
-          name: "Image Resizer",
-          description: "Resize images to custom dimensions.",
-          url: "/tools/image-resizer/",
-          keywords: "image photo width height pixels"
-        },
-        {
-          name: "Random Number Generator",
-          description: "Generate random numbers within a range.",
-          url: "/tools/random-number-generator/",
-          keywords: "random number range minimum maximum"
-        },
-        {
-          name: "Random Choice Picker",
-          description: "Pick a random option from a list.",
-          url: "/tools/random-choice-picker/",
-          keywords: "random decision choice picker"
-        },
-        {
-          name: "Duplicate Line Remover",
-          description: "Remove duplicate lines from text.",
-          url: "/tools/duplicate-line-remover/",
-          keywords: "text repeated lines unique"
-        },
-        {
-          name: "Remove Extra Spaces",
-          description: "Clean repeated spaces in text.",
-          url: "/tools/remove-extra-spaces/",
-          keywords: "text whitespace clean"
-        },
-        {
-          name: "Text Reverser",
-          description: "Reverse the characters in text.",
-          url: "/tools/text-reverser/",
-          keywords: "reverse letters string"
-        },
-        {
-          name: "Text to Slug",
-          description: "Create URL-friendly text slugs.",
-          url: "/tools/text-to-slug/",
-          keywords: "slug url seo title"
-        },
-        {
-          name: "Line Counter",
-          description: "Count lines in a block of text.",
-          url: "/tools/line-counter/",
-          keywords: "text lines count"
-        },
-        {
-          name: "Typing Speed Test",
-          description: "Test typing speed and accuracy.",
-          url: "/tools/typing-speed-test/",
-          keywords: "typing wpm words per minute keyboard"
-        },
-        {
-          name: "Data Storage Converter",
-          description: "Convert digital storage units.",
-          url: "/tools/data-storage-converter/",
-          keywords: "bytes kilobytes megabytes gigabytes data"
-        },
-        {
-          name: "Speed Converter",
-          description: "Convert speed measurement units.",
-          url: "/tools/speed-converter/",
-          keywords: "kmh mph metres per second"
-        },
-        {
-          name: "Weight Converter",
-          description: "Convert weight and mass units.",
-          url: "/tools/weight-converter/",
-          keywords: "kilograms grams pounds ounces mass"
-        },
-        {
-          name: "Color Code Converter",
-          description: "Convert common colour code formats.",
-          url: "/tools/color-code-converter/",
-          keywords: "hex rgb colour color design"
-        },
-        {
-          name: "Aspect Ratio Calculator",
-          description: "Calculate proportional dimensions.",
-          url: "/tools/aspect-ratio-calculator/",
-          keywords: "image video ratio width height"
-        },
-        {
-          name: "Unit Converter",
-          description: "Convert supported measurement units.",
-          url: "/tools/unit-converter/",
-          keywords: "measurement units conversion"
-        }
-      ];
+      let tools = [];
+      function hydrateHomepageSearch() {
+        const registry = window.MohakToolsRegistry;
+        if (!registry) return;
+        registry.ready.then(() => {
+          tools = registry.getAll();
+          if (searchInput.value.trim()) renderResults(searchInput.value);
+        });
+      }
+      document.addEventListener("mohaktools:registry-ready", hydrateHomepageSearch, { once: true });
+      hydrateHomepageSearch();
 
       function renderResults(query) {
         const normalizedQuery = query.trim().toLowerCase();
@@ -1701,15 +1398,17 @@
           return;
         }
 
-        const matches = tools.filter((tool) => {
-          const searchableText = [
-            tool.name,
-            tool.description,
-            tool.keywords
-          ].join(" ").toLowerCase();
-
-          return searchableText.includes(normalizedQuery);
-        }).slice(0, 8);
+        const registry = window.MohakToolsRegistry;
+        const matches = registry && registry.isReady()
+          ? registry.search(normalizedQuery).slice(0, 8)
+          : tools.filter((tool) => {
+              const searchableText = [
+                tool.name,
+                tool.description,
+                Array.isArray(tool.keywords) ? tool.keywords.join(" ") : tool.keywords
+              ].join(" ").toLowerCase();
+              return searchableText.includes(normalizedQuery);
+            }).slice(0, 8);
 
         resultsHeading.textContent = matches.length
           ? `Found ${matches.length}${matches.length === 8 ? "+" : ""} matching tool${matches.length === 1 ? "" : "s"}`

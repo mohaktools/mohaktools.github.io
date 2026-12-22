@@ -31,6 +31,18 @@
     {
       "id": "ai-tools",
       "name": "AI Tools"
+    },
+    {
+      "id": "video-tools",
+      "name": "Video Tools"
+    },
+    {
+      "id": "image-tools",
+      "name": "Image Tools"
+    },
+    {
+      "id": "filters-effects",
+      "name": "Filters & Effects"
     }
   ],
   "tools": [
@@ -3733,6 +3745,187 @@
       "icon": "✦",
       "new": true,
       "popularity": 54
+    },
+    {
+      "id": "animated-calendar-maker",
+      "name": "Calendar Animated Video Maker",
+      "category": "video-tools",
+      "url": "/tools/animated-calendar-maker/",
+      "description": "Create and export a custom animated calendar video with adjustable month, colors, reveal speed, and output ratio.",
+      "keywords": [
+        "animated calendar",
+        "calendar video maker",
+        "calendar animation",
+        "WebM"
+      ],
+      "icon": "▦",
+      "popularity": 60
+    },
+    {
+      "id": "video-border-generator",
+      "name": "Video Border Generator",
+      "category": "video-tools",
+      "url": "/tools/video-border-generator/",
+      "description": "Add a custom frame, corner radius, and optional caption to a video and export WebM.",
+      "keywords": [
+        "video border",
+        "video frame",
+        "WebM",
+        "video overlay"
+      ],
+      "icon": "▣",
+      "popularity": 58
+    },
+    {
+      "id": "video-to-image-extractor",
+      "name": "Video to Image Extractor",
+      "category": "video-tools",
+      "url": "/tools/video-to-image-extractor/",
+      "description": "Scrub a video to a frame and save a full-resolution PNG or WebP still.",
+      "keywords": [
+        "video frame",
+        "extract image",
+        "PNG",
+        "WebP",
+        "video screenshot"
+      ],
+      "icon": "▧",
+      "popularity": 60
+    },
+    {
+      "id": "video-cropper-trimmer",
+      "name": "Video Cropper & Trimmer",
+      "category": "video-tools",
+      "url": "/tools/video-cropper-trimmer/",
+      "description": "Choose a trim range and crop video into landscape, square, or portrait WebM.",
+      "keywords": [
+        "video cropper",
+        "video trimmer",
+        "portrait video",
+        "square crop"
+      ],
+      "icon": "◫",
+      "popularity": 63
+    },
+    {
+      "id": "advanced-image-editor",
+      "name": "Advanced Image Editor",
+      "category": "image-tools",
+      "url": "/tools/advanced-image-editor/",
+      "description": "Adjust brightness, contrast, saturation, rotation, and crop with a live image preview.",
+      "keywords": [
+        "photo editor",
+        "image adjustments",
+        "rotate image",
+        "crop image"
+      ],
+      "icon": "▧",
+      "popularity": 62
+    },
+    {
+      "id": "photo-collage-maker",
+      "name": "Photo Collage Maker",
+      "category": "image-tools",
+      "url": "/tools/photo-collage-maker/",
+      "description": "Arrange up to eight photos into a custom grid collage and download PNG.",
+      "keywords": [
+        "photo collage",
+        "image grid",
+        "collage maker",
+        "photo layout"
+      ],
+      "icon": "▦",
+      "popularity": 61
+    },
+    {
+      "id": "instagram-carousel-maker",
+      "name": "Instagram Carousel Maker",
+      "category": "image-tools",
+      "url": "/tools/instagram-carousel-maker/",
+      "description": "Prepare up to ten images as consistently sized square or portrait carousel slides.",
+      "keywords": [
+        "Instagram carousel",
+        "social slides",
+        "portrait images",
+        "square images"
+      ],
+      "icon": "▤",
+      "popularity": 60
+    },
+    {
+      "id": "image-camera-analyzer",
+      "name": "Image & Camera Analyzer",
+      "category": "image-tools",
+      "url": "/tools/image-camera-analyzer/",
+      "description": "Inspect image dimensions, file size, aspect ratio, sampled colors, or analyze a camera still.",
+      "keywords": [
+        "image analysis",
+        "camera analysis",
+        "image dimensions",
+        "color sampling"
+      ],
+      "icon": "◉",
+      "popularity": 56
+    },
+    {
+      "id": "duotone-photo-effect",
+      "name": "Duotone Photo Effect",
+      "category": "filters-effects",
+      "url": "/tools/duotone-photo-effect/",
+      "description": "Replace image shadows and highlights with two adjustable colors.",
+      "keywords": [
+        "duotone",
+        "two color effect",
+        "photo filter",
+        "color mapping"
+      ],
+      "icon": "◐",
+      "popularity": 53
+    },
+    {
+      "id": "stamp-generator",
+      "name": "Custom Stamp Generator",
+      "category": "image-tools",
+      "url": "/tools/stamp-generator/",
+      "description": "Design a custom circular or rectangular vector stamp and export crisp SVG or PNG.",
+      "keywords": [
+        "stamp generator",
+        "custom stamp maker",
+        "circular stamp",
+        "SVG stamp"
+      ],
+      "icon": "◎",
+      "popularity": 52
+    },
+    {
+      "id": "fake-social-post-maker",
+      "name": "Social Post Mockup Maker",
+      "category": "image-tools",
+      "url": "/tools/fake-social-post-maker/",
+      "description": "Create a clearly labeled fictional social post mockup for presentations and design concepts.",
+      "keywords": [
+        "social post mockup",
+        "post mockup maker",
+        "presentation mockup",
+        "concept card"
+      ],
+      "icon": "▢",
+      "popularity": 50
+    },
+    {
+      "id": "video-lut-previewer",
+      "name": "Video LUT Previewer",
+      "category": "filters-effects",
+      "url": "/tools/video-lut-previewer/",
+      "description": "Preview built-in cinematic looks or custom .cube 3D LUTs on videos or photos with a split before/after slider.",
+      "keywords": [
+        "video LUT previewer",
+        "cube LUT",
+        "3D LUT viewer",
+        "color grading preview"
+      ],
+      "icon": "◈",
+      "popularity": 55
     }
   ]
 }
