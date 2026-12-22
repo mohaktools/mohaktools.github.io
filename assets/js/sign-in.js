@@ -1,7 +1,7 @@
 /* Google-only account controls rendered inside the Settings interface. */
 (() => {
   "use strict";
-  const WORKER_URL = "https://sign-in-mohaktools.mohakchoubey.workers.dev";
+  const WORKER_URL = "https://auth.mohakchoubey.workers.dev/";
   let user = null;
   let requestPending = false;
 
