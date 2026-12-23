@@ -1,1481 +1,864 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="3998a0d3-18fd-4b06-855d-4cd0f15ebed7"></script> 
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="3998a0d3-18fd-4b06-855d-4cd0f15ebed7"></script>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261116" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116" />
+  <link rel="shortcut icon" href="/favicon.ico?v=20261116" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261116" />
   <meta name="apple-mobile-web-app-title" content="MohakTools" />
-  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="manifest" href="/site.webmanifest?v=20261116" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Free Online Calculators, Converters &amp; Tools | MohakTools</title> 
 
-  <meta name="description" content="Calculate percentages, dates and more; convert units; and use free text and developer tools. Get quick results with MohakTools, right in your browser.">
-  <meta name="keywords" content="MohakTools, free online tools, online calculators, unit converters, text tools, developer tools, word counter, UUID generator, time converter">
+  <title>All Online Tools | MohakTools</title>
+  <meta name="description" content="Explore the complete MohakTools directory of free online calculators, converters, text tools, developer utilities, and everyday tools. Search and find the right tool instantly.">
+  <meta name="keywords" content="MohakTools tools, free online tools, calculator online, unit converter, text tools, developer utilities, JSON formatter, word counter, UUID generator">
   <meta name="author" content="MohakTools">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#ffffff">
   <meta name="application-name" content="MohakTools">
 
-  <link rel="canonical" href="https://mohaktools.com/">
-
-  <!-- Favicons -->
-  <!-- Open Graph -->
-  <meta property="og:type" content="website"> 
+  <link rel="canonical" href="https://mohaktools.com/tools/">
+  <meta property="og:type" content="website">
   <meta property="og:site_name" content="MohakTools">
-  <meta property="og:title" content="Free Online Calculators, Converters &amp; Tools | MohakTools">
-  <meta property="og:description" content="Calculate percentages, dates and more; convert units; and use free text and developer tools. Get quick results with MohakTools, right in your browser.">
-  <meta property="og:url" content="https://mohaktools.com/">
+  <meta property="og:title" content="All Online Tools | MohakTools">
+  <meta property="og:description" content="Search and explore free online tools for calculations, conversions, text processing, development, and more.">
+  <meta property="og:url" content="https://mohaktools.com/tools/">
 
-  <!-- Twitter / social sharing -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Free Online Calculators, Converters &amp; Tools | MohakTools">
-  <meta name="twitter:description" content="Calculate percentages, dates and more; convert units; and use free text and developer tools. Get quick results with MohakTools, right in your browser.">
+  <meta name="twitter:title" content="All Online Tools | MohakTools">
+  <meta name="twitter:description" content="Find the right free online tool in the MohakTools directory.">
 
-  <!-- Shared website assets -->
   <link rel="stylesheet" href="/assets/css/themes.css">
   <link rel="stylesheet" href="/assets/css/global.css">
-
   <script src="/assets/js/theme.js" defer></script>
-  <script src="/assets/js/tools-registry.js" defer></script>
-  <script src="/assets/js/header.js" defer></script>
-  <script src="/assets/js/footer.js" defer></script>
-
-  <style>
-    /* =====================================
-       HOMEPAGE BASE
-    ===================================== */
-
-    .home-page {
-      overflow: clip;
-      color: var(--color-text);
-    }
-
-    .home-container {
-      width: min(1160px, calc(100% - 36px));
-      margin: 0 auto;
-    }
-
-    .home-section {
-      padding: 88px 0;
-      scroll-margin-top: 40px;
-    }
-
-    .home-section-alt {
-      background: var(--color-input-bg);
-      border-top: 1px solid var(--color-border);
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    .section-heading {
-      max-width: 720px;
-      margin: 0 auto 42px;
-      text-align: center;
-    }
-
-    .section-eyebrow {
-      display: inline-block;
-      margin-bottom: 12px;
-      color: var(--color-primary);
-      font-size: 12px;
-      font-weight: 750;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-    }
-
-    .section-heading h2 {
-      margin: 0 0 15px;
-      color: var(--color-text);
-      font-size: clamp(27px, 4vw, 38px);
-      line-height: 1.2;
-      letter-spacing: -0.8px;
-    }
-
-    .section-heading p {
-      margin: 0;
-      color: var(--color-text-secondary);
-      font-size: 16px;
-      line-height: 1.8;
-    }
-
-    .home-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      min-height: 47px;
-      padding: 12px 20px;
-      border: 1px solid var(--color-border);
-      border-radius: 10px;
-      font: inherit;
-      font-size: 14px;
-      font-weight: 650;
-      text-align: center;
-      text-decoration: none;
-      cursor: pointer;
-      transition:
-        transform 0.2s ease,
-        border-color 0.2s ease,
-        background 0.2s ease;
-    }
-
-    .home-button:hover {
-      transform: translateY(-2px);
-    }
-
-    .home-button-primary {
-      color: #ffffff;
-      background: var(--color-primary);
-      border-color: var(--color-primary);
-    }
-
-    .home-button-primary:hover {
-      filter: brightness(1.06);
-    }
-
-    .home-button-secondary {
-      color: var(--color-text);
-      background: var(--color-surface);
-    }
-
-    .home-button-secondary:hover {
-      border-color: var(--color-primary);
-    }
-
-    /* =====================================
-       HERO
-    ===================================== */
-
-    .home-hero {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 590px;
-      padding: 90px 0 84px;
-      text-align: center;
-      isolation: isolate;
-    }
-
-    .hero-decoration {
-      position: absolute;
-      z-index: -1;
-      width: 360px;
-      height: 360px;
-      border: 1px solid var(--color-border);
-      border-radius: 50%;
-      pointer-events: none;
-      opacity: 0.45;
-      animation: hero-orbit 28s linear infinite;
-    }
-
-    .hero-decoration::before,
-    .hero-decoration::after {
-      position: absolute;
-      content: "";
-      border: 1px solid var(--color-border);
-      border-radius: 50%;
-    }
-
-    .hero-decoration::before {
-      inset: 35px;
-    }
-
-    .hero-decoration::after {
-      inset: 75px;
-    }
-
-    .hero-decoration-one {
-      top: -175px;
-      left: -155px;
-    }
-
-    .hero-decoration-two {
-      right: -175px;
-      bottom: -190px;
-      animation-direction: reverse;
-    }
-
-    @keyframes hero-orbit {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .hero-content {
-      width: min(850px, 100%);
-      margin: 0 auto;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 25px;
-      padding: 9px 14px;
-      color: var(--color-text-secondary);
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 550;
-      animation: hero-enter 0.7s ease both;
-    }
-
-    .hero-badge-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--color-primary);
-      border-radius: 50%;
-      box-shadow: 0 0 0 4px var(--color-input-bg);
-    }
-
-    .hero-content h1 {
-      margin: 0 auto 22px;
-      color: var(--color-text);
-      font-size: clamp(39px, 7vw, 70px);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -2.5px;
-      animation: hero-enter 0.8s ease 0.08s both;
-    }
-
-    .hero-highlight {
-      color: var(--color-primary);
-    }
-
-    .hero-description {
-      max-width: 660px;
-      margin: 0 auto;
-      color: var(--color-text-secondary);
-      font-size: clamp(15px, 2vw, 18px);
-      line-height: 1.85;
-      animation: hero-enter 0.8s ease 0.16s both;
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 30px;
-      animation: hero-enter 0.8s ease 0.24s both;
-    }
-
-    .hero-mini-note {
-      margin-top: 23px;
-      color: var(--color-text-secondary);
-      font-size: 12px;
-      line-height: 1.6;
-      animation: hero-enter 0.8s ease 0.32s both;
-    }
-
-    @keyframes hero-enter {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* =====================================
-       QUICK SEARCH
-    ===================================== */
-
-    .quick-search-wrap {
-      position: relative;
-      z-index: 2;
-      width: min(710px, calc(100% - 36px));
-      margin: -27px auto 0;
-    }
-
-    .quick-search-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 9px 10px 9px 17px;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 15px;
-      box-shadow: var(--color-card-shadow);
-    }
-
-    .search-symbol {
-      flex-shrink: 0;
-      color: var(--color-text-secondary);
-      font-size: 20px;
-    }
-
-    .quick-search-box input {
-      width: 100%;
-      min-width: 0;
-      height: 42px;
-      padding: 8px 0;
-      color: var(--color-text);
-      background: transparent;
-      border: none;
-      outline: none;
-      font: inherit;
-      font-size: 14px;
-    }
-
-    .quick-search-box input::placeholder {
-      color: var(--color-text-secondary);
-      opacity: 0.8;
-    }
-
-    .quick-search-box input:focus-visible {
-      outline: none;
-    }
-
-    .quick-search-box:focus-within {
-      border-color: var(--color-primary);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 12%, transparent);
-    }
-
-    .quick-search-box button {
-      flex-shrink: 0;
-      min-height: 40px;
-      padding: 9px 14px;
-      color: #ffffff;
-      background: var(--color-primary);
-      border: 0;
-      border-radius: 9px;
-      font: inherit;
-      font-size: 13px;
-      font-weight: 650;
-      cursor: pointer;
-    }
-
-    /* =====================================
-       FEATURE STRIP
-    ===================================== */
-
-    .feature-strip {
-      padding: 42px 0 20px;
-    }
-
-    .feature-strip-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .feature-strip-item {
-      padding: 23px 18px;
-      text-align: center;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 13px;
-    }
-
-    .feature-strip-item h3 {
-      margin: 0 0 8px;
-      color: var(--color-text);
-      font-size: 15px;
-    }
-
-    .feature-strip-item p {
-      margin: 0;
-      color: var(--color-text-secondary);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    /* =====================================
-       TOOL CARDS
-    ===================================== */
-
-    .home-tool-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .home-tool-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      min-height: 225px;
-      padding: 23px;
-      color: var(--color-text);
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 15px;
-      box-shadow: var(--color-card-shadow);
-      text-decoration: none;
-      transition:
-        transform 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
-    }
-
-    .home-tool-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--color-primary);
-    }
-
-    .home-tool-card:focus-visible,
-    .category-card:focus-visible {
-      outline: 2px solid var(--color-primary);
-      outline-offset: 4px;
-    }
-
-    .tool-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 19px;
-    }
-
-    .tool-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 46px;
-      height: 46px;
-      color: var(--color-primary);
-      background: var(--color-input-bg);
-      border: 1px solid var(--color-border);
-      border-radius: 12px;
-      font-size: 23px;
-      font-weight: 700;
-    }
-
-    .tool-type {
-      padding: 6px 9px;
-      color: var(--color-text-secondary);
-      background: var(--color-input-bg);
-      border: 1px solid var(--color-border);
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .home-tool-card h3 {
-      margin: 0 0 10px;
-      color: var(--color-text);
-      font-size: 17px;
-      line-height: 1.45;
-    }
-
-    .home-tool-card p {
-      margin: 0 0 18px;
-      color: var(--color-text-secondary);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .tool-card-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: auto;
-      color: var(--color-primary);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .home-tool-card:hover .tool-card-link {
-      gap: 11px;
-    }
-
-    .tool-card-link,
-    .home-tool-card {
-      transition:
-        gap 0.2s ease,
-        transform 0.25s ease,
-        border-color 0.25s ease;
-    }
-
-    .section-actions {
-      display: flex;
-      justify-content: center;
-      margin-top: 35px;
-    }
-
-    /* =====================================
-       CATEGORIES
-    ===================================== */
-
-    .category-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 17px;
-    }
-
-    .category-card {
-      display: flex;
-      flex-direction: column;
-      min-height: 180px;
-      padding: 22px;
-      color: var(--color-text);
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 14px;
-      text-decoration: none;
-      transition:
-        transform 0.25s ease,
-        border-color 0.25s ease;
-    }
-
-    .category-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--color-primary);
-    }
-
-    .category-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 17px;
-    }
-
-    .category-symbol {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 41px;
-      height: 41px;
-      color: var(--color-primary);
-      background: var(--color-input-bg);
-      border: 1px solid var(--color-border);
-      border-radius: 11px;
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .category-arrow {
-      color: var(--color-primary);
-      font-size: 20px;
-      transition: transform 0.2s ease;
-    }
-
-    .category-card:hover .category-arrow {
-      transform: translateX(4px);
-    }
-
-    .category-card h3 {
-      margin: 0 0 8px;
-      color: var(--color-text);
-      font-size: 16px;
-    }
-
-    .category-card p {
-      margin: 0;
-      color: var(--color-text-secondary);
-      font-size: 13px;
-      line-height: 1.75;
-    }
-
-    /* =====================================
-       HOW IT WORKS
-    ===================================== */
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .step-card {
-      padding: 26px 22px;
-      text-align: center;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 14px;
-    }
-
-    .step-number {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 47px;
-      height: 47px;
-      margin: 0 auto 17px;
-      color: var(--color-primary);
-      background: var(--color-input-bg);
-      border: 1px solid var(--color-border);
-      border-radius: 50%;
-      font-size: 16px;
-      font-weight: 750;
-    }
-
-    .step-card h3 {
-      margin: 0 0 10px;
-      color: var(--color-text);
-      font-size: 16px;
-    }
-
-    .step-card p {
-      margin: 0;
-      color: var(--color-text-secondary);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    /* =====================================
-       FINAL CTA
-    ===================================== */
-
-    .home-cta {
-      padding: 0 0 88px;
-    }
-
-    .cta-panel {
-      position: relative;
-      overflow: hidden;
-      padding: 55px 28px;
-      text-align: center;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 20px;
-      box-shadow: var(--color-card-shadow);
-    }
-
-    .cta-panel h2 {
-      margin: 0 0 15px;
-      color: var(--color-text);
-      font-size: clamp(27px, 4vw, 38px);
-      line-height: 1.25;
-      letter-spacing: -0.7px;
-    }
-
-    .cta-panel p {
-      max-width: 600px;
-      margin: 0 auto;
-      color: var(--color-text-secondary);
-      font-size: 15px;
-      line-height: 1.8;
-    }
-
-    .cta-panel .hero-actions {
-      margin-top: 25px;
-    }
-
-    /* =====================================
-       SEARCH RESULTS
-    ===================================== */
-
-    .quick-search-results {
-      display: none;
-      margin-top: 14px;
-      padding: 18px;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 13px;
-      box-shadow: var(--color-card-shadow);
-    }
-
-    .quick-search-results.is-visible {
-      display: block;
-    }
-
-    .search-results-heading {
-      margin: 0 0 12px;
-      color: var(--color-text-secondary);
-      font-size: 12px;
-      font-weight: 650;
-    }
-
-    .search-results-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
-    }
-
-    .search-result-link {
-      display: block;
-      padding: 12px;
-      color: var(--color-text);
-      background: var(--color-input-bg);
-      border: 1px solid var(--color-border);
-      border-radius: 9px;
-      text-decoration: none;
-    }
-
-    .search-result-link:hover {
-      border-color: var(--color-primary);
-    }
-
-    .search-result-link strong {
-      display: block;
-      margin-bottom: 5px;
-      font-size: 13px;
-    }
-
-    .search-result-link span {
-      display: block;
-      color: var(--color-text-secondary);
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    .search-no-results {
-      margin: 0;
-      color: var(--color-text-secondary);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    .search-all-link {
-      display: inline-block;
-      margin-top: 14px;
-      color: var(--color-primary);
-      font-size: 13px;
-      font-weight: 650;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* =====================================
-       SCROLL REVEAL ANIMATIONS
-    ===================================== */
-
-    .js-reveal .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition:
-        opacity 0.7s ease,
-        transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-
-    .js-reveal .reveal.is-revealed {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .js-reveal .reveal-delay-1 {
-      transition-delay: 0.08s;
-    }
-
-    .js-reveal .reveal-delay-2 {
-      transition-delay: 0.16s;
-    }
-
-    .js-reveal .reveal-delay-3 {
-      transition-delay: 0.24s;
-    }
-
-    /* =====================================
-       RESPONSIVE
-    ===================================== */
-
-    @media (max-width: 900px) {
-      .home-tool-grid,
-      .category-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .home-hero {
-        min-height: 520px;
-      }
-
-      .home-section {
-        padding: 72px 0;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .home-container {
-        width: min(100% - 24px, 1160px);
-      }
-
-      .home-hero {
-        min-height: auto;
-        padding: 78px 0 72px;
-      }
-
-      .hero-content h1 {
-        font-size: clamp(37px, 11vw, 52px);
-        letter-spacing: -1.7px;
-      }
-
-      .hero-description {
-        font-size: 15px;
-      }
-
-      .hero-decoration {
-        width: 240px;
-        height: 240px;
-      }
-
-      .hero-decoration-one {
-        top: -110px;
-        left: -150px;
-      }
-
-      .hero-decoration-two {
-        right: -150px;
-        bottom: -130px;
-      }
-
-      .home-section {
-        padding: 58px 0;
-      }
-
-      .section-heading {
-        margin-bottom: 30px;
-      }
-
-      .section-heading p {
-        font-size: 14px;
-      }
-
-      .quick-search-wrap {
-        width: calc(100% - 24px);
-        margin-top: -19px;
-      }
-
-      .quick-search-box {
-        gap: 9px;
-        padding-left: 12px;
-      }
-
-      .quick-search-box button {
-        padding: 9px 11px;
-      }
-
-      .feature-strip-grid,
-      .home-tool-grid,
-      .category-grid,
-      .steps-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-strip {
-        padding-top: 30px;
-      }
-
-      .feature-strip-grid {
-        gap: 11px;
-      }
-
-      .feature-strip-item {
-        padding: 19px 16px;
-      }
-
-      .home-tool-card {
-        min-height: 205px;
-        padding: 20px;
-      }
-
-      .category-card {
-        min-height: 150px;
-        padding: 19px;
-      }
-
-      .steps-grid {
-        gap: 13px;
-      }
-
-      .step-card {
-        padding: 23px 18px;
-      }
-
-      .home-cta {
-        padding-bottom: 58px;
-      }
-
-      .cta-panel {
-        padding: 38px 19px;
-        border-radius: 15px;
-      }
-
-      .search-results-list {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-actions {
-        gap: 10px;
-      }
-
-      .hero-actions .home-button {
-        width: 100%;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-
-      .js-reveal .reveal {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    /* MohakTools brand layout */
-    .home-hero { min-height: 560px; text-align: left; }
-    .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, .95fr); align-items: center; gap: clamp(24px, 5vw, 68px); }
-    .hero-content { width: 100%; max-width: 620px; margin: 0; }
-    .hero-content h1 { margin-left: 0; font-size: clamp(42px, 6.2vw, 66px); letter-spacing: -2.8px; }
-    .hero-description { margin-left: 0; }
-    .hero-actions { justify-content: flex-start; }
-    .hero-mini-note { letter-spacing: .015em; }
-    .hero-art { width: 100%; height: auto; max-width: 560px; justify-self: end; filter: drop-shadow(0 22px 30px rgb(28 56 43 / 9%)); }
-    .hero-badge { color: var(--color-text); background: var(--color-surface-secondary); border-color: var(--color-border); }
-    @media (max-width: 820px) {
-      .home-hero { min-height: auto; padding: 44px 0 40px; }
-      .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-      .hero-content { max-width: 690px; min-width: 0; margin-inline: auto; text-align: center; }
-      .hero-content h1, .hero-description { margin-inline: auto; }
-      .hero-actions { justify-content: center; }
-      .hero-art { width: 100%; max-width: min(420px, 100%); min-width: 0; justify-self: center; }
-    }
-    @media (max-width: 560px) {
-      .hero-content h1 { font-size: clamp(38px, 10vw, 52px); letter-spacing: -1.8px; }
-      .hero-art { width: 100%; max-width: 100%; margin-inline: 0; }
-    }
-  </style>
+<script src="/assets/js/tools-registry.js" defer></script>
+<script src="/assets/js/header.js" defer></script>
+<script src="/assets/js/footer.js" defer></script>
+<style>
+/* =========================================
+   CENTRALIZED THEME
+   Uses the existing MohakTools CSS variables.
+========================================= */
+.tools-page {
+  --tools-accent: var(--color-primary);
+  --tools-muted: var(--color-text-secondary);
+  --tools-card: var(--color-surface);
+  --tools-border: var(--color-border);
+  --tools-field: var(--color-input-bg);
+  --tools-field-border: var(--color-input-border);
+  --tools-shadow: var(--color-card-shadow);
+  min-height: 70vh;
+  padding-bottom: 80px;
+  overflow: clip;
+  color: var(--color-text);
+  background: var(--color-background, transparent);
+}
+.tools-container { width: min(1160px, calc(100% - 36px)); margin-inline: auto; }
+.tools-page a { -webkit-tap-highlight-color: transparent; }
+.tools-page button, .tools-page input, .tools-page select { font: inherit; }
+.tools-page button:focus-visible, .tools-page a:focus-visible, .tools-page input:focus-visible, .tools-page select:focus-visible { outline: 2px solid var(--tools-accent); outline-offset: 3px; }
+
+/* HERO */
+.tools-hero { position: relative; padding: 46px 0 22px; text-align: center; isolation: isolate; }
+.tools-hero-inner { max-width: 790px; margin: 0 auto; }
+.tools-eyebrow { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 14px; padding: 7px 12px; color: var(--tools-muted); background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 999px; font-size: 11px; font-weight: 650; letter-spacing: .35px; }
+.tools-eyebrow-dot { width: 8px; height: 8px; background: var(--tools-accent); border-radius: 50%; }
+.tools-hero h1 { margin: 0 0 12px; color: var(--color-text); font-size: clamp(34px, 5vw, 49px); font-weight: 800; line-height: 1.1; letter-spacing: -1.6px; }
+.tools-hero h1 span { color: var(--tools-accent); }
+.tools-hero-description { max-width: 650px; margin: 0 auto; color: var(--tools-muted); font-size: 14px; line-height: 1.7; }
+.tools-hero-decoration { position: absolute; z-index: -1; top: -190px; left: 50%; width: 520px; height: 520px; border: 1px solid var(--tools-border); border-radius: 50%; opacity: .42; transform: translateX(-50%); pointer-events: none; }
+.tools-hero-decoration::before, .tools-hero-decoration::after { position: absolute; content: ""; border: 1px solid var(--tools-border); border-radius: 50%; }
+.tools-hero-decoration::before { inset: 48px; } .tools-hero-decoration::after { inset: 105px; }
+
+/* SUMMARY */
+.directory-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 700px; margin: 20px auto 0; }
+.summary-card { padding: 11px 10px; text-align: center; background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 11px; }
+.summary-value { display: block; margin-bottom: 2px; color: var(--color-text); font-size: 20px; font-weight: 800; letter-spacing: -.5px; }
+.summary-label { display: block; color: var(--tools-muted); font-size: 10px; line-height: 1.4; }
+
+/* DIRECTORY */
+.tools-directory { padding-top: 38px; }
+.directory-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; margin-bottom: 24px; }
+.directory-toolbar-copy h2 { margin: 0 0 7px; color: var(--color-text); font-size: clamp(22px, 3vw, 29px); letter-spacing: -.6px; }
+.directory-toolbar-copy p { margin: 0; color: var(--tools-muted); font-size: 13px; line-height: 1.7; }
+.directory-toolbar-actions { display: flex; align-items: center; gap: 10px; }
+.sort-select { min-height: 41px; max-width: 170px; padding: 8px 31px 8px 11px; color: var(--color-text); background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 9px; font-size: 12px !important; cursor: pointer; }
+.view-count { color: var(--tools-muted); font-size: 12px; white-space: nowrap; }
+.category-filter-wrap { margin-bottom: 22px; padding: 13px 15px; background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 14px; }
+.filter-label { display: block; margin: 0 0 13px 2px; color: var(--tools-muted); font-size: 11px; font-weight: 750; letter-spacing: .8px; text-transform: uppercase; }
+.category-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.category-filter { display: inline-flex; align-items: center; gap: 8px; min-height: 39px; padding: 9px 13px; color: var(--tools-muted); background: var(--tools-field); border: 1px solid var(--tools-border); border-radius: 9px; font-size: 12px !important; font-weight: 600; cursor: pointer; transition: color .18s ease, border-color .18s ease, background .18s ease; }
+.category-filter:hover { color: var(--color-text); border-color: var(--tools-accent); }
+.category-filter[aria-pressed="true"] { color: var(--color-primary-text); border-color: var(--tools-accent); background: var(--tools-accent); }
+.category-filter[aria-pressed="true"] .filter-count { color: var(--color-primary-text); background: color-mix(in srgb, #ffffff 24%, transparent); border-color: transparent; }
+.filter-count { display: inline-flex; align-items: center; justify-content: center; min-width: 21px; height: 21px; padding: 0 5px; color: var(--tools-muted); background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 6px; font-size: 10px; font-weight: 700; }
+.tool-category { margin-top: 30px; scroll-margin-top: 84px; } .tool-category:first-child { margin-top: 0; }
+.category-heading { position: sticky; top: 64px; z-index: 6; display: flex; align-items: center; gap: 13px; margin-bottom: 12px; padding: 10px 0 11px; border-bottom: 1px solid var(--tools-border); background-color: var(--color-surface, var(--color-background, Canvas)); }
+.category-heading-icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 43px; height: 43px; color: var(--tools-accent); background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 11px; font-size: 20px; font-weight: 750; }
+.category-heading-copy { flex: 1; min-width: 0; } .category-heading h3 { margin: 0 0 4px; color: var(--color-text); font-size: 18px; font-weight: 750; }
+.category-heading p { margin: 0; color: var(--tools-muted); font-size: 12px; line-height: 1.6; }
+.category-heading-count { display: inline-flex; align-items: center; justify-content: center; min-width: 31px; height: 31px; padding: 0 8px; color: var(--tools-muted); background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 9px; font-size: 12px; font-weight: 700; }
+
+/* CARDS */
+.tools-page .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(198px, 1fr)); gap: 12px; }
+.directory-tool-card { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 13px; overflow: hidden; color: var(--color-text); background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 13px; box-shadow: 0 2px 8px rgb(20 35 28 / 4%); text-decoration: none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.directory-tool-card::before { position: absolute; top: 0; left: 0; width: 0; height: 2px; background: var(--tools-accent); content: ""; transition: width .25s ease; }
+.directory-tool-card:hover { transform: translateY(-2px); border-color: var(--tools-accent); box-shadow: 0 8px 18px rgb(20 35 28 / 8%); } .directory-tool-card:hover::before { width: 100%; }
+.directory-tool-card:focus-visible { outline: 2px solid var(--tools-accent); outline-offset: 3px; }
+.directory-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+.directory-tool-icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; color: var(--tools-accent); background: var(--tools-field); border: 1px solid var(--tools-border); border-radius: 10px; font-size: 17px; font-weight: 750; transition: transform .18s ease, border-color .18s ease; }
+.directory-tool-card:hover .directory-tool-icon { transform: scale(1.05); border-color: var(--tools-accent); }
+.directory-card-badges { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 5px; }
+.directory-card-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; color: var(--tools-muted); background: var(--tools-field); border: 1px solid var(--tools-border); border-radius: 999px; font-size: 9px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.directory-card-badge-external { color: var(--tools-accent); }
+.directory-card-badge-new { color: var(--color-success, #16804a); border-color: color-mix(in srgb, var(--color-success, #16804a) 35%, var(--tools-border)); }
+.category-new-badge { display: inline-flex; margin-left: 7px; padding: 3px 7px; color: var(--color-success, #16804a); border: 1px solid currentColor; border-radius: 999px; font-size: 9px; letter-spacing: .04em; vertical-align: middle; text-transform: uppercase; }
+.directory-tool-card h4 { margin: 0 0 5px; color: var(--color-text); font-size: 14px; font-weight: 750; line-height: 1.3; overflow-wrap: anywhere; }
+.directory-tool-card p { display: -webkit-box; margin: 0 0 8px; overflow: hidden; color: var(--tools-muted); font-size: 11px; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.directory-tool-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 7px; color: var(--tools-accent); border-top: 1px solid var(--tools-border); font-size: 10px; font-weight: 750; }
+.directory-tool-link span:last-child { font-size: 14px; transition: transform .2s ease; } .directory-tool-card:hover .directory-tool-link span:last-child { transform: translateX(3px); }
+.tool-featured-label { color: var(--color-success); }
+
+.matchcut-card-preview { position:relative; height:auto; aspect-ratio:16/9; margin:-2px 0 10px; overflow:hidden; border:1px solid #d4d0c7; border-radius:8px; background:#e9e3d6; color:#252721; }
+.matchcut-card-preview canvas { display:block; width:100%; height:100%; }
+.mc-card-art { position:absolute; inset:0; display:grid; place-items:center; overflow:hidden; }
+.mc-card-art b { position:relative; z-index:1; max-width:90%; overflow:hidden; color:#292a25; font:700 clamp(13px,1.4vw,21px)/1.05 Georgia,serif; letter-spacing:.015em; text-align:center; text-overflow:ellipsis; white-space:nowrap; }
+.mc-card-art i,.mc-card-art em { position:absolute; display:block; pointer-events:none; }
+.mc-card-art i { inset:10% 7%; border:1px solid rgb(49 49 44 / 20%); }
+.mc-card-art em { top:0; bottom:0; left:-48%; width:32%; background:linear-gradient(90deg,transparent,rgb(255 255 255 / 92%),transparent); transform:skewX(-20deg); animation:mc-sweep 2.5s ease-in-out infinite; }
+.matchcut-card-preview small { position:absolute; right:7px; bottom:6px; left:7px; z-index:2; color:#66665e; font:650 8px system-ui; letter-spacing:.01em; }
+.mc-card-polaroid .mc-card-art { inset:8px auto 17px; left:calc(50% - 31px); width:62px; background:#f8f6ef; box-shadow:0 4px 10px #26251f35; transform:rotate(-5deg); }
+.mc-card-polaroid .mc-card-art i { inset:5px 5px 17px; border:0; background:linear-gradient(145deg,#8d9c97,#d2b79c 52%,#64776d); }
+.mc-card-polaroid .mc-card-art b { margin-top:-12px; font:700 7px system-ui; }
+.mc-card-newspaper .mc-card-art { background:repeating-linear-gradient(0deg,#d6cfbd 0 1px,#eee9df 1px 9px); }
+.mc-card-newspaper .mc-card-art b { padding:7px 4px; background:#eee9df; font-size:15px; }
+.mc-card-splitflap .mc-card-art,.mc-card-clock .mc-card-art,.mc-card-terminal .mc-card-art { background:#252a26; }
+.mc-card-splitflap .mc-card-art b,.mc-card-clock .mc-card-art b,.mc-card-terminal .mc-card-art b { color:#e8e3d7; font-family:ui-monospace,monospace; letter-spacing:.12em; }
+.mc-card-stamp .mc-card-art b { padding:7px 10px; border:3px solid #9a5146; color:#9a5146; font:800 13px system-ui; transform:rotate(-12deg); }
+.mc-card-sticky .mc-card-art { background:#eee5be; }.mc-card-sticky .mc-card-art i { inset:0; border:0; background:repeating-linear-gradient(0deg,transparent 0 18px,#70664b22 19px 20px); }
+.mc-card-magnifier .mc-card-art { background:radial-gradient(circle at 55% 47%,#a4a097 0 13px,transparent 14px),repeating-linear-gradient(0deg,#ded9cd 0 7px,#87877c 8px 9px); }.mc-card-magnifier .mc-card-art i { top:24px; left:52%; width:34px; height:34px; border:3px solid #40433d; border-radius:50%; }.mc-card-magnifier .mc-card-art b { opacity:.45; }
+.mc-card-glitch .mc-card-art,.mc-card-vhs .mc-card-art { background:repeating-linear-gradient(0deg,#1b2322 0 3px,#34403d 4px 5px); }.mc-card-glitch .mc-card-art b { color:#e6dfd2; text-shadow:3px 0 #ad665e,-3px 0 #6c8e88; }
+.mc-card-neon .mc-card-art { background:#202321; }.mc-card-neon .mc-card-art b { color:#dec99c; text-shadow:0 0 7px #d3a963,0 0 20px #bd8951; }
+.mc-card-spotlight .mc-card-art { background:radial-gradient(circle at 55% 48%,#f2eee4,#948d78 17%,#262824 48%); }
+.mc-card-countdown .mc-card-art { background:repeating-conic-gradient(#e5dece 0 25%,#c7beab 0 50%) 50%/18px 18px; }.mc-card-countdown .mc-card-art i { inset:11px 34%; border:1px solid #34362f; border-radius:50%; }.mc-card-countdown .mc-card-art b { font-size:30px; }
+.mc-card-comic .mc-card-art { background:#e0d7c3; }.mc-card-comic .mc-card-art i { inset:8px 23%; border:0; background:#b35d4b; clip-path:polygon(50% 0,60% 30%,90% 10%,75% 42%,100% 50%,74% 62%,94% 91%,62% 75%,50% 100%,40% 71%,10% 91%,25% 60%,0 50%,28% 39%,8% 10%,40% 28%); }.mc-card-comic .mc-card-art b { color:#fff7e9; text-shadow:1px 2px #743f39; }
+.mc-card-confetti .mc-card-art { background:radial-gradient(circle at 18% 20%,#ac7356 0 2px,transparent 3px),radial-gradient(circle at 75% 28%,#78856d 0 3px,transparent 4px),radial-gradient(circle at 30% 75%,#d0ae6c 0 3px,transparent 4px),#e7e2d7; background-size:auto; }.mc-card-smoke .mc-card-art { background:radial-gradient(ellipse at 50% 70%,#9a978d,#444640 35%,#222522 70%); }.mc-card-tear .mc-card-art { background:linear-gradient(135deg,#a9aa9e 0 48%,#ece8de 49% 100%); clip-path:polygon(0 0,100% 0,100% 100%,0 100%,4% 87%,0 74%,5% 60%,0 46%,4% 29%); }
+.mc-card-ripple .mc-card-art { background:repeating-radial-gradient(ellipse at 50% 55%,#d6d1c5 0 7px,#aab0a5 8px 9px,#e9e3d6 10px 17px); }.mc-card-lightsweep .mc-card-art { background:#252823; }.mc-card-lightsweep .mc-card-art b { color:#eee8d9; font-size:34px; }.mc-card-lightsweep .mc-card-art em { animation-duration:1.8s; }
+.mc-card-zoom .mc-card-art b,.mc-card-kinetic .mc-card-art b { animation:mc-card-pulse 2.2s ease-in-out infinite; }.mc-card-fireworks .mc-card-art { background:radial-gradient(circle at 28% 38%,#ac765a 0 1px,transparent 2px),radial-gradient(circle at 28% 38%,transparent 0 18px,#ac765a 19px 20px,transparent 21px),radial-gradient(circle at 72% 32%,transparent 0 12px,#7c8976 13px 14px,transparent 15px),#e6e0d4; }
+.mc-card-ink .mc-card-art { background:radial-gradient(ellipse at center,#40423b,#252722 42%,#e9e3d6 44%); }.mc-card-story .mc-card-art b,.mc-card-typewriter .mc-card-art b,.mc-card-handwriting .mc-card-art b { font-family:cursive; font-style:italic; }
+@keyframes mc-sweep { 0%,15% { left:-48%; } 55%,100% { left:125%; } } @keyframes mc-card-pulse { 0%,100% { transform:scale(.8);opacity:.55 } 50% { transform:scale(1.1);opacity:1 } }
+/* EMPTY STATE + CTA */
+.tools-empty-state { display: none; margin-top: 25px; padding: 50px 22px; text-align: center; background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 15px; }
+.empty-state-symbol { display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; margin: 0 auto 16px; color: var(--tools-accent); background: var(--tools-field); border: 1px solid var(--tools-border); border-radius: 15px; font-size: 25px; }
+.tools-empty-state h3 { margin: 0 0 9px; color: var(--color-text); font-size: 19px; }
+.tools-empty-state p { max-width: 430px; margin: 0 auto 20px; color: var(--tools-muted); font-size: 13px; line-height: 1.8; }
+.reset-filters { min-height: 41px; padding: 10px 15px; color: var(--tools-accent); background: var(--tools-field); border: 1px solid var(--tools-border); border-radius: 9px; font-size: 12px !important; font-weight: 700; cursor: pointer; }
+.reset-filters:hover { border-color: var(--tools-accent); }
+.directory-bottom { margin-top: 58px; padding: 35px 25px; text-align: center; background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 17px; box-shadow: var(--tools-shadow); }
+.directory-bottom h2 { margin: 0 0 11px; color: var(--color-text); font-size: clamp(22px, 3vw, 29px); letter-spacing: -.5px; }
+.directory-bottom p { max-width: 570px; margin: 0 auto; color: var(--tools-muted); font-size: 13px; line-height: 1.8; }
+.directory-bottom-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.directory-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 43px; padding: 11px 17px; color: var(--color-text); background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 9px; font-size: 12px; font-weight: 700; text-decoration: none; transition: transform .2s ease, border-color .2s ease; }
+.directory-button:hover { transform: translateY(-2px); border-color: var(--tools-accent); } .directory-button-primary { color: #fff; background: var(--tools-accent); border-color: var(--tools-accent); }
+
+/* REVEAL */
+.tools-page.js-reveal .reveal { opacity: 0; transform: translateY(20px); transition: opacity .55s ease, transform .55s ease; }
+.tools-page.js-reveal .reveal.is-revealed { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (min-width: 1200px) { .tools-page .tool-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .tools-hero { padding-top: 38px; }
+  .tools-page .tool-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+  .directory-tool-card { padding: 12px; }
+  .directory-toolbar { align-items: flex-start; }
+}
+@media (max-width: 680px) {
+  .tools-container { width: min(100% - 24px, 1160px); }
+  .tools-page { padding-bottom: 40px; }
+
+  /* Hero: shorter, tighter */
+  .tools-hero { padding: 22px 0 14px; }
+  .tools-hero h1 { font-size: clamp(25px, 7.2vw, 33px); letter-spacing: -1px; line-height: 1.12; }
+  .tools-hero-description { max-width: 36ch; font-size: 13px; line-height: 1.6; }
+  .tools-hero-decoration { top: -180px; width: 320px; height: 320px; opacity: .3; }
+
+  /* Stats */
+  .directory-summary { gap: 6px; margin-top: 14px; }
+  .summary-card { padding: 8px 4px; border-radius: 9px; }
+  .summary-value { font-size: 17px; }
+  .summary-label { font-size: 9px; }
+
+  /* Toolbar */
+  .tools-directory { padding-top: 20px; }
+  .directory-toolbar { gap: 9px; margin-bottom: 16px; }
+  .directory-toolbar-copy h2 { font-size: 21px; }
+  .directory-toolbar-copy p { font-size: 12px; }
+  .directory-toolbar-actions { width: 100%; justify-content: space-between; gap: 10px; }
+
+  /* Categories: one scrolling row instead of a tall boxed wrap */
+  .category-filter-wrap { margin-bottom: 15px; padding: 0; background: none; border: 0; }
+  .filter-label { margin: 0 0 7px 1px; font-size: 10px; }
+  .category-filters {
+    flex-wrap: nowrap;
+    gap: 7px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 3px;
+  }
+  .category-filters::-webkit-scrollbar { display: none; }
+  .category-filter { flex: 0 0 auto; min-height: 34px; padding: 7px 11px; font-size: 11px !important; }
+
+  /* Category headings */
+  .tool-category { margin-top: 20px; }
+  .category-heading { gap: 9px; margin-bottom: 9px; padding: 8px 0 9px; }
+  .category-heading-icon { width: 32px; height: 32px; font-size: 16px; border-radius: 9px; }
+  .category-heading h3 { font-size: 15px; }
+  .category-heading p { font-size: 10px; line-height: 1.45; }
+  .category-heading-count { min-width: 27px; height: 27px; font-size: 11px; border-radius: 8px; }
+
+  /* Cards: one per row, icon left, text right */
+  .tools-page .tool-grid { grid-template-columns: 1fr; gap: 8px; }
+  .directory-tool-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 11px;
+    align-items: center;
+    min-height: 0;
+    padding: 11px;
+    border-radius: 11px;
+  }
+  .directory-tool-card::before { display: none; }
+  .directory-card-top { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+  .directory-card-badges { display: none; }
+  .directory-tool-icon { width: 38px; height: 38px; font-size: 17px; }
+  .directory-tool-card h4 { grid-column: 2; min-width: 0; margin: 0 0 2px; font-size: 13px; }
+  .directory-tool-card p { grid-column: 2; min-width: 0; margin: 0; font-size: 11px; line-height: 1.45; -webkit-line-clamp: 1; }
+
+  /* Match Cut cards use the same layout as every other tool on a phone */
+  .matchcut-card-preview { display: none; }
+
+  /* Bottom */
+  .directory-bottom { margin-top: 26px; padding: 22px 15px; }
+  .directory-bottom p { font-size: 12px; }
+  .directory-bottom-actions { flex-direction: column; }
+  .directory-button { width: 100%; }
+}
+
+@media (max-width: 380px) {
+  .tools-hero h1 { font-size: 24px; }
+  .category-filter { padding: 7px 9px; }
+  .summary-label { font-size: 8px; }
+}
+
+@media (max-width: 380px) {
+  .tools-hero h1 { font-size: 24px; }
+  .category-filter { padding: 7px 9px; }
+  .summary-label { font-size: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tools-page *, .tools-page *::before, .tools-page *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .tools-page.js-reveal .reveal { opacity: 1; transform: none; }
+}
+
+
+
+
+  @media (max-width: 899px) {
+    .category-heading { top: 60px; }
+    .tool-category { scroll-margin-top: 76px; }
+  }
+
+  /* =========================================
+     DIRECTORY LOADING SKELETON
+     Mirrors the real heading + card grid so the
+     page does not jump when tools.json arrives.
+  ========================================= */
+  .sk-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .sk {
+    display: block;
+    background-color: var(--color-surface-secondary);
+    background-image: linear-gradient(100deg, var(--color-surface-secondary) 28%, var(--color-border) 50%, var(--color-surface-secondary) 72%);
+    background-size: 320% 100%;
+    animation: sk-shimmer 1.5s linear infinite;
+  }
+  @keyframes sk-shimmer {
+    from { background-position: 160% 0; }
+    to { background-position: -160% 0; }
+  }
+  .skeleton-heading { display: flex; align-items: center; gap: 13px; margin-bottom: 12px; padding-bottom: 11px; border-bottom: 1px solid var(--tools-border); }
+  .sk-icon { width: 43px; height: 43px; flex-shrink: 0; border-radius: 11px; }
+  .sk-copy { display: grid; flex: 1; gap: 7px; min-width: 0; }
+  .sk-title { width: 150px; max-width: 45%; height: 15px; border-radius: 5px; }
+  .sk-sub { width: 300px; max-width: 68%; height: 10px; border-radius: 5px; }
+  .sk-count { width: 31px; height: 31px; flex-shrink: 0; border-radius: 9px; }
+  .skeleton-grid { gap: 12px; }
+  .sk-card { display: grid; gap: 9px; align-content: start; min-height: 135px; padding: 13px; background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 13px; }
+  .sk-card .sk-icon { width: 34px; height: 34px; border-radius: 10px; }
+  .sk-line { height: 11px; border-radius: 6px; }
+  .sk-line-lg { width: 72%; height: 14px; }
+  .sk-line-sm { width: 90%; }
+
+  @media (max-width: 680px) {
+    .sk-icon { width: 32px; height: 32px; border-radius: 9px; }
+    .sk-count { width: 27px; height: 27px; border-radius: 8px; }
+    .sk-card { grid-template-columns: auto minmax(0, 1fr); column-gap: 11px; row-gap: 6px; align-items: center; min-height: 62px; padding: 11px; }
+    .sk-card .sk-icon { grid-column: 1; grid-row: 1 / span 2; width: 38px; height: 38px; }
+    .sk-card .sk-line-lg,
+    .sk-card .sk-line-sm { grid-column: 2; }
+    .sk-card:nth-child(n + 7) { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sk { animation: none; background-image: none; }
+  }
+</style>
+  <link rel="stylesheet" href="/assets/css/tool-page.css">
 </head>
-
 <body>
-  <div id="site-header"></div>
+  
 
-  <main class="home-page">
+  <main class="tools-page" id="toolsPage">
+    <section class="tools-hero">
+      <div class="tools-hero-decoration" aria-hidden="true"></div>
+      <div class="tools-container">
+        <div class="tools-hero-inner reveal">
+          <div class="tools-eyebrow"><span class="tools-eyebrow-dot" aria-hidden="true"></span>MOHAKTOOLS DIRECTORY</div>
+          <h1>One page.<br><span>Every tool on the site.</span></h1>
+          <p class="tools-hero-description">Every tool on the site, grouped by what it does. Filter by category below, or use the search box in the header.</p>
+        </div>
 
-    <!-- HERO -->
-    <section class="home-hero" aria-labelledby="hero-title">
-      <div class="hero-decoration hero-decoration-one" aria-hidden="true"></div>
-      <div class="hero-decoration hero-decoration-two" aria-hidden="true"></div>
+        <div class="directory-summary reveal">
+          <div class="summary-card"><span class="summary-value" id="totalToolsStat">—</span><span class="summary-label">Tools in directory</span></div>
+          <div class="summary-card"><span class="summary-value" id="totalCategoriesStat">—</span><span class="summary-label">Categories</span></div>
+          <div class="summary-card"><span class="summary-value">0</span><span class="summary-label">Sign-ups required</span></div>
+        </div>
+      </div>
+    </section>
 
-      <div class="home-container">
-        <div class="hero-layout">
-        <div class="hero-content">
-          <div class="hero-badge">
-            <span class="hero-badge-dot" aria-hidden="true"></span>
-            Free · No sign-up · Calculates in your browser
+    <section class="tools-container tools-directory" aria-labelledby="directoryTitle">
+      <div class="directory-toolbar reveal">
+        <div class="directory-toolbar-copy">
+          <h2 id="directoryTitle">Explore all tools</h2>
+          <p>Filter by category, or use the search box in the header.</p>
+        </div>
+        <div class="directory-toolbar-actions">
+          <span class="view-count" id="viewCount" aria-live="polite">Loading tools…</span>
+          <label>
+            <span class="visually-hidden">Sort tools</span>
+            <select class="sort-select" id="sortTools" aria-label="Sort tools">
+              <option value="default">Default order</option>
+              <option value="az">Name: A to Z</option>
+              <option value="za">Name: Z to A</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="category-filter-wrap reveal">
+        <span class="filter-label">Choose a category</span>
+        <div class="category-filters" id="categoryFilters" role="group" aria-label="Filter tools by category">
+          <button class="category-filter" type="button" data-category="all" aria-pressed="true">All tools <span class="filter-count">0</span></button>
+        </div>
+      </div>
+
+      <div id="toolCategories" aria-live="polite">
+        <div class="directory-loading" id="directoryLoading" role="status">
+          <span class="sk-sr">Loading the MohakTools directory…</span>
+          <div class="skeleton-heading" aria-hidden="true">
+            <span class="sk sk-icon"></span>
+            <span class="sk-copy">
+              <span class="sk sk-title"></span>
+              <span class="sk sk-sub"></span>
+            </span>
+            <span class="sk sk-count"></span>
           </div>
-
-          <h1 id="hero-title">
-            Get the small stuff<br>
-            <span class="hero-highlight">out of your way.</span>
-          </h1>
-
-          <p class="hero-description">
-            A percentage you can't do in your head. A unit you can't convert.
-            A JSON blob stuck on one long line. Pick the tool, get the answer, close the tab.
-          </p>
-
-          <div class="hero-actions">
-            <a class="home-button home-button-primary" href="/tools/">
-              Find a tool <span aria-hidden="true">→</span>
-            </a>
-
-            <a class="home-button home-button-secondary" href="#featured-tools">
-              A few popular picks
-            </a>
-          </div>
-
-          <p class="hero-mini-note">
-            Free · No sign-up · Most tools run entirely in your browser
-          </p>
-        </div>
-        <img class="hero-art" src="/assets/images/mohak-workbench.svg" alt="A set of practical MohakTools cards for calculations, writing, and everyday tasks" width="620" height="470" fetchpriority="high">
-        </div>
-      </div>
-    </section>
-
-    <!-- QUICK SEARCH -->
-    <div class="quick-search-wrap" id="quick-search">
-      <form class="quick-search-box" id="homeSearchForm" role="search">
-        <span class="search-symbol" aria-hidden="true">⌕</span>
-        <input
-          type="search"
-          id="homeToolSearch"
-          placeholder="What do you need to do?"
-          aria-label="Search MohakTools"
-          autocomplete="off"
-        >
-        <button type="submit">Search</button>
-      </form>
-
-      <div class="quick-search-results" id="homeSearchResults" aria-live="polite">
-        <p class="search-results-heading" id="searchResultsHeading">Matching tools</p>
-        <div class="search-results-list" id="searchResultsList"></div>
-        <a class="search-all-link" href="/tools/">Browse the full tools directory →</a>
-      </div>
-    </div>
-
-    <!-- BENEFITS -->
-    <section class="feature-strip">
-      <div class="home-container">
-        <div class="feature-strip-grid">
-          <article class="feature-strip-item reveal">
-            <h3>Answers, not articles</h3>
-            <p>The tool sits at the top of every page. The explanation comes after it, in case you want the formula.</p>
-          </article>
-
-          <article class="feature-strip-item reveal reveal-delay-1">
-            <h3>Nothing to install</h3>
-            <p>No account, no app, no email address. Open the page and start typing.</p>
-          </article>
-
-          <article class="feature-strip-item reveal reveal-delay-2">
-            <h3>Built for Indian numbers</h3>
-            <p>GST, EMIs, rupees, lakh and crore — not just dollars and US tax brackets.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FEATURED TOOLS -->
-    <section class="home-section" id="featured-tools">
-      <div class="home-container">
-        <div class="section-heading reveal">
-          <span class="section-eyebrow">Featured tools</span>
-          <h2>Start with these</h2>
-          <p>
-            The ones people open most often. Each card goes to its own page.
-          </p>
-        </div>
-
-        <div class="home-tool-grid">
-
-          <a class="home-tool-card reveal"
-             href="/tools/calculator/"
-             data-tool-name="Basic Calculator"
-             data-tool-description="Perform everyday arithmetic calculations, including addition, subtraction, multiplication, and division.">
-            <div class="tool-card-top">
-              <span class="tool-icon" aria-hidden="true">±</span>
-              <span class="tool-type">Calculator</span>
+          <div class="tool-grid skeleton-grid" aria-hidden="true">
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
             </div>
-            <h3>Basic Calculator</h3>
-            <p>Add, subtract, multiply and divide — with a keyboard or the buttons.</p>
-            <span class="tool-card-link">Use Calculator <span aria-hidden="true">→</span></span>
-          </a>
-
-          <a class="home-tool-card reveal reveal-delay-1"
-             href="/tools/percentage-calculator/"
-             data-tool-name="Percentage Calculator"
-             data-tool-description="Calculate percentages, percentage increases, decreases, and differences.">
-            <div class="tool-card-top">
-              <span class="tool-icon" aria-hidden="true">%</span>
-              <span class="tool-type">Calculator</span>
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
             </div>
-            <h3>Percentage Calculator</h3>
-            <p>What is 20% of 1,800? What percent is 45 of 60? What is the rise from 1,200 to 1,500?</p>
-            <span class="tool-card-link">Calculate Percentage <span aria-hidden="true">→</span></span>
-          </a>
-
-          <a class="home-tool-card reveal reveal-delay-2"
-             href="/tools/age-calculator/"
-             data-tool-name="Age Calculator"
-             data-tool-description="Calculate age from a date of birth in years, months, and days.">
-            <div class="tool-card-top">
-              <span class="tool-icon" aria-hidden="true">◷</span>
-              <span class="tool-type">Calculator</span>
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
             </div>
-            <h3>Age Calculator</h3>
-            <p>Exact age in years, months and days between any two dates.</p>
-            <span class="tool-card-link">Calculate Age <span aria-hidden="true">→</span></span>
-          </a>
-
-          <a class="home-tool-card reveal"
-             href="/tools/word-counter/"
-             data-tool-name="Word Counter"
-             data-tool-description="Count words, characters, and lines in text.">
-            <div class="tool-card-top">
-              <span class="tool-icon" aria-hidden="true">Aa</span>
-              <span class="tool-type">Text Tool</span>
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
             </div>
-            <h3>Word Counter</h3>
-            <p>Words, characters and lines, counted as you type or paste.</p>
-            <span class="tool-card-link">Count Words <span aria-hidden="true">→</span></span>
-          </a>
-
-          <a class="home-tool-card reveal reveal-delay-1"
-             href="/tools/time-converter/"
-             data-tool-name="Time Converter"
-             data-tool-description="Convert seconds, minutes, hours, days, and other time units.">
-            <div class="tool-card-top">
-              <span class="tool-icon" aria-hidden="true">◴</span>
-              <span class="tool-type">Converter</span>
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
             </div>
-            <h3>Time Converter</h3>
-            <p>Seconds to hours, hours to days, days to weeks — and back again.</p>
-            <span class="tool-card-link">Convert Time <span aria-hidden="true">→</span></span>
-          </a>
-
-          <a class="home-tool-card reveal reveal-delay-2"
-             href="/tools/uuid-generator/"
-             data-tool-name="UUID Generator"
-             data-tool-description="Generate UUID v4 identifiers for development and testing.">
-            <div class="tool-card-top">
-              <span class="tool-icon" aria-hidden="true">#</span>
-              <span class="tool-type">Developer Tool</span>
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
             </div>
-            <h3>UUID Generator</h3>
-            <p>UUID v4, one click, copy-ready. Generated in your browser.</p>
-            <span class="tool-card-link">Generate UUID <span aria-hidden="true">→</span></span>
-          </a>
-
-          <a class="home-tool-card reveal"
-             href="/tools/json-formatter/"
-             data-tool-name="JSON Formatter"
-             data-tool-description="Format and beautify JSON data for easier reading.">
-            <div class="tool-card-top">
-              <span class="tool-icon" aria-hidden="true">{ }</span>
-              <span class="tool-type">Developer Tool</span>
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
             </div>
-            <h3>JSON Formatter</h3>
-            <p>Paste messy JSON, get it indented and readable. Nothing gets uploaded.</p>
-            <span class="tool-card-link">Format JSON <span aria-hidden="true">→</span></span>
-          </a>
-
-          <a class="home-tool-card reveal reveal-delay-1"
-             href="/tools/password-generator/"
-             data-tool-name="Password Generator"
-             data-tool-description="Generate random passwords using configurable character options.">
-            <div class="tool-card-top">
-              <span class="tool-icon" aria-hidden="true">⌑</span>
-              <span class="tool-type">Utility</span>
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
             </div>
-            <h3>Password Generator</h3>
-            <p>Random passwords with the length and character sets you choose.</p>
-            <span class="tool-card-link">Generate Password <span aria-hidden="true">→</span></span>
-          </a>
-
-          <a class="home-tool-card reveal reveal-delay-2"
-             href="/tools/qr-code-generator/"
-             data-tool-name="QR Code Generator"
-             data-tool-description="Create QR codes from supported text and URLs.">
-            <div class="tool-card-top">
-              <span class="tool-icon" aria-hidden="true">▦</span>
-              <span class="tool-type">Utility</span>
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
             </div>
-            <h3>QR Code Generator</h3>
-            <p>Turn a link or a line of text into a QR code you can download.</p>
-            <span class="tool-card-link">Create QR Code <span aria-hidden="true">→</span></span>
-          </a>
-
-        </div>
-
-        <div class="section-actions reveal">
-          <a class="home-button home-button-primary" href="/tools/">
-            View All Tools <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- CATEGORIES -->
-    <section class="home-section home-section-alt" id="tool-categories">
-      <div class="home-container">
-        <div class="section-heading reveal">
-          <span class="section-eyebrow">Explore by category</span>
-          <h2>Browse by what you're trying to do</h2>
-          <p>
-            Seven categories, all on one page. No menus to dig through.
-          </p>
-        </div>
-
-        <div class="category-grid">
-
-          <a class="category-card reveal" href="/tools/#calculators">
-            <div class="category-card-top">
-              <span class="category-symbol" aria-hidden="true">∑</span>
-              <span class="category-arrow" aria-hidden="true">↗</span>
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
             </div>
-            <h3>Calculators</h3>
-            <p>Percentages, discounts, GST, EMIs, age, BMI — the sums you would otherwise do on your phone and get wrong.</p>
-          </a>
-
-          <a class="category-card reveal reveal-delay-1" href="/tools/#converters">
-            <div class="category-card-top">
-              <span class="category-symbol" aria-hidden="true">⇄</span>
-              <span class="category-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>Converters</h3>
-            <p>Length, area, temperature, speed and time, in both directions.</p>
-          </a>
-
-          <a class="category-card reveal reveal-delay-2" href="/tools/#text-tools">
-            <div class="category-card-top">
-              <span class="category-symbol" aria-hidden="true">Aa</span>
-              <span class="category-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>Text Tools</h3>
-            <p>Count, change case, sort, reverse and clean up text.</p>
-          </a>
-
-          <a class="category-card reveal" href="/tools/#developer-tools">
-            <div class="category-card-top">
-              <span class="category-symbol" aria-hidden="true">{ }</span>
-              <span class="category-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>Developer Tools</h3>
-            <p>JSON, Base64, URL encoding, UUIDs, HTML entities.</p>
-          </a>
-
-          <a class="category-card reveal reveal-delay-1" href="/tools/#time-tools">
-            <div class="category-card-top">
-              <span class="category-symbol" aria-hidden="true">◷</span>
-              <span class="category-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>Time &amp; Productivity</h3>
-            <p>A clock, countdown, alarm, stopwatch and Pomodoro timer.</p>
-          </a>
-
-          <a class="category-card reveal reveal-delay-2" href="/tools/#everyday-utilities">
-            <div class="category-card-top">
-              <span class="category-symbol" aria-hidden="true">▧</span>
-              <span class="category-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>Everyday Utilities</h3>
-            <p>QR codes, passwords, random numbers and the rest of the small stuff.</p>
-          </a>
-
-          <a class="category-card reveal" href="/tools/#ai-tools">
-            <div class="category-card-top">
-              <span class="category-symbol" aria-hidden="true">✦</span>
-              <span class="category-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>AI Tools</h3>
-            <p>Draft an email with AI, then send it from your own Gmail.</p>
-          </a>
-
-        </div>
-
-        <div class="section-actions reveal">
-          <a class="home-button home-button-secondary" href="/tools/">
-            Browse the Complete Directory <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- HOW IT WORKS -->
-    <section class="home-section" id="how-it-works">
-      <div class="home-container">
-        <div class="section-heading reveal">
-          <span class="section-eyebrow">What to expect</span>
-          <h2>How it works</h2>
-          <p>
-            No walkthrough needed, but this is the whole flow.
-          </p>
-        </div>
-
-        <div class="steps-grid">
-          <article class="step-card reveal">
-            <div class="step-number">01</div>
-            <h3>Pick a tool</h3>
-            <p>Search by name, or browse by category if you only know the task.</p>
-          </article>
-
-          <article class="step-card reveal reveal-delay-1">
-            <div class="step-number">02</div>
-            <h3>Type your numbers</h3>
-            <p>The answer updates as you type. No submit button to hunt for.</p>
-          </article>
-
-          <article class="step-card reveal reveal-delay-2">
-            <div class="step-number">03</div>
-            <h3>Copy and go</h3>
-            <p>One tap to copy the result. Nothing saved, nothing to log back into.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FINAL CALL TO ACTION -->
-    <section class="home-cta">
-      <div class="home-container">
-        <div class="cta-panel reveal">
-          <span class="section-eyebrow">MohakTools directory</span>
-          <h2>Find the tool you came for.</h2>
-          <p>
-            The directory is one page, grouped by category and searchable.
-            If something is missing, the contact page is open.
-          </p>
-
-          <div class="hero-actions">
-            <a class="home-button home-button-primary" href="/tools/">
-              Explore All Tools <span aria-hidden="true">→</span>
-            </a>
-
-            <a class="home-button home-button-secondary" href="/about/">
-              About MohakTools
-            </a>
           </div>
         </div>
       </div>
-    </section>
 
+      <section class="tools-empty-state" id="emptyState" aria-live="polite">
+        <div class="empty-state-symbol" aria-hidden="true">⌕</div>
+        <h3>No matching tools</h3>
+        <p>We couldn't find a tool matching your search and selected category. Try a different keyword or reset the filters to see the full directory.</p>
+        <button class="reset-filters" type="button" id="resetFilters">Clear search and filters</button>
+      </section>
+
+      <section class="tools-empty-state" id="loadError" role="alert">
+        <div class="empty-state-symbol" aria-hidden="true">!</div>
+        <h3>Could not load tools</h3>
+        <p id="loadErrorMessage">Check that /assets/data/tools.json exists and is valid JSON.</p>
+        <button class="reset-filters" type="button" id="retryLoad">Try again</button>
+      </section>
+
+      <section class="directory-bottom reveal">
+        <h2>Looking for something else?</h2>
+        <p>Try a different keyword, clear the filters, or head back to the homepage.</p>
+        <div class="directory-bottom-actions">
+          <a class="directory-button" href="/">Back to homepage <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </section>
   </main>
 
   <div id="site-footer"></div>
 
-  <!-- HOMEPAGE INTERACTIONS -->
+  <style>
+    .visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+    .directory-loading { padding: 0; text-align: left; background: none; border: 0; border-radius: 0; }
+    .directory-tool-card[hidden], .tool-category[hidden], .category-filter[hidden] { display: none !important; }
+    #loadError { display: none; }
+    #loadError.is-visible { display: block; }
+  </style>
+
   <script>
-    (() => {
-      "use strict";
+  (() => {
+    "use strict";
 
-      /* -------------------------------------
-         Scroll reveal animation
-      ------------------------------------- */
+    const DATA_URL = "/assets/data/tools.json";
+    const page = document.getElementById("toolsPage");
+    const categoryFilters = document.getElementById("categoryFilters");
+    const categoriesRoot = document.getElementById("toolCategories");
+    const sortSelect = document.getElementById("sortTools");
+    const viewCount = document.getElementById("viewCount");
+    const emptyState = document.getElementById("emptyState");
+    const loading = document.getElementById("directoryLoading");
+    const loadError = document.getElementById("loadError");
+    const loadErrorMessage = document.getElementById("loadErrorMessage");
+    const totalToolsStat = document.getElementById("totalToolsStat");
+    const totalCategoriesStat = document.getElementById("totalCategoriesStat");
+    const resetButton = document.getElementById("resetFilters");
+    const retryButton = document.getElementById("retryLoad");
+    const directoryTitle = document.getElementById("directoryTitle");
 
-      const revealElements = document.querySelectorAll(".reveal");
-      const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
+    let tools = [];
+    let categories = [];
+    let activeCategory = "all";
+    let originalTitle = "Explore all tools";
 
-      if (reduceMotion || !("IntersectionObserver" in window)) {
-        revealElements.forEach((element) => {
-          element.classList.add("is-revealed");
-        });
-      } else {
-        document.documentElement.classList.add("js-reveal");
+    const categoryMeta = {
+      calculators: { icon: "∑", description: "Calculate numbers, percentages, dates, and financial estimates." },
+      "time-tools": { icon: "◴", description: "Keep track of time, schedules, countdowns, and focused sessions." },
+      converters: { icon: "⇄", description: "Convert common units, measurements, colours, and timestamps." },
+      "text-tools": { icon: "Aa", description: "Count, clean, rearrange, and transform text with simple utilities." },
+      "developer-tools": { icon: "{ }", description: "Useful utilities for encoding, data formatting, and development tasks." },
+      "everyday-utilities": { icon: "✦", description: "Handy tools for everyday tasks and quick decisions." }
+    };
 
-        const revealObserver = new IntersectionObserver(
-          (entries, observer) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-revealed");
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          {
-            threshold: 0.12,
-            rootMargin: "0px 0px -35px 0px"
+    const iconFallbacks = {
+      "Basic Calculator": "±", "Scientific Calculator": "ƒ", "Percentage Calculator": "%",
+      "Age Calculator": "◷", "BMI Calculator": "⌁", "Word Counter": "W",
+      "UUID Generator": "#", "JSON Formatter": "{ }", "Alarm Clock": "◉",
+      "Calendar": "▦", "Stopwatch": "◉", "World Clock": "◎"
+    };
+
+    const normalize = value => String(value ?? "")
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .trim();
+
+    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, character => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[character]);
+
+    function categoryId(category) {
+      return typeof category === "string" ? category : category?.id;
+    }
+
+    function categoryName(category) {
+      return typeof category === "string"
+        ? category.replace(/-/g, " ").replace(/\\b\\w/g, character => character.toUpperCase())
+        : category?.name || category?.title || category?.label || category?.id || "Other tools";
+    }
+
+    function toolCategoryId(tool) {
+      return typeof tool.category === "string" ? tool.category : tool.category?.id;
+    }
+
+    function toolIcon(tool) {
+      return tool.icon || iconFallbacks[tool.name] || "•";
+    }
+
+    function toolDescription(tool) {
+      return tool.description || "Open this free online tool from MohakTools.";
+    }
+
+    function toolKeywords(tool) {
+      return Array.isArray(tool.keywords) ? tool.keywords.join(" ") : (tool.keywords || "");
+    }
+
+    function allSearchText(tool) {
+      const category = categories.find(item => categoryId(item) === toolCategoryId(tool));
+      return normalize([
+        tool.name, tool.description, toolKeywords(tool), toolCategoryId(tool),
+        categoryName(category), tool.url, tool.id
+      ].join(" "));
+    }
+
+    function normalizeData(data) {
+      const rawCategories = Array.isArray(data) ? [] : (data.categories || []);
+      const rawTools = Array.isArray(data) ? data : (data.tools || []);
+      const cleanedTools = rawTools.filter(tool =>
+        tool && typeof tool.name === "string" &&
+        typeof tool.url === "string" && tool.url.trim()
+      );
+      const categoryMap = new Map();
+
+      rawCategories.forEach(category => {
+        if (category && categoryId(category)) categoryMap.set(categoryId(category), category);
+      });
+
+      cleanedTools.forEach(tool => {
+        const id = toolCategoryId(tool);
+        if (id && !categoryMap.has(id)) {
+          categoryMap.set(id, { id, name: id.replace(/-/g, " ").replace(/\\b\\w/g, c => c.toUpperCase()) });
+        }
+      });
+
+      return {
+        tools: cleanedTools,
+        categories: Array.from(categoryMap.values())
+      };
+    }
+
+    function renderFilters() {
+      categoryFilters.replaceChildren();
+      const allButton = document.createElement("button");
+      allButton.className = "category-filter";
+      allButton.type = "button";
+      allButton.dataset.category = "all";
+      allButton.setAttribute("aria-pressed", "true");
+      allButton.innerHTML = `All tools <span class="filter-count">${tools.length}</span>`;
+      categoryFilters.appendChild(allButton);
+
+      categories.forEach(category => {
+        const id = categoryId(category);
+        const count = tools.filter(tool => toolCategoryId(tool) === id).length;
+        const button = document.createElement("button");
+        button.className = "category-filter";
+        button.type = "button";
+        button.dataset.category = id;
+        button.setAttribute("aria-pressed", "false");
+        button.innerHTML = `${escapeHTML(categoryName(category))} <span class="filter-count">${count}</span>`;
+        categoryFilters.appendChild(button);
+      });
+    }
+
+    function renderCategories() {
+      categoriesRoot.replaceChildren();
+      categories.forEach(category => {
+        const id = categoryId(category);
+        const name = categoryName(category);
+        const meta = categoryMeta[id] || { icon: "✦", description: `Explore ${name.toLowerCase()} and related online utilities.` };
+        const section = document.createElement("section");
+        section.className = "tool-category";
+       section.id = id;
+        section.dataset.section = id;
+
+        const heading = document.createElement("div");
+        heading.className = "category-heading";
+        heading.innerHTML = `
+          <div class="category-heading-icon" aria-hidden="true">${escapeHTML(meta.icon)}</div>
+          <div class="category-heading-copy">
+            <h3>${escapeHTML(name)}${id === "match-cut" ? ' <span class="category-new-badge">New</span>' : ""}</h3>
+            <p>${escapeHTML(category.description || meta.description)}</p>
+          </div>
+          <span class="category-heading-count">${tools.filter(tool => toolCategoryId(tool) === id).length}</span>`;
+
+        const grid = document.createElement("div");
+        grid.className = "tool-grid";
+
+        tools.filter(tool => toolCategoryId(tool) === id).forEach(tool => {
+          const card = document.createElement("a");
+          card.className = "directory-tool-card";
+          card.href = tool.url;
+          if (tool.external) {
+            card.target = "_blank";
+            card.rel = "noopener noreferrer";
+            card.setAttribute("aria-label", `${tool.name} (opens external website in a new tab)`);
           }
-        );
+          card.dataset.id = tool.id || "";
+          card.dataset.name = tool.name;
+          card.dataset.description = toolDescription(tool);
+          card.dataset.keywords = toolKeywords(tool);
+          card.dataset.category = id;
+          card.dataset.icon = toolIcon(tool);
+          card.dataset.search = allSearchText(tool);
 
-        revealElements.forEach((element) => {
-          revealObserver.observe(element);
+          const badges = [
+            tool.featured ? '<span class="directory-card-badge">Popular</span>' : "",
+            tool.external
+              ? '<span class="directory-card-badge directory-card-badge-external">External <span aria-hidden="true">↗</span></span>'
+              : ""
+          ].filter(Boolean).join("");
+
+          const previewKinds = {
+            "handwriting-video-maker":"handwriting", "polaroid-photo-drop":"polaroid", "split-flap-text-reveal":"splitflap", "stamp-reveal-video":"stamp", "sticky-note-board":"sticky", "magnifier-search-reveal":"magnifier",
+            "typewriter-text-video-maker":"typewriter", "newspaper-headline-reveal":"newspaper", "film-countdown-intro-maker":"countdown", "glitch-text-reveal":"glitch", "neon-sign-text-reveal":"neon", "cursor-typing-screen-video-maker":"terminal", "spotlight-text-reveal":"spotlight", "digital-clock-flip-video-maker":"clock",
+            "comic-burst-text-reveal":"comic", "kinetic-typography-maker":"kinetic", "confetti-celebration-reveal":"confetti", "smoke-text-reveal":"smoke", "paper-tear-reveal":"tear", "water-ripple-text-reveal":"ripple", "light-sweep-logo-reveal":"lightsweep", "zoom-blur-title-reveal":"zoom", "retro-vhs-title-reveal":"vhs", "fireworks-message-reveal":"fireworks", "ink-spread-text-reveal":"ink", "typewriter-cursor-story-maker":"story"
+          };
+          const cardPreview = id === "match-cut"
+            ? `<div class="matchcut-card-preview" aria-hidden="true"><canvas width="640" height="360" data-matchcut-preview="${escapeHTML(tool.id)}"></canvas></div>`
+            : "";
+
+          card.innerHTML = `
+            <div class="directory-card-top">
+              <span class="directory-tool-icon" aria-hidden="true">${escapeHTML(toolIcon(tool))}</span>
+              <span class="directory-card-badges">${badges}</span>
+            </div>
+            ${cardPreview}
+            <h4>${escapeHTML(tool.name)}</h4>
+            <p>${escapeHTML(toolDescription(tool))}</p>`;
+
+          grid.appendChild(card);
         });
+
+        if (id === "match-cut") section.append(heading, grid);
+        else section.append(heading, grid);
+        categoriesRoot.appendChild(section);
+      });
+    }
+
+    function startMatchCutPreviews() {
+      const canvases = [...categoriesRoot.querySelectorAll("canvas[data-matchcut-preview]")];
+      const scenes = {
+        "handwriting-video-maker":"handwriting","polaroid-photo-drop":"polaroid","split-flap-text-reveal":"flap","stamp-reveal-video":"stamp","sticky-note-board":"sticky","magnifier-search-reveal":"magnifier",
+        "typewriter-text-video-maker":"typewriter","newspaper-headline-reveal":"newspaper","film-countdown-intro-maker":"countdown","glitch-text-reveal":"glitch","neon-sign-text-reveal":"neon","cursor-typing-screen-video-maker":"terminal","spotlight-text-reveal":"spotlight","digital-clock-flip-video-maker":"clock",
+        "comic-burst-text-reveal":"comic","kinetic-typography-maker":"kinetic","confetti-celebration-reveal":"confetti","smoke-text-reveal":"smoke","paper-tear-reveal":"tear","water-ripple-text-reveal":"ripple","light-sweep-logo-reveal":"lightsweep","zoom-blur-title-reveal":"zoom","retro-vhs-title-reveal":"vhs","fireworks-message-reveal":"fireworks","ink-spread-text-reveal":"ink","typewriter-cursor-story-maker":"story"
+      };
+      const ink="#282a25",paper="#e8e2d5",accent="#a85e4b";
+      function draw(cv, time) {
+        const c=cv.getContext("2d"),w=cv.width,h=cv.height,t=(time%4000)/4000,s=scenes[cv.dataset.matchcutPreview]||"editorial";
+        c.clearRect(0,0,w,h);c.fillStyle=(s==="neon"||s==="glitch"||s==="terminal"||s==="vhs"||s==="clock"||s==="spotlight"||s==="smoke"||s==="lightsweep")?"#20231f":paper;c.fillRect(0,0,w,h);
+        const text=(value,x=w/2,y=h/2,size=42,color=ink,font="Georgia,serif")=>{c.fillStyle=color;c.textAlign="center";c.textBaseline="middle";c.font=`700 ${size}px ${font}`;c.fillText(value,x,y)};
+        if(s==="handwriting") { c.strokeStyle="#9ca693";c.lineWidth=1;for(let y=65;y<h;y+=38){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}c.strokeStyle="#33483e";c.lineWidth=6;c.lineCap="round";c.beginPath();for(let i=0;i<80;i++){let x=100+i*5, y=185+Math.sin(i*.18)*22+Math.sin(i*.055)*8;if(i/80<t){if(i===0)c.moveTo(x,y);else c.lineTo(x,y)}}c.stroke();c.fillStyle="#33483e";c.beginPath();c.arc(100+Math.min(79,t*80)*5,185+Math.sin(Math.min(79,t*80)*.18)*22,7,0,7);c.fill(); }
+        else if(s==="polaroid") {c.fillStyle="#7d8b7e";c.fillRect(0,0,w,h);c.fillStyle="#a4ad9c";c.fillRect(0,h*.55,w,h*.45);c.fillStyle="#d7bb94";c.beginPath();c.arc(w*.75,h*.25,48,0,7);c.fill();c.save();let y=-130+t*(h+190);c.translate(w*.5,y);c.rotate(-.07);c.fillStyle="#f7f5ed";c.fillRect(-85,-105,170,210);c.fillStyle="#79877a";c.fillRect(-72,-92,144,145);c.fillStyle="#d9c5a4";c.beginPath();c.arc(20,-55,20,0,7);c.fill();c.restore(); }
+        else if(s==="stamp") {c.fillStyle="#ddd5c5";c.fillRect(50,45,w-100,h-90);for(let i=0;i<5;i++){c.fillStyle="#b5ad9e";c.fillRect(90,95+i*38,w-180,4)}let drop=Math.sin(t*Math.PI*2)*4, y= h*.45-75+Math.abs(Math.sin(t*Math.PI*2))*58;c.fillStyle="#9c5649";c.save();c.translate(w/2,y+drop);c.rotate(-.12);c.fillRect(-100,-39,200,78);text("APPROVED",0,0,27,"#f4eee3","system-ui");c.restore(); }
+        else if(s==="flap") {c.fillStyle="#28302c";c.fillRect(0,0,w,h);const word="REVEAL";[...word].forEach((ch,i)=>{let x=w/2-160+i*54;c.fillStyle="#e7e2d6";c.fillRect(x,115,48,130);c.fillStyle="#252824";c.fillRect(x,178,48,2);c.save();c.beginPath();c.rect(x,115,48,63);c.clip();text(t>(i/word.length)*.8?ch:"·",x+24,147,48,"#242722","ui-monospace");c.restore();c.fillStyle="#aaa596";c.fillRect(x,244,48,3)}); }
+        else if(s==="sticky") {c.fillStyle="#e5dcb9";c.fillRect(0,0,w,h);[[-1,0],[1,1],[0,2]].forEach(([_,i])=>{let x=w*.18+i*90,y=55+i*33; c.save();c.translate(x,y+(i===2?Math.sin(t*6)*9:0));c.rotate((i-1)*.04);c.fillStyle=i===1?"#d5c79d":"#eee4c1";c.fillRect(0,0,155,120);c.fillStyle="#6c695c";c.fillRect(17,38,115,3);c.fillRect(17,52,86,3);text(i===1?"IDEA":"NOTE",77,22,14,"#5d6154","system-ui");c.restore()}) }
+        else if(s==="magnifier") {c.fillStyle="#d2ccbd";c.fillRect(0,0,w,h);for(let i=0;i<5;i++){c.fillStyle="#85857b";c.fillRect(55,72+i*45,250-i%2*50,3)}let x=150+Math.sin(t*6)*115,y=180+Math.cos(t*5)*38;c.save();c.beginPath();c.arc(x,y,54,0,7);c.fillStyle="#f7f4eb";c.fill();c.clip();c.scale(1.6,1.6);text("SEARCH",x/1.6,y/1.6,27,"#252720");c.restore();c.strokeStyle="#343731";c.lineWidth=8;c.beginPath();c.arc(x,y,54,0,7);c.stroke();c.lineWidth=13;c.beginPath();c.moveTo(x+40,y+40);c.lineTo(x+92,y+92);c.stroke(); }
+        else if(s==="newspaper") {c.fillStyle="#d6cfbe";c.fillRect(0,0,w,h);for(let i=0;i<8;i++){c.fillStyle="#999487";c.fillRect(28+i%4*145,45+Math.floor(i/4)*135,118,4);for(let j=0;j<4;j++)c.fillRect(28+i%4*145,56+j*12+Math.floor(i/4)*135,105-(j%2)*20,2)}c.fillStyle="#f6f2e8";c.fillRect(114,125,412,95);text("BREAKING",w/2,h/2,48);c.fillStyle="#9d6251";c.fillRect(140,218,360,4); }
+        else if(s==="countdown") {c.fillStyle="#292b27";c.fillRect(0,0,w,h);c.strokeStyle="#ddd7c9";c.lineWidth=3;c.beginPath();c.arc(w/2,h/2,100,0,7);c.stroke();c.beginPath();c.moveTo(w/2,h/2-100);c.lineTo(w/2,h/2+100);c.moveTo(w/2-100,h/2);c.lineTo(w/2+100,h/2);c.stroke();text(String(3-Math.floor(t*3)%3),w/2,h/2,100,"#eee9de"); }
+        else if(s==="glitch"||s==="vhs") {c.fillStyle="#252824";c.fillRect(0,0,w,h);for(let y=0;y<h;y+=5){c.fillStyle="rgba(220,220,200,.10)";c.fillRect(0,y, w,2)}text("SIGNAL",w/2-5,h/2,52,"#a56d61");text("SIGNAL",w/2+5,h/2,52,"#6f9690");text("SIGNAL",w/2,h/2,52,"#e8e4d9");for(let i=0;i<5;i++){c.fillStyle="#e9e5dc";c.fillRect((i*137+time*.04)%w,(i*61+time*.03)%h,w*.2,2)} }
+        else if(s==="neon") {c.fillStyle="#20231f";c.fillRect(0,0,w,h);c.strokeStyle="#b88857";c.lineWidth=3;c.strokeRect(w*.12,h*.2,w*.76,h*.6);c.shadowColor="#d2aa70";c.shadowBlur=16+Math.sin(t*8)*10;text("OPEN",w/2,h/2,58,"#e5cb98");c.shadowBlur=0; }
+        else if(s==="terminal") {c.fillStyle="#111713";c.fillRect(0,0,w,h);const lines=["> build your story","> render --local","> export ready"];lines.forEach((l,i)=>text(l,140,90+i*52,20,"#b3c2a6","ui-monospace"));c.fillStyle="#bdc9aa";if(Math.sin(t*15)>0)c.fillRect(141+Math.min(1,t)*190,232,12,24); }
+        else if(s==="spotlight") {c.fillStyle="#1d201c";c.fillRect(0,0,w,h);let x=w*(.2+t*.6);let g=c.createRadialGradient(x,h/2,4,x,h/2,145);g.addColorStop(0,"#f0ebdf");g.addColorStop(1,"#1d201c");c.fillStyle=g;c.fillRect(0,0,w,h);text("REVEAL",w/2,h/2,45,"#292b26"); }
+        else if(s==="clock") {c.fillStyle="#242824";c.fillRect(0,0,w,h);text(`08:${String(42+Math.floor(t*18)%18).padStart(2,"0")}`,w/2,h/2,62,"#e4dfd3","ui-monospace");c.fillStyle="#74796f";c.fillRect(w*.24,h/2+40,w*.52,2); }
+        else if(s==="comic") {c.fillStyle="#e2d9c6";c.fillRect(0,0,w,h);let scale=.8+Math.sin(t*7)*.12;c.save();c.translate(w/2,h/2);c.scale(scale,scale);c.fillStyle="#a95846";c.beginPath();for(let i=0;i<24;i++){let a=i*Math.PI/12,r=i%2?75:142;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath();c.fill();text("POW!",0,0,48,"#f7f0e2");c.restore(); }
+        else if(s==="kinetic"||s==="zoom"||s==="typewriter"||s==="story") {text(s==="story"?"Once upon…":s==="typewriter"?"TYPE THIS":s==="zoom"?"FOCUS":"MOVE",w/2,h/2,42,ink);if(s==="typewriter"){c.fillStyle=ink;c.fillRect(w*.27,h*.65,w*.46*t,3)} }
+        else if(s==="confetti"||s==="fireworks") {c.fillStyle="#e7e1d5";c.fillRect(0,0,w,h);for(let i=0;i<24;i++){let a=i*Math.PI/12,r=((t*180+i*17)%145);c.fillStyle=["#a85e4b","#75816c","#c49c5f"][i%3];c.fillRect(w/2+Math.cos(a)*r,h/2+Math.sin(a)*r,5,7)}text(s==="fireworks"?"CELEBRATE":"HURRAY",w/2,h/2,32); }
+        else if(s==="smoke"||s==="ink") {c.fillStyle="#292b27";c.fillRect(0,0,w,h);for(let i=0;i<12;i++){let x=w/2+Math.sin(i*2+t*5)*60,y=h/2+Math.cos(i*3+t*4)*45,r=18+(i%4)*8;c.fillStyle=`rgba(185,180,163,${.08+(i%3)*.05})`;c.beginPath();c.arc(x,y,r,0,7);c.fill()}text(s==="ink"?"INK":"SMOKE",w/2,h/2,39,"#e2ded2"); }
+        else if(s==="tear") {c.fillStyle="#858b7e";c.fillRect(0,0,w,h);let x=w*(.18+t*.62);c.fillStyle=paper;c.beginPath();c.moveTo(0,0);c.lineTo(x,0);for(let y=0;y<=h;y+=18)c.lineTo(x+Math.sin(y*.17+t*8)*8,y);c.lineTo(0,h);c.fill();text("UNFOLD",w*.68,h/2,31,"#f1ece0"); }
+        else if(s==="ripple") {c.fillStyle="#d2d5cc";c.fillRect(0,0,w,h);c.strokeStyle="#76867b";for(let i=0;i<6;i++){c.globalAlpha=.72-i*.09;c.lineWidth=2;c.beginPath();c.ellipse(w/2,h/2,30+i*28+(t*80)%18,17+i*16+(t*40)%12,0,0,7);c.stroke()}c.globalAlpha=1;text("RIPPLE",w/2,h/2,29); }
+        else if(s==="lightsweep") {c.fillStyle="#20231f";c.fillRect(0,0,w,h);text("MOHAK",w/2,h/2,57,"#e6e2d8");let x=-100+t*(w+200);let g=c.createLinearGradient(x-50,0,x+50,0);g.addColorStop(0,"transparent");g.addColorStop(.5,"rgba(255,248,224,.9)");g.addColorStop(1,"transparent");c.save();c.globalCompositeOperation="screen";c.fillStyle=g;c.fillRect(0,0,w,h);c.restore(); }
+        else {text("MATCH CUT",w/2,h/2,38)}
       }
+      if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){canvases.forEach(cv=>draw(cv,1800));return}
+      const visible=new Set();let frame=0,lastFrame=0;
+      function animate(now){if(document.hidden){frame=0;return}if(now-lastFrame>=33){visible.forEach(cv=>draw(cv,now));lastFrame=now}frame=visible.size?requestAnimationFrame(animate):0}
+      function start(){if(visible.size&&!frame&&!document.hidden)frame=requestAnimationFrame(animate)}
+      if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>entry.isIntersecting?visible.add(entry.target):visible.delete(entry.target));start()},{rootMargin:"140px 0px"});canvases.forEach(cv=>observer.observe(cv))}else canvases.forEach(cv=>visible.add(cv));
+      document.addEventListener("visibilitychange",()=>{if(document.hidden&&frame){cancelAnimationFrame(frame);frame=0}else start()});start();
+    }
 
-      /* -------------------------------------
-         Homepage tool search
-      ------------------------------------- */
+    function syncCategoryFromHash() {
+      if (!window.location.hash) return;
+      let requestedId;
+      try {
+        requestedId = decodeURIComponent(window.location.hash.slice(1));
+      } catch (_) {
+        return;
+      }
+      const category = categories.find(item => categoryId(item) === requestedId);
+      if (!category) return;
 
-      const searchForm = document.getElementById("homeSearchForm");
-      const searchInput = document.getElementById("homeToolSearch");
-      const resultsPanel = document.getElementById("homeSearchResults");
-      const resultsList = document.getElementById("searchResultsList");
-      const resultsHeading = document.getElementById("searchResultsHeading");
-
-      let tools = [];
-      function hydrateHomepageSearch() {
-        const registry = window.MohakToolsRegistry;
-        if (!registry) return;
-        registry.ready.then(() => {
-          tools = registry.getAll();
-          if (searchInput.value.trim()) renderResults(searchInput.value);
+      activeCategory = requestedId;
+      directoryTitle.textContent = categoryName(category);
+      applyFilters();
+      requestAnimationFrame(() => {
+        document.getElementById(requestedId)?.scrollIntoView({
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "start"
         });
+      });
+    }
+
+    function getCards() {
+      return Array.from(categoriesRoot.querySelectorAll(".directory-tool-card"));
+    }
+
+    function getFilteredCards() {
+      return getCards().filter(
+        card => activeCategory === "all" || card.dataset.category === activeCategory
+      );
+    }
+
+    function applyFilters() {
+      const allCards = getCards();
+      const filtered = getFilteredCards();
+      const sorted = [...filtered];
+      if (sortSelect.value === "az") sorted.sort((a, b) => a.dataset.name.localeCompare(b.dataset.name));
+      if (sortSelect.value === "za") sorted.sort((a, b) => b.dataset.name.localeCompare(a.dataset.name));
+
+      const visibleSet = new Set(sorted);
+      categoriesRoot.querySelectorAll(".tool-category").forEach(section => {
+        const sectionCards = Array.from(section.querySelectorAll(".directory-tool-card"));
+        const visibleCards = sorted.filter(card => card.closest(".tool-category") === section);
+        section.hidden = visibleCards.length === 0;
+        const grid = section.querySelector(".tool-grid");
+        visibleCards.forEach(card => grid.appendChild(card));
+        sectionCards.forEach(card => card.hidden = !visibleSet.has(card));
+        const count = section.querySelector(".category-heading-count");
+        if (count) count.textContent = String(visibleCards.length);
+      });
+
+      viewCount.textContent = `${sorted.length} tool${sorted.length === 1 ? "" : "s"}`;
+      emptyState.style.display = sorted.length === 0 ? "block" : "none";
+
+      categoryFilters.querySelectorAll(".category-filter").forEach(button => {
+        const id = button.dataset.category;
+        const count = id === "all"
+          ? tools.length
+          : tools.filter(tool => toolCategoryId(tool) === id).length;
+        const countElement = button.querySelector(".filter-count");
+        if (countElement) countElement.textContent = String(count);
+        button.setAttribute("aria-pressed", String(id === activeCategory));
+      });
+    }
+
+    function resetDirectory() {
+      activeCategory = "all";
+      sortSelect.value = "default";
+      directoryTitle.textContent = originalTitle;
+      applyFilters();
+    }
+
+    async function loadDirectory() {
+      loadError.classList.remove("is-visible");
+      emptyState.style.display = "none";
+      loading.hidden = false;
+
+      try {
+        const response = await fetch(DATA_URL, { cache: "no-cache" });
+        if (!response.ok) throw new Error(`HTTP ${response.status} while loading ${DATA_URL}`);
+        const data = await response.json();
+        const normalized = normalizeData(data);
+
+        if (!normalized.tools.length) throw new Error("No valid tools were found in tools.json.");
+        tools = normalized.tools;
+        categories = normalized.categories;
+
+        totalToolsStat.textContent = String(tools.length);
+        totalCategoriesStat.textContent = String(categories.length);
+        renderFilters();
+        renderCategories();
+        startMatchCutPreviews();
+        loading.remove();
+        applyFilters();
+        syncCategoryFromHash();
+      } catch (error) {
+        loading.hidden = true;
+        loadErrorMessage.textContent = `Unable to load ${DATA_URL}. ${error.message || "Check the JSON file and server path."}`;
+        loadError.classList.add("is-visible");
+        viewCount.textContent = "Directory unavailable";
+        console.error("MohakTools directory load failed:", error);
       }
-      document.addEventListener("mohaktools:registry-ready", hydrateHomepageSearch, { once: true });
-      hydrateHomepageSearch();
+    }
 
-      function renderResults(query) {
-        const normalizedQuery = query.trim().toLowerCase();
+    
+    categoryFilters.addEventListener("click", event => {
+      const button = event.target.closest(".category-filter");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      const selectedName = activeCategory === "all"
+        ? originalTitle
+        : categoryName(categories.find(category => categoryId(category) === activeCategory));
+      directoryTitle.textContent = selectedName;
+      applyFilters();
+    });
 
-        resultsList.replaceChildren();
+    window.addEventListener("hashchange", syncCategoryFromHash);
 
-        if (!normalizedQuery) {
-          resultsHeading.textContent = "Enter a name or keyword to search";
-          resultsList.innerHTML =
-            '<p class="search-no-results">Try searching for calculator, word counter, JSON, time, or converter.</p>';
-          resultsPanel.classList.add("is-visible");
-          return;
-        }
+    sortSelect.addEventListener("change", applyFilters);
+    resetButton.addEventListener("click", resetDirectory);
+    retryButton.addEventListener("click", loadDirectory);
 
-        const registry = window.MohakToolsRegistry;
-        const matches = registry && registry.isReady()
-          ? registry.search(normalizedQuery).slice(0, 8)
-          : tools.filter((tool) => {
-              const searchableText = [
-                tool.name,
-                tool.description,
-                Array.isArray(tool.keywords) ? tool.keywords.join(" ") : tool.keywords
-              ].join(" ").toLowerCase();
-              return searchableText.includes(normalizedQuery);
-            }).slice(0, 8);
+    const revealElements = page.querySelectorAll(".reveal");
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      revealElements.forEach(element => element.classList.add("is-revealed"));
+    } else {
+      page.classList.add("js-reveal");
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -25px 0px" });
+      revealElements.forEach(element => observer.observe(element));
+    }
 
-        resultsHeading.textContent = matches.length
-          ? `Found ${matches.length}${matches.length === 8 ? "+" : ""} matching tool${matches.length === 1 ? "" : "s"}`
-          : "No matching tools found";
-
-        if (matches.length === 0) {
-          const message = document.createElement("p");
-          message.className = "search-no-results";
-          message.textContent = "Try another keyword or browse the complete tools directory.";
-          resultsList.appendChild(message);
-        } else {
-          matches.forEach((tool) => {
-            const link = document.createElement("a");
-            link.className = "search-result-link";
-            link.href = tool.url;
-
-            const title = document.createElement("strong");
-            title.textContent = tool.name;
-
-            const description = document.createElement("span");
-            description.textContent = tool.description;
-
-            link.append(title, description);
-            resultsList.appendChild(link);
-          });
-        }
-
-        resultsPanel.classList.add("is-visible");
-      }
-
-      searchForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        renderResults(searchInput.value);
-      });
-
-      searchInput.addEventListener("input", () => {
-        if (searchInput.value.trim()) {
-          renderResults(searchInput.value);
-        } else {
-          resultsPanel.classList.remove("is-visible");
-          resultsList.replaceChildren();
-        }
-      });
-
-      document.addEventListener("click", (event) => {
-        if (
-          !searchForm.contains(event.target) &&
-          !resultsPanel.contains(event.target)
-        ) {
-          resultsPanel.classList.remove("is-visible");
-        }
-      });
-
-      searchInput.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-          resultsPanel.classList.remove("is-visible");
-          searchInput.blur();
-        }
-      });
-    })();
+    loadDirectory();
+  })();
   </script>
-
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NBDP34BM');</script>
-<!-- End Google Tag Manager -->
-  
 </body>
 </html>
