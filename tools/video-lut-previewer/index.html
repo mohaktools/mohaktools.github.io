@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="3998a0d3-18fd-4b06-855d-4cd0f15ebed7"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <title>Video LUT Previewer | MohakTools</title>
+  <meta name="description" content="Preview .cube 3D LUTs and cinematic color-grade presets on videos or photos in your browser. Compare before and after with a split slider and download a graded PNG frame.">
+  <meta name="keywords" content="video LUT previewer, cube LUT viewer, 3D LUT preview online, color grading preview, before after LUT comparison">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://mohaktools.com/tools/video-lut-previewer/">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261116" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116">
+  <link rel="shortcut icon" href="/favicon.ico?v=20261116">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261116">
+  <meta name="apple-mobile-web-app-title" content="MohakTools">
+  <link rel="manifest" href="/site.webmanifest?v=20261116">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MohakTools">
+  <meta property="og:title" content="Video LUT Previewer | MohakTools">
+  <meta property="og:description" content="Load a video or photo, apply built-in looks or a custom .cube 3D LUT, compare before/after, and export a graded frame locally.">
+  <meta property="og:url" content="https://mohaktools.com/tools/video-lut-previewer/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Video LUT Previewer | MohakTools">
+  <meta name="twitter:description" content="Preview .cube LUTs and color-grade looks on videos or images right in your browser.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Video LUT Previewer","url":"https://mohaktools.com/tools/video-lut-previewer/","applicationCategory":"MultimediaApplication","operatingSystem":"Any modern browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <link rel="stylesheet" href="/assets/css/global.css">
+  <link rel="stylesheet" href="/assets/css/themes.css">
+  <link rel="stylesheet" href="/assets/css/tool-page.css">
+  <link rel="stylesheet" href="/assets/css/creator-tool-layout.css">
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/tools-registry.js" defer></script>
+  <script src="/assets/js/header.js" defer></script>
+  <script src="/assets/js/footer.js" defer></script>
+  <style>
+    .vlp {
+      width: min(1160px, calc(100% - 32px));
+      margin: auto;
+      padding: 24px 0 60px;
+      color: var(--color-text);
+    }
+    .vlp a { color: var(--color-primary); }
+    .vlp-nav { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 16px; }
+    .vlp h1 { font-size: clamp(27px, 4vw, 39px); margin: 0 0 8px; }
+    .vlp-intro { max-width: 750px; margin: 0 0 22px; color: var(--color-text-secondary); line-height: 1.65; }
+    .vlp-grid { display: grid; grid-template-columns: minmax(275px, .78fr) minmax(0, 1.22fr); gap: 16px; }
+    .vlp-card {
+      padding: 19px;
+      border: 1px solid var(--color-border);
+      border-radius: 15px;
+      background: var(--color-surface);
+      box-shadow: var(--color-card-shadow);
+    }
+    .vlp-card h2 { font-size: 17px; margin: 0 0 14px; }
+    .vlp-field { display: grid; gap: 6px; margin: 0 0 13px; font-size: 13px; font-weight: 650; }
+    .vlp-field-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .vlp-field-head output { color: var(--color-text-secondary); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .vlp-field input[type="file"],
+    .vlp-field select {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1px solid var(--color-input-border);
+      border-radius: 9px;
+      background: var(--color-input-bg);
+      color: var(--color-text);
+      font: inherit;
+    }
+    .vlp-field input[type="file"] { padding: 10px; border-style: dashed; }
+    .vlp-field input[type="range"] { width: 100%; accent-color: var(--color-primary); }
+    .vlp-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .vlp-btn {
+      min-height: 40px;
+      padding: 8px 14px;
+      border: 1px solid var(--color-border);
+      border-radius: 9px;
+      background: var(--color-surface-secondary);
+      color: var(--color-text);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .vlp-btn-primary {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-primary-text);
+    }
+    .vlp-btn-primary:hover {
+      background: var(--color-primary-hover);
+      border-color: var(--color-primary-hover);
+      color: var(--color-primary-hover-text);
+    }
+    .vlp-btn:disabled { opacity: .5; cursor: not-allowed; }
+    .vlp-preview {
+      display: grid;
+      place-items: center;
+      min-height: 340px;
+      padding: 12px;
+      background: var(--color-surface-secondary);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .vlp-preview canvas {
+      max-width: 100%;
+      max-height: 540px;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      background: #0f172a;
+    }
+    .vlp-transport {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vlp-transport input[type="range"] { flex: 1; min-width: 0; accent-color: var(--color-primary); }
+    .vlp-time {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .vlp-status { min-height: 19px; margin: 10px 0 0; color: var(--color-text-secondary); font-size: 12px; line-height: 1.5; }
+    .vlp-hint { font-size: 12px; font-weight: 400; color: var(--color-text-secondary); }
+    .vlp-lut-badge {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-primary);
+    }
+    @media (max-width: 740px) {
+      .vlp-grid { grid-template-columns: 1fr; }
+      .vlp-card { padding: 15px; }
+      .vlp-preview { min-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="vlp creator-tool-page">
+    <nav class="vlp-nav" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / Filters &amp; Effects / Video LUT Previewer</nav>
+    <h1>Video LUT Previewer</h1>
+    <p class="vlp-intro">Preview built-in cinematic looks or your own <code>.cube</code> 3D LUT file on any video or photo. Compare before and after with the split slider, dial in the intensity, and save a graded PNG frame — everything stays in your browser.</p>
+
+    <div class="creator-tool-layout">
+      <section class="creator-tool-workspace" aria-label="Tool controls and live preview">
+        <div class="vlp-grid">
+          <section class="vlp-card">
+            <h2>Media &amp; LUT controls</h2>
+
+            <label class="vlp-field">
+              <span>Video or photo file</span>
+              <input id="vlp-media" type="file" accept="video/*,image/*">
+              <span class="vlp-hint">MP4, WebM, MOV, PNG, JPEG, or WebP. Processed locally.</span>
+            </label>
+
+            <label class="vlp-field">
+              <span>Built-in look preset</span>
+              <select id="vlp-preset">
+                <option value="none">None (Original)</option>
+                <option value="teal-orange" selected>Teal &amp; Orange</option>
+                <option value="warm-film">Warm Film</option>
+                <option value="cool-slate">Cool Slate</option>
+                <option value="moody-matte">Moody Matte</option>
+                <option value="mono">Classic Monochrome</option>
+                <option value="vibrant">Vibrant Pop</option>
+                <option value="golden">Golden Hour</option>
+                <option value="custom" disabled>Custom .cube LUT</option>
+              </select>
+            </label>
+
+            <label class="vlp-field">
+              <span>Custom .cube 3D LUT (optional)</span>
+              <input id="vlp-cube" type="file" accept=".cube,text/plain">
+              <span id="vlp-lut-name" class="vlp-lut-badge">No custom .cube file loaded.</span>
+            </label>
+
+            <label class="vlp-field">
+              <span class="vlp-field-head">LUT intensity <output id="vlp-intensity-label">80%</output></span>
+              <input id="vlp-intensity" type="range" min="0" max="100" value="80">
+            </label>
+
+            <label class="vlp-field">
+              <span class="vlp-field-head">Before / After split <output id="vlp-split-label">50%</output></span>
+              <input id="vlp-split" type="range" min="0" max="100" value="50">
+            </label>
+
+            <div class="vlp-row">
+              <button id="vlp-snapshot" class="vlp-btn vlp-btn-primary" type="button" disabled>Download graded PNG</button>
+              <button id="vlp-reset" class="vlp-btn" type="button">Reset controls</button>
+            </div>
+            <p id="vlp-status" class="vlp-status" role="status" aria-live="polite">Choose a video or image to start previewing LUTs.</p>
+          </section>
+
+          <section class="vlp-card">
+            <h2>Live graded preview</h2>
+            <div class="vlp-preview">
+              <canvas id="vlp-canvas" width="960" height="540"></canvas>
+            </div>
+            <div id="vlp-transport" class="vlp-transport" hidden>
+              <button id="vlp-play" class="vlp-btn" type="button">Play</button>
+              <input id="vlp-seek" type="range" min="0" max="100" step="0.01" value="0" aria-label="Video timeline">
+              <span id="vlp-time" class="vlp-time">0:00 / 0:00</span>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <aside class="creator-tool-aside">
+        <section class="creator-tool-info-card">
+          <h2>About this tool</h2>
+          <p>Test color grades quickly without opening a full video editor. Apply built-in cinematic looks or load any standard <code>.cube</code> 3D LUT file, inspect the grade against your original footage using the split slider, and save a full graded frame as PNG.</p>
+          <h3>How to use it</h3>
+          <ol>
+            <li>Choose a local video or image file.</li>
+            <li>Select a built-in look preset or upload a <code>.cube</code> 3D LUT.</li>
+            <li>Adjust intensity and drag the Before / After split to compare.</li>
+            <li>Click Download graded PNG to save the current frame.</li>
+          </ol>
+        </section>
+
+        <section class="creator-tool-info-card">
+          <h2>Common questions</h2>
+          <details class="creator-tool-faq">
+            <summary>Which LUT files are supported?</summary>
+            <p>Standard Adobe <code>.cube</code> 3D LUT files (<code>LUT_3D_SIZE</code>) with optional <code>TITLE</code>, <code>DOMAIN_MIN</code>, and <code>DOMAIN_MAX</code> directives. Colors are interpolated with trilinear filtering.</p>
+          </details>
+          <details class="creator-tool-faq">
+            <summary>Are my videos or LUTs uploaded?</summary>
+            <p>No. Decoding, color mapping, and frame export run completely locally in your browser.</p>
+          </details>
+          <details class="creator-tool-faq">
+            <summary>What does the PNG snapshot export?</summary>
+            <p>The snapshot exports the full graded image at the current frame without the split comparison divider or labels.</p>
+          </details>
+          <details class="creator-tool-faq">
+            <summary>Why is preview capped in resolution?</summary>
+            <p>Large 4K frames are scaled down to a maximum of 1280 px wide for smooth real-time playback while adjusting LUT intensity and split position.</p>
+          </details>
+        </section>
+
+        <section class="creator-tool-info-card">
+          <h2>Suggested tools</h2>
+          <nav class="creator-tool-links" aria-label="Suggested tools">
+            <a href="/tools/duotone-photo-effect/">Duotone Photo Effect</a>
+            <a href="/tools/advanced-image-editor/">Advanced Image Editor</a>
+            <a href="/tools/video-to-image-extractor/">Video to Image Extractor</a>
+            <a href="/tools/video-cropper-trimmer/">Video Cropper &amp; Trimmer</a>
+          </nav>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/tools/video-lut-previewer/app.js" defer></script>
+</body>
+</html>

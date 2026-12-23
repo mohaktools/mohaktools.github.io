@@ -1,197 +1,119 @@
-/* =========================================
-   MohakTools — Global Theme System
-   File: assets/css/themes.css
-   ========================================= */
 
 :root {
   color-scheme: light;
 
-  /* Brand colors — aligned with site theme-color (#2563eb) */
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
+  /* Primary */
+  --color-primary: #171717;
+  --color-primary-hover: #404040;
   --color-primary-text: #ffffff;
   --color-primary-hover-text: #ffffff;
 
-  /* Light theme — clean neutral slate palette */
-  --color-bg: #f8fafc;
+  /* Backgrounds */
+  --color-bg: #f8f8f8;
   --color-surface: #ffffff;
-  --color-surface-secondary: #f1f5f9;
-  --color-text: #0f172a;
-  --color-text-secondary: #475569;
-  --color-border: #e2e8f0;
+  --color-surface-secondary: #f0f0f0;
 
-  /* Feedback colors */
+  /* Typography */
+  --color-text: #171717;
+  --color-text-secondary: #737373;
+  --color-border: #e5e5e5;
+
+  /* Status */
   --color-success: #15803d;
   --color-warning: #a16207;
-  --color-danger: #dc2626;
-  --color-info: #0369a1;
+  --color-danger: #b91c1c;
+  --color-info: #525252;
 
-  /* Components */
+  /* Inputs */
   --color-input-bg: #ffffff;
-  --color-input-border: #cbd5e1;
-  --color-card-shadow: rgb(15 23 42 / 7%);
-  --color-overlay: rgb(15 23 42 / 50%);
+  --color-input-border: #d4d4d4;
 
-  /* Shared appearance */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  /* Effects */
+  --color-card-shadow: rgb(0 0 0 / 6%);
+  --color-overlay: rgb(0 0 0 / 50%);
 }
 
-/* Explicit light mode */
+
+/* LIGHT THEME */
+
 html[data-theme="light"] {
   color-scheme: light;
 
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
+  --color-primary: #171717;
+  --color-primary-hover: #404040;
   --color-primary-text: #ffffff;
   --color-primary-hover-text: #ffffff;
 
-  --color-bg: #f8fafc;
+  --color-bg: #f8f8f8;
   --color-surface: #ffffff;
-  --color-surface-secondary: #f1f5f9;
-  --color-text: #0f172a;
-  --color-text-secondary: #475569;
-  --color-border: #e2e8f0;
+  --color-surface-secondary: #f0f0f0;
+
+  --color-text: #171717;
+  --color-text-secondary: #737373;
+  --color-border: #e5e5e5;
+
+  --color-success: #15803d;
+  --color-warning: #a16207;
+  --color-danger: #b91c1c;
+  --color-info: #525252;
 
   --color-input-bg: #ffffff;
-  --color-input-border: #cbd5e1;
-  --color-card-shadow: rgb(15 23 42 / 7%);
-  --color-overlay: rgb(15 23 42 / 50%);
+  --color-input-border: #d4d4d4;
+
+  --color-card-shadow: rgb(0 0 0 / 6%);
+  --color-overlay: rgb(0 0 0 / 50%);
 }
 
-/* Explicit dark mode */
+
+/* DARK THEME */
+
 html[data-theme="dark"] {
   color-scheme: dark;
 
-  /* Brand colors — accessible blue for dark surfaces */
-  --color-primary: #60a5fa;
-  --color-primary-hover: #93c5fd;
-  --color-primary-text: #0b1220;
-  --color-primary-hover-text: #0b1220;
+  /* Primary */
+  --color-primary: #e5e5e5;
+  --color-primary-hover: #ffffff;
+  --color-primary-text: #171717;
+  --color-primary-hover-text: #000000;
 
-  /* Dark theme — clean slate palette */
-  --color-bg: #0f172a;
-  --color-surface: #1e293b;
-  --color-surface-secondary: #273449;
-  --color-text: #f1f5f9;
-  --color-text-secondary: #94a3b8;
-  --color-border: #334155;
+  /* Backgrounds */
+  --color-bg: #0a0a0a;
+  --color-surface: #141414;
+  --color-surface-secondary: #1f1f1f;
 
-  /* Feedback colors */
+  /* Typography */
+  --color-text: #f5f5f5;
+  --color-text-secondary: #a3a3a3;
+  --color-border: #303030;
+
+  /* Status */
   --color-success: #4ade80;
   --color-warning: #facc15;
   --color-danger: #f87171;
-  --color-info: #38bdf8;
+  --color-info: #d4d4d4;
 
-  /* Components */
-  --color-input-bg: #162032;
-  --color-input-border: #3b4a62;
-  --color-card-shadow: rgb(0 0 0 / 28%);
-  --color-overlay: rgb(0 0 0 / 72%);
+  /* Inputs */
+  --color-input-bg: #191919;
+  --color-input-border: #383838;
+
+  /* Effects */
+  --color-card-shadow: rgb(0 0 0 / 40%);
+  --color-overlay: rgb(0 0 0 / 75%);
 }
 
-/* System preference: dark */
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]):not([data-theme="dark"]) {
-    color-scheme: dark;
 
-    /* Brand colors — accessible blue for dark surfaces */
-    --color-primary: #60a5fa;
-    --color-primary-hover: #93c5fd;
-    --color-primary-text: #0b1220;
-    --color-primary-hover-text: #0b1220;
+/* THEME FALLBACK */
 
-    /* Dark theme — clean slate palette */
-    --color-bg: #0f172a;
-    --color-surface: #1e293b;
-    --color-surface-secondary: #273449;
-    --color-text: #f1f5f9;
-    --color-text-secondary: #94a3b8;
-    --color-border: #334155;
-
-    /* Feedback colors */
-    --color-success: #4ade80;
-    --color-warning: #facc15;
-    --color-danger: #f87171;
-    --color-info: #38bdf8;
-
-    /* Components */
-    --color-input-bg: #162032;
-    --color-input-border: #3b4a62;
-    --color-card-shadow: rgb(0 0 0 / 28%);
-    --color-overlay: rgb(0 0 0 / 72%);
-  }
+html:not([data-theme="light"]):not([data-theme="dark"]) {
+  color-scheme: light;
 }
 
-/* Global accent customization */
+
+/* ACCENT — MONOCHROME */
+
 html[data-accent="blue"] {
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
+  --color-primary: #171717;
+  --color-primary-hover: #404040;
   --color-primary-text: #ffffff;
   --color-primary-hover-text: #ffffff;
-}
-
-html[data-accent="purple"] {
-  --color-primary: #7c3aed;
-  --color-primary-hover: #6d28d9;
-  --color-primary-text: #ffffff;
-  --color-primary-hover-text: #ffffff;
-}
-
-html[data-accent="green"] {
-  --color-primary: #059669;
-  --color-primary-hover: #047857;
-  --color-primary-text: #071c12;
-  --color-primary-hover-text: #ffffff;
-}
-
-html[data-accent="orange"] {
-  --color-primary: #ea580c;
-  --color-primary-hover: #c2410c;
-  --color-primary-text: #1c130f;
-  --color-primary-hover-text: #ffffff;
-}
-
-html[data-accent="pink"] {
-  --color-primary: #db2777;
-  --color-primary-hover: #be185d;
-  --color-primary-text: #ffffff;
-  --color-primary-hover-text: #ffffff;
-}
-
-/* Smooth theme transitions */
-html {
-  background-color: var(--color-bg);
-}
-
-body,
-header,
-footer,
-main,
-section,
-article,
-.card,
-.tool-card,
-input,
-textarea,
-select,
-button {
-  transition:
-    background-color 180ms ease,
-    color 180ms ease,
-    border-color 180ms ease;
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
 }
