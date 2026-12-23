@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="3998a0d3-18fd-4b06-855d-4cd0f15ebed7"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b6f83">
+<title>Free Custom List Maker - Save &amp; Reorder, No Sign In</title>
+<meta name="description" content="Make custom lists online: add, rename, reorder and tick off items. Saves in your browser, with optional cloud sync when you sign in.">
+<meta name="keywords" content="list maker, custom list, online checklist, packing list, grocery list">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mohaktools.com/tools/list-maker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Custom List Maker">
+<meta property="og:description" content="Create, reorder and save your own lists.">
+<meta property="og:url" content="https://mohaktools.com/tools/list-maker/">
+<link rel="stylesheet" href="/assets/css/global.css">
+<link rel="stylesheet" href="/assets/css/themes.css">
+<link rel="stylesheet" href="/assets/css/interactive-tools.css">
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/tools-registry.js" defer></script>
+<script src="/assets/js/header.js" defer></script>
+<script src="/assets/js/footer.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261116">
+<link rel="manifest" href="/site.webmanifest?v=20261116">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Custom List Maker">
+<meta name="twitter:description" content="Create, reorder and save your own lists.">
+<meta name="apple-mobile-web-app-title" content="MohakTools">
+<link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261116" sizes="96x96">
+<link rel="shortcut icon" href="/favicon.ico?v=20261116">
+<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the list maker free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can create and save lists without an account."}}, {"@type": "Question", "name": "Where are my lists saved?", "acceptedAnswer": {"@type": "Answer", "text": "In this browser by default. If you sign in from the header settings panel, they also sync to your account."}}, {"@type": "Question", "name": "Can I use it on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The layout adjusts to small screens, and you can drag the handle to reorder."}}, {"@type": "Question", "name": "How do I rename a list or item?", "acceptedAnswer": {"@type": "Answer", "text": "For a list, open the list menu and tap the pencil next to its name. For an item, tap its text and type."}}, {"@type": "Question", "name": "Can I recover a deleted list?", "acceptedAnswer": {"@type": "Answer", "text": "Undo delete restores the most recent deletion until you leave or reload the page."}}, {"@type": "Question", "name": "Can I back up my lists?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Export backup, in the options menu, downloads a JSON file, and Import backup adds those lists as new copies without overwriting your current ones."}}, {"@type": "Question", "name": "Can I add many items at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paste several lines into the new item box and each line becomes an item."}}]}</script>
+<style>
+.lm{--line:var(--color-border,#dadce0);--bg:var(--color-surface,#fff);--soft:var(--color-surface-secondary,#f1f3f4);--ink:var(--color-text,#202124);--muted:var(--color-text-secondary,#5f6368);--accent:var(--color-primary,#1a73e8);max-width:720px;margin:0 auto 24px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px}
+.lm *{box-sizing:border-box}.lm [hidden]{display:none!important}
+.lm button,.lm input{font:inherit;color:inherit}
+.lm button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;border-radius:8px;padding:8px;cursor:pointer}
+.lm button:hover{background:var(--soft)}.lm button:disabled{opacity:.4;cursor:default}
+.lm :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.lm svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar,.row,.add,.namer{display:flex;align-items:center;gap:8px}
+.bar>.wrap:first-child{margin-right:auto;min-width:0}
+.wrap{position:relative}
+#listBtn{font-size:1.25rem;font-weight:600;max-width:100%}#listBtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu{position:absolute;top:100%;left:0;z-index:20;width:max-content;min-width:220px;max-width:min(300px,80vw);max-height:60vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 8px 24px rgb(0 0 0/.18)}
+.menu.end{left:auto;right:0}
+.lm .menu button{width:100%;text-align:left;overflow-wrap:anywhere}
+.menu button[aria-current=true]{background:var(--soft);font-weight:600}
+.menu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.lm .danger{color:var(--color-danger,#d93025)}
+.lm input[type=text],.lm input[type=search]{width:100%;min-width:0;background:transparent;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.add,.namer,#search{margin-top:12px}
+.lm .primary{background:var(--accent);color:var(--color-primary-text,#fff);padding:10px 18px}.lm .primary:hover{background:var(--accent);filter:brightness(1.08)}
+.row{border-bottom:1px solid var(--line);padding:4px 0}
+.lm .row input[type=text]{border-color:transparent}
+.row input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.row.done input[type=text]{text-decoration:line-through;color:var(--muted)}
+.grip{cursor:grab;touch-action:none;color:var(--muted)}
+#empty,#sync{color:var(--muted);text-align:center}#sync{font-size:.8rem;margin:12px 0 0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:12px;width:max-content;max-width:92vw;background:#202124;color:#fff;border-radius:8px;padding:8px 8px 8px 16px}
+.lm #undo{color:#8ab4f8;font-weight:600}.lm #undo:hover{background:#3c4043}
+[data-tip]{position:relative}
+@media(hover:hover){[data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);right:0;z-index:40;background:#3c4043;color:#fff;font-size:.75rem;font-weight:400;white-space:nowrap;padding:4px 8px;border-radius:4px;pointer-events:none}.row .grip[data-tip]::after{right:auto;left:0}}
+.lm-about p,.lm-about li{line-height:1.75;color:var(--color-text-secondary)}
+.faq button{width:100%;display:flex;justify-content:space-between;gap:12px;background:none;border:0;border-top:1px solid var(--color-border);padding:14px 0;font:inherit;font-weight:600;color:var(--color-text);text-align:left;cursor:pointer}
+.faq button::after{content:"+";transition:transform .25s}
+.faq button[aria-expanded=true]::after{transform:rotate(45deg)}
+.faq .a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:.3s}
+.faq .a>p{overflow:hidden;margin:0;color:var(--color-text-secondary)}
+.faq button[aria-expanded=true]+.a{grid-template-rows:1fr;visibility:visible;padding-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.cards a{display:block;padding:20px;border:1px solid var(--color-border);border-radius:14px;background:var(--color-surface-secondary);color:var(--color-text);text-decoration:none}
+.cards a:hover,.cards a:focus-visible{border-color:var(--color-primary)}
+.cards span{display:block;margin-top:8px;color:var(--color-text-secondary);line-height:1.6}
+[data-reduced-motion="true"] .faq *,[data-reduced-motion="true"] .faq *::after{transition:none}
+@media(prefers-reduced-motion:reduce){.faq *,.faq *::after{transition:none}}
+@media print{#site-header,#site-footer,.interactive-breadcrumbs,.interactive-hero,.interactive-section,.lm button:not(#listBtn),.lm form,#search,#sync,#toast,#empty,.menu{display:none!important}}
+.entry{display:flex;gap:4px}
+.lm .menu .edit{width:auto;flex:none}
+#listMenu{overflow-x:hidden}
+#listMenu .edit::after{display:none}
+#more{width:min(300px,85vw);max-width:none;max-height:none;overflow:visible;grid-template-columns:1fr 1fr;column-gap:4px}
+#more:not([hidden]){display:grid}
+#more hr,#more .danger{grid-column:1/-1}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="interactive-page">
+<nav class="interactive-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/?category=time-tools">Time &amp; Productivity</a><span aria-hidden="true">/</span><span aria-current="page">List Maker</span></nav>
+<header class="interactive-hero"><h1>Custom List Maker</h1><p>Groceries, packing, movies to watch: make a list for anything and put it in your order.</p></header>
+
+<section class="lm" aria-label="List maker">
+<div class="bar">
+<div class="wrap"><button type="button" id="listBtn" aria-expanded="false" aria-controls="listMenu"><span id="title"></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu" id="listMenu" hidden><div id="names"></div><hr><button type="button" id="create">+ New list</button></div></div>
+<button type="button" id="find" data-tip="Search items" aria-label="Search items"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+<div class="wrap"><button type="button" id="moreBtn" data-tip="List options" aria-label="List options" aria-expanded="false" aria-controls="more"><svg viewBox="0 0 24 24"><path d="M12 5h.01M12 12h.01M12 19h.01"/></svg></button><div class="menu end" id="more" hidden><button type="button" id="dup" class="" data-tip="Make a copy as a template">Duplicate</button><button type="button" id="up" class="" data-tip="Show earlier in the list menu">Move up</button><button type="button" id="down" class="" data-tip="Show later in the list menu">Move down</button><hr><button type="button" id="untick" class="" data-tip="Reset every checkbox">Untick all</button><button type="button" id="clear" class="" data-tip="Remove finished items">Clear ticked</button><hr><button type="button" id="copy" class="" data-tip="Copy to the clipboard">Copy</button><button type="button" id="share" class="" data-tip="Send using another app">Share</button><button type="button" id="print" class="" data-tip="Print this list">Print</button><button type="button" id="export" class="" data-tip="Download all lists as a file">Export</button><button type="button" id="import" class="" data-tip="Add lists from a backup file">Import</button><hr><button type="button" id="delList" class="danger" data-tip="Remove this list (can be undone)">Delete list</button></div></div>
+</div>
+<form class="namer" id="namer" hidden><input type="text" maxlength="80" aria-label="List name" placeholder="List name" required><button class="primary">Save</button><button type="button" id="cancel">Cancel</button></form>
+<input type="search" id="search" placeholder="Search this list" aria-label="Search this list" hidden>
+<form class="add" id="add"><input type="text" maxlength="300" placeholder="Add an item" aria-label="New item" required><button class="primary">Add</button></form>
+<div id="items"></div>
+<p id="empty"></p>
+<p id="sync" role="status">Saved in this browser</p>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<div id="toast" role="status" hidden><span id="toastText"></span><button type="button" id="undo">Undo</button></div>
+</section>
+
+<section class="interactive-panel interactive-section lm-about">
+<h2>About this tool: a free online list maker</h2>
+<p>This custom list maker lets you create as many lists as you need and keep each one tidy. Use it as a grocery list, packing checklist, study plan, wishlist, reading list or project checklist. It runs in your browser on phones, tablets and computers, with nothing to install and no account required.</p>
+<h3>What you can do</h3>
+<ul><li>Create, rename and delete multiple lists.</li><li>Add items quickly with the Enter key and edit them in place.</li><li>Reorder by dragging the handle or with Alt and the arrow keys.</li><li>Tick off finished items, and undo an accidental delete.</li></ul>
+<h3>How to make a list</h3>
+<p>Open the list menu at the top and choose New list. Add items one at a time, then drag them into order of priority, shop aisle or packing sequence. Changes save automatically.</p>
+<h3>Local saving and cloud sync</h3>
+<p>Without signing in, your lists stay in this browser on this device. Sign in from the header settings panel to sync them to your account and open them on another device. The same panel controls theme, accent colour, text size and reduced motion.</p>
+<h3>Tips for better lists</h3>
+<p>Keep one list per purpose, start items with a verb for tasks, and group shopping items by aisle. Reusable lists, such as a travel packing checklist, save time: untick the items before your next trip.</p>
+</section>
+
+<section class="interactive-panel interactive-section faq"><h2>Frequently asked questions</h2><div id="faq"></div></section>
+
+<section class="interactive-panel interactive-section"><h2>Suggested tools</h2>
+<div class="cards">
+<a href="/tools/todo-list/"><strong>To-Do List</strong><span>When your items need due dates, priorities and notes, plan them here and see what is overdue.</span></a>
+<a href="/tools/habit-tracker/"><strong>Habit Tracker</strong><span>Turn repeating list items into daily or weekly routines and follow your streaks.</span></a>
+<a href="/tools/plan-my-day/"><strong>Plan My Day</strong><span>Arrange your tasks into focused time blocks and finish your top priorities first.</span></a>
+<a href="/tools/countdown-timer/"><strong>Countdown Timer</strong><span>Give a checklist a deadline with a visual countdown for study sessions or meetings.</span></a>
+<a href="/tools/date-difference-calculator/"><strong>Date Difference Calculator</strong><span>Find how many days are left before a trip, exam or event you are preparing for.</span></a>
+<a href="/tools/work-hours-timesheet-calculator/"><strong>Work Hours &amp; Timesheet</strong><span>Log shifts, subtract breaks and total your weekly working hours.</span></a>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script>
+(()=>{
+const KEY="mt-list-maker",OWNER=KEY+"-owner",CLOUD="list-maker";
+const $=id=>document.getElementById(id);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const blank=()=>({lists:[{id:uid(),name:"My list",items:[],t:0}],deleted:{}});
+/* Firebase drops empty arrays, so restore them */
+const fix=s=>({lists:Object.values(s?.lists||{}).map(l=>({...l,items:Object.values(l.items||{})})),deleted:s?.deleted||{},order:Object.values(s?.order||{}),orderT:s?.orderT||0});
+let state,current,ready=false,timer,last=null;
+try{state=fix(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+if(!state?.lists.length)state=blank();
+current=state.lists[0].id;
+const list=()=>state.lists.find(l=>l.id===current)||state.lists[0];
+const status=m=>$("sync").textContent=m;
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){status("Could not save: browser storage is blocked or full")}};
+async function push(){
+ clearTimeout(timer);timer=null;
+ if(!ready||!window.MohakAccount?.user)return;
+ if(new Blob([JSON.stringify(state)]).size>250*1024){status("Too large to sync (250 KB limit). Saved on this device.");return}
+ try{await MohakAccount.saveData(CLOUD,state);status("Synced")}catch(e){status("Saved on this device. Cloud sync failed.")}
+}
+function save(){
+ list().t=Date.now();store();
+ if(ready){status("Syncing…");clearTimeout(timer);timer=setTimeout(push,400)}
+}
+function el(tag,props){return Object.assign(document.createElement(tag),props)}
+const ICON={pencil:"M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4",grip:"M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01",trash:"M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"};
+const icon=name=>`<svg viewBox="0 0 24 24"><path d="${ICON[name]}"/></svg>`;
+let toastTimer;
+function offerUndo(message,snapshot){
+ last=snapshot;$("toastText").textContent=message;$("toast").hidden=false;
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,8000);
+}
+function moveItem(from,to){
+ const items=list().items;
+ if(to<0||to>=items.length)return;
+ items.splice(to,0,...items.splice(from,1));save();render();
+}
+function itemRow(item,index){
+ const row=el("div",{className:"row"+(item.done?" done":"")});row.dataset.id=item.id;
+ const grip=el("span",{className:"grip",innerHTML:icon("grip")});grip.dataset.tip="Drag to reorder";
+ const box=el("input",{type:"checkbox",checked:!!item.done,onchange(){item.done=box.checked;row.classList.toggle("done",item.done);save()}});
+ box.setAttribute("aria-label","Done: "+item.text);
+ const text=el("input",{type:"text",value:item.text,maxLength:300,onchange(){item.text=text.value.trim()||item.text;text.value=item.text;save()}});
+ text.setAttribute("aria-label","Item text. Alt plus arrow keys moves it.");
+ text.onkeydown=e=>{if(!e.altKey||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const to=index+(e.key==="ArrowUp"?-1:1);moveItem(index,to);$("items").children[to]?.querySelector("input[type=text]").focus()};
+ const remove=el("button",{type:"button",innerHTML:icon("trash"),onclick(){const items=list().items,before=[...items];items.splice(index,1);offerUndo("Item deleted",{id:list().id,all:before});save();render()}});
+ remove.dataset.tip="Delete item";remove.setAttribute("aria-label","Delete item");
+ row.append(grip,box,text,remove);
+ return row;
+}
+function filter(){
+ const query=$("search").value.trim().toLowerCase(),items=list().items;let shown=0;
+ [...$("items").children].forEach((row,i)=>{row.hidden=!items[i].text.toLowerCase().includes(query);if(!row.hidden)shown++;row.querySelector(".grip").style.visibility=query?"hidden":""});
+ $("empty").hidden=shown>0;$("empty").textContent=items.length?"No items match your search.":"This list is empty. Add your first item above.";
+}
+function render(){
+ const active=list();current=active.id;
+ $("title").textContent=active.name;
+ $("names").replaceChildren(...state.lists.map(entry=>{
+  const select=()=>{current=entry.id;$("search").value="";closeMenus();render()};
+  const option=el("button",{type:"button",textContent:`${entry.name} (${entry.items.length})`,onclick:select});
+  option.setAttribute("aria-current",entry.id===current);
+  const edit=el("button",{type:"button",className:"edit",innerHTML:icon("pencil"),onclick(){select();openNamer(true)}});
+  edit.dataset.tip="Rename";edit.setAttribute("aria-label","Rename "+entry.name);
+  const line=el("div",{className:"entry"});line.append(option,edit);return line;
+ }));
+ $("items").replaceChildren(...active.items.map(itemRow));
+ const position=state.lists.indexOf(active);
+ $("up").disabled=position===0;$("down").disabled=position===state.lists.length-1;
+ filter();
+}
+const MENUS=[["listBtn","listMenu"],["moreBtn","more"]];
+function closeMenus(except){MENUS.forEach(([button,menu])=>{if(menu===except)return;$(menu).hidden=true;$(button).setAttribute("aria-expanded","false")})}
+MENUS.forEach(([button,menu])=>$(button).onclick=()=>{closeMenus(menu);$(menu).hidden=!$(menu).hidden;$(button).setAttribute("aria-expanded",!$(menu).hidden)});
+document.addEventListener("click",e=>{if(!e.target.closest(".wrap"))closeMenus();else if(e.target.closest("#more button"))closeMenus()},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenus()});
+let renaming=false;
+function openNamer(rename){
+ renaming=rename;closeMenus();$("namer").hidden=false;
+ const field=$("namer").elements[0];field.value=rename?list().name:"";field.focus();
+}
+$("create").onclick=()=>openNamer(false);
+$("cancel").onclick=()=>$("namer").hidden=true;
+$("namer").onsubmit=e=>{
+ e.preventDefault();const name=e.target.elements[0].value.trim();if(!name)return;
+ if(renaming){list().name=name;save()}else{current=uid();state.lists.push({id:current,name,items:[],t:0});save();touch()}
+ e.target.hidden=true;render();
+};
+$("find").onclick=()=>{const field=$("search");field.hidden=!field.hidden;field.value="";filter();if(!field.hidden)field.focus()};
+$("add").onsubmit=e=>{e.preventDefault();const field=e.target.elements[0],text=field.value.trim();if(!text)return;list().items.push({id:uid(),text,done:false});field.value="";save();render()};
+$("delList").onclick=()=>{
+ const removed=list(),index=state.lists.indexOf(removed);
+ state.lists.splice(index,1);state.deleted[removed.id]=Date.now();
+ if(!state.lists.length)state.lists=blank().lists;
+ current=state.lists[0].id;offerUndo("List deleted",{i:index,list:removed});save();render();
+};
+$("undo").onclick=()=>{
+ if(!last)return;
+ if(last.list){delete state.deleted[last.list.id];state.lists.splice(last.i,0,last.list);current=last.list.id}
+ else{const target=state.lists.find(x=>x.id===last.id);if(target){target.items=last.all;current=target.id}}
+ last=null;$("toast").hidden=true;save();render();
+};
+document.addEventListener("mohaktools:account-state",async e=>{
+ const user=e.detail?.user;
+ ready=false;clearTimeout(timer);
+ if(!e.detail?.signedIn||!user||!window.MohakAccount){status("Saved in this browser");return}
+ status("Syncing…");
+ try{
+  const owner=localStorage.getItem(OWNER);
+  if(owner&&owner!==user.uid){state=blank();last=null;$("toast").hidden=true}
+  localStorage.setItem(OWNER,user.uid);
+  const cloud=fix(await MohakAccount.loadData(CLOUD));
+  const deleted={...cloud.deleted,...state.deleted},map=new Map();
+  /* newest copy of each list wins; an untouched starter list is skipped */
+  [...cloud.lists,...state.lists.filter(l=>l.t||l.items.length||!cloud.lists.length)].forEach(l=>{if(!map.has(l.id)||l.t>map.get(l.id).t)map.set(l.id,l)});
+  const lists=[...map.values()].filter(l=>!(deleted[l.id]>=l.t));
+  const win=cloud.orderT>(state.orderT||0)?cloud:state,order=win.order||[];
+  const pos=l=>{const i=order.indexOf(l.id);return i<0?order.length:i};
+  lists.sort((a,b)=>pos(a)-pos(b));
+  state={lists:lists.length?lists:blank().lists,deleted,order,orderT:win.orderT||0};
+  ready=true;store();render();await push();
+ }catch(err){status("Cloud unavailable. Saved on this device.")}
+});
+const touch=()=>{state.order=state.lists.map(l=>l.id);state.orderT=Date.now();store();if(ready){status("Syncing…");clearTimeout(timer);timer=setTimeout(push,400)}render()};
+function shift(d){const i=state.lists.indexOf(list()),j=i+d,a=state.lists;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];touch()}
+$("up").onclick=()=>shift(-1);$("down").onclick=()=>shift(1);
+const copyItems=a=>a.map(x=>({id:uid(),text:String(x.text||"").slice(0,300),done:!!x.done})).filter(x=>x.text);
+function addList(name,items){current=uid();state.lists.push({id:current,name:String(name||"Imported list").slice(0,80),items:copyItems(items),t:0});save();touch()}
+$("dup").onclick=()=>addList(list().name+" (copy)",list().items);
+$("search").oninput=filter;
+$("add").elements[0].onpaste=e=>{const lines=e.clipboardData.getData("text").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(lines.length<2)return;e.preventDefault();list().items.push(...copyItems(lines.map(text=>({text}))));save();render()};
+$("untick").onclick=()=>{list().items.forEach(x=>x.done=false);save();render()};
+$("clear").onclick=()=>{const l=list(),before=[...l.items];if(!before.some(x=>x.done))return status("No ticked items to clear");l.items=before.filter(x=>!x.done);offerUndo("Ticked items cleared",{id:l.id,all:before});save();render()};
+const asText=()=>[list().name,...list().items.map(x=>(x.done?"[x] ":"[ ] ")+x.text)].join("\n");
+async function copy(){try{await navigator.clipboard.writeText(asText());status("List copied")}catch(e){status("Copy is blocked by this browser")}}
+$("copy").onclick=copy;
+$("share").onclick=async()=>{if(!navigator.share)return copy();try{await navigator.share({title:list().name,text:asText()})}catch(e){if(e.name!=="AbortError")copy()}};
+$("print").onclick=()=>window.print();
+$("export").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({lists:state.lists},null,2)],{type:"application/json"}));const a=el("a",{href:url,download:"my-lists.json"});a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$("import").onclick=()=>$("file").click();
+$("file").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const lists=JSON.parse(await f.text()).lists;if(!Array.isArray(lists)||!lists.every(l=>l&&Array.isArray(l.items||[])))throw 0;lists.forEach(l=>addList(l.name,(l.items||[]).filter(Boolean)));status("Backup imported")}catch(err){status("That file is not a list backup")}};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&timer)push()});
+document.addEventListener("DOMContentLoaded",()=>{if(window.Sortable)Sortable.create($("items"),{handle:".grip",animation:document.documentElement.dataset.reducedMotion==="true"?0:150,onEnd(){const a=list().items;list().items=[...$("items").children].map(r=>a.find(x=>x.id===r.dataset.id));save();render()}})});
+JSON.parse($("ld").textContent).mainEntity.map(x=>[x.name,x.acceptedAnswer.text]).forEach(([q,a],i)=>{
+ const b=el("button",{type:"button",textContent:q});b.setAttribute("aria-expanded","false");b.onclick=()=>b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true");
+ const d=el("div",{className:"a"});d.append(el("p",{textContent:a}));$("faq").append(b,d)});
+render();
+if(window.MohakAccount?.user)document.dispatchEvent(new CustomEvent("mohaktools:account-state",{detail:{signedIn:true,user:MohakAccount.user}}));
+})();
+</script>
+</body>
+</html>
