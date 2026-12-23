@@ -72,78 +72,6 @@
 .tools-hero-decoration::before, .tools-hero-decoration::after { position: absolute; content: ""; border: 1px solid var(--tools-border); border-radius: 50%; }
 .tools-hero-decoration::before { inset: 48px; } .tools-hero-decoration::after { inset: 105px; }
 
-/* SEARCH */
-.tools-search-area { position: relative; z-index: 5; max-width: 790px; margin: 18px auto 0; }
-.tools-search-box { display: flex; align-items: center; gap: 13px; min-height: 60px; padding: 8px 10px 8px 18px; background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 15px; box-shadow: var(--tools-shadow); transition: border-color .2s ease, box-shadow .2s ease; }
-.tools-search-box:focus-within { border-color: var(--tools-accent); box-shadow: var(--tools-shadow), 0 0 0 4px color-mix(in srgb, var(--tools-accent) 11%, transparent); }
-.search-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 25px; height: 25px; color: var(--tools-muted); }
-.search-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.tools-search-input { width: 100%; min-width: 0; height: 45px; padding: 8px 0; color: var(--color-text); background: transparent; border: 0; outline: none; font-size: 15px !important; }
-.tools-search-input::placeholder { color: var(--tools-muted); opacity: .85; } .tools-search-input:focus-visible { outline: none; }
-.search-shortcut { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-width: 34px; height: 30px; padding: 0 8px; color: var(--tools-muted); background: var(--tools-field); border: 1px solid var(--tools-border); border-radius: 7px; font-size: 11px; }
-.clear-search { display: none; align-items: center; justify-content: center; flex-shrink: 0; width: 35px; height: 35px; color: var(--tools-muted); background: transparent; border: 1px solid transparent; border-radius: 8px; cursor: pointer; font-size: 20px; }
-.clear-search:hover { color: var(--color-text); background: var(--tools-field); border-color: var(--tools-border); } .clear-search.is-visible { display: inline-flex; }
-.search-helper { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 15px; margin: 12px 5px 0; color: var(--tools-muted); font-size: 12px; line-height: 1.6; }
-.search-helper strong { color: var(--color-text); font-weight: 650; }
-
-.search-suggestions {
-    display: none;
-    position: absolute;
-    top: calc(100% + 11px);
-    left: 0;
-    right: 0;
-    z-index: 20;
-
-    /* Fixed maximum dropdown height */
-    max-height: min(380px, 60vh);
-    overflow-y: auto;
-    overflow-x: hidden;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-
-    padding: 17px;
-    box-sizing: border-box;
-    background: var(--tools-card);
-    border: 1px solid var(--tools-border);
-    border-radius: 15px;
-    box-shadow: var(--tools-shadow);
-}
-
-.search-suggestions.is-visible {
-    display: block;
-    animation: suggestion-enter .18s ease both;
-}
-
-.suggestion-list {
-    display: grid;
-    gap: 5px;
-}
-
-.suggestion-item {
-    box-sizing: border-box;
-    min-width: 0;
-}
-
-@media (max-width: 600px) {
-    .search-suggestions {
-        max-height: min(340px, 55vh);
-        padding: 12px;
-    }
-}
-
-@keyframes suggestion-enter { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
-.suggestions-heading { margin: 0 0 11px; color: var(--tools-muted); font-size: 11px; font-weight: 750; letter-spacing: .8px; text-transform: uppercase; }
-.suggestion-list { display: grid; gap: 5px; }
-.suggestion-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px; color: var(--color-text); background: transparent; border: 1px solid transparent; border-radius: 10px; text-align: left; text-decoration: none; cursor: pointer; }
-.suggestion-item:hover, .suggestion-item:focus-visible { background: var(--tools-field); border-color: var(--tools-border); }
-.suggestion-symbol { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 38px; height: 38px; color: var(--tools-accent); background: var(--tools-field); border: 1px solid var(--tools-border); border-radius: 10px; font-size: 17px; font-weight: 750; }
-.suggestion-copy { min-width: 0; flex: 1; } .suggestion-copy strong { display: block; margin-bottom: 3px; color: var(--color-text); font-size: 13px; font-weight: 700; }
-.suggestion-copy span { display: block; overflow: hidden; color: var(--tools-muted); font-size: 12px; line-height: 1.5; text-overflow: ellipsis; }
-.suggestion-copy .suggestion-external-badge { display: inline-flex; width: fit-content; margin-top: 5px; padding: 2px 6px; color: var(--tools-accent); border: 1px solid var(--tools-border); border-radius: 999px; font-size: 9px; font-weight: 700; }
-.suggestion-arrow { flex-shrink: 0; color: var(--tools-muted); }
-.suggestions-empty { padding: 12px 3px; color: var(--tools-muted); font-size: 13px; line-height: 1.7; }
-.suggestions-footer { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--tools-border); color: var(--tools-muted); font-size: 11px; line-height: 1.6; }
-
 /* SUMMARY */
 .directory-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 700px; margin: 20px auto 0; }
 .summary-card { padding: 11px 10px; text-align: center; background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 11px; }
@@ -163,18 +91,19 @@
 .category-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .category-filter { display: inline-flex; align-items: center; gap: 8px; min-height: 39px; padding: 9px 13px; color: var(--tools-muted); background: var(--tools-field); border: 1px solid var(--tools-border); border-radius: 9px; font-size: 12px !important; font-weight: 600; cursor: pointer; transition: color .18s ease, border-color .18s ease, background .18s ease; }
 .category-filter:hover { color: var(--color-text); border-color: var(--tools-accent); }
-.category-filter[aria-pressed="true"] { color: var(--tools-accent); border-color: var(--tools-accent); background: var(--tools-card); }
+.category-filter[aria-pressed="true"] { color: var(--color-primary-text); border-color: var(--tools-accent); background: var(--tools-accent); }
+.category-filter[aria-pressed="true"] .filter-count { color: var(--color-primary-text); background: color-mix(in srgb, #ffffff 24%, transparent); border-color: transparent; }
 .filter-count { display: inline-flex; align-items: center; justify-content: center; min-width: 21px; height: 21px; padding: 0 5px; color: var(--tools-muted); background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 6px; font-size: 10px; font-weight: 700; }
-.tool-category { margin-top: 30px; scroll-margin-top: 28px; } .tool-category:first-child { margin-top: 0; }
-.category-heading { display: flex; align-items: center; gap: 13px; margin-bottom: 12px; padding-bottom: 11px; border-bottom: 1px solid var(--tools-border); }
+.tool-category { margin-top: 30px; scroll-margin-top: 84px; } .tool-category:first-child { margin-top: 0; }
+.category-heading { position: sticky; top: 64px; z-index: 6; display: flex; align-items: center; gap: 13px; margin-bottom: 12px; padding: 10px 0 11px; border-bottom: 1px solid var(--tools-border); background: var(--color-background, var(--tools-card)); }
 .category-heading-icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 43px; height: 43px; color: var(--tools-accent); background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 11px; font-size: 20px; font-weight: 750; }
 .category-heading-copy { flex: 1; min-width: 0; } .category-heading h3 { margin: 0 0 4px; color: var(--color-text); font-size: 18px; font-weight: 750; }
 .category-heading p { margin: 0; color: var(--tools-muted); font-size: 12px; line-height: 1.6; }
 .category-heading-count { display: inline-flex; align-items: center; justify-content: center; min-width: 31px; height: 31px; padding: 0 8px; color: var(--tools-muted); background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 9px; font-size: 12px; font-weight: 700; }
 
 /* CARDS */
-.tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 11px; }
-.directory-tool-card { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 150px; padding: 13px; overflow: hidden; color: var(--color-text); background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 13px; box-shadow: 0 2px 8px rgb(20 35 28 / 4%); text-decoration: none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(198px, 1fr)); gap: 12px; }
+.directory-tool-card { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 13px; overflow: hidden; color: var(--color-text); background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 13px; box-shadow: 0 2px 8px rgb(20 35 28 / 4%); text-decoration: none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
 .directory-tool-card::before { position: absolute; top: 0; left: 0; width: 0; height: 2px; background: var(--tools-accent); content: ""; transition: width .25s ease; }
 .directory-tool-card:hover { transform: translateY(-2px); border-color: var(--tools-accent); box-shadow: 0 8px 18px rgb(20 35 28 / 8%); } .directory-tool-card:hover::before { width: 100%; }
 .directory-tool-card:focus-visible { outline: 2px solid var(--tools-accent); outline-offset: 3px; }
@@ -220,40 +149,6 @@
 .mc-card-zoom .mc-card-art b,.mc-card-kinetic .mc-card-art b { animation:mc-card-pulse 2.2s ease-in-out infinite; }.mc-card-fireworks .mc-card-art { background:radial-gradient(circle at 28% 38%,#ac765a 0 1px,transparent 2px),radial-gradient(circle at 28% 38%,transparent 0 18px,#ac765a 19px 20px,transparent 21px),radial-gradient(circle at 72% 32%,transparent 0 12px,#7c8976 13px 14px,transparent 15px),#e6e0d4; }
 .mc-card-ink .mc-card-art { background:radial-gradient(ellipse at center,#40423b,#252722 42%,#e9e3d6 44%); }.mc-card-story .mc-card-art b,.mc-card-typewriter .mc-card-art b,.mc-card-handwriting .mc-card-art b { font-family:cursive; font-style:italic; }
 @keyframes mc-sweep { 0%,15% { left:-48%; } 55%,100% { left:125%; } } @keyframes mc-card-pulse { 0%,100% { transform:scale(.8);opacity:.55 } 50% { transform:scale(1.1);opacity:1 } }
-#match-cut { position:relative; margin:28px 0; padding:24px; overflow:hidden; border:1px solid #d6d2c8; border-radius:18px; background:#f1efe9; color:#282a25; }
-#match-cut::before { position:absolute; top:0; right:0; width:42%; height:100%; background:radial-gradient(ellipse at 70% 18%,#d9d4c7 0,transparent 65%); content:""; pointer-events:none; }
-#match-cut .category-heading,#match-cut .tool-grid { position:relative; z-index:1; }
-#match-cut .category-heading { padding:2px 0 18px; border-bottom:1px solid #d9d5cb; }
-#match-cut .category-heading-icon { background:#34372f; color:var(--color-primary); }
-#match-cut .category-heading-copy h3 { font-family:Georgia,serif; font-size:clamp(25px,3vw,36px); font-weight:500; letter-spacing:-.04em; }
-#match-cut .category-heading-copy p { max-width:560px; color:#686a61; }
-#match-cut .category-heading-count { border-color:#d3cfc5; background:#f8f7f3; color:#67685f; }
-#match-cut .directory-tool-card { border-color:#d8d5cc; background:#faf9f6; box-shadow:0 3px 10px rgb(40 42 37 / 4%); }
-#match-cut .directory-tool-card:hover { border-color:#777d6c; box-shadow:0 10px 24px rgb(40 42 37 / 10%); }
-#match-cut .directory-tool-card::before { display:none; }
-#match-cut .directory-tool-card h4 { font-family:Georgia,serif; font-size:16px; font-weight:600; }
-#match-cut .matchcut-card-preview { height:auto; border-color:#d4d0c7; background:#242723; font-family:Georgia,serif; font-size:15px; }
-#match-cut .tool-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:17px; }
-#match-cut .directory-tool-card { min-height:260px; padding:15px; }
-#match-cut .matchcut-card-preview small { color:#c0bdaf; font-family:system-ui,sans-serif; }
-#match-cut .directory-tool-link { color:var(--color-primary); border-color:#e7e3da; }
-#match-cut .category-new-badge { color:var(--color-primary); }
-html[data-theme="dark"] #match-cut { border-color:#383b35; background:#20221f; color:#e7e4dc; }
-html[data-theme="dark"] #match-cut::before { background:radial-gradient(ellipse at 70% 18%,#3a3c35 0,transparent 65%); }
-html[data-theme="dark"] #match-cut .category-heading { border-color:#3a3c35; }
-html[data-theme="dark"] #match-cut .category-heading-icon { border-color:#474a42; background:#2d302b; color:#d2bd91; }
-html[data-theme="dark"] #match-cut .category-heading-copy h3 { color:#eeeae1; }
-html[data-theme="dark"] #match-cut .category-heading-copy p { color:#a5a69a; }
-html[data-theme="dark"] #match-cut .category-heading-count { border-color:#494b43; background:#2b2d29; color:#d2d0c7; }
-html[data-theme="dark"] #match-cut .directory-tool-card { border-color:#3d4039; background:#282a26; }
-html[data-theme="dark"] #match-cut .directory-tool-card h4 { color:#ece9e0; }
-html[data-theme="dark"] #match-cut .directory-tool-card p { color:#a7a79d; }
-html[data-theme="dark"] #match-cut .directory-tool-link { border-color:#3b3d37; color:var(--color-primary); }
-@media(prefers-color-scheme:dark){html:not([data-theme]) #match-cut{border-color:#383b35;background:#20221f;color:#e7e4dc}html:not([data-theme]) #match-cut::before{background:radial-gradient(ellipse at 70% 18%,#3a3c35 0,transparent 65%)}html:not([data-theme]) #match-cut .category-heading{border-color:#3a3c35}html:not([data-theme]) #match-cut .category-heading-copy h3{color:#eeeae1}html:not([data-theme]) #match-cut .category-heading-copy p{color:#a5a69a}html:not([data-theme]) #match-cut .category-heading-count{border-color:#494b43;background:#2b2d29;color:#d2d0c7}html:not([data-theme]) #match-cut .directory-tool-card{border-color:#3d4039;background:#282a26}html:not([data-theme]) #match-cut .directory-tool-card h4{color:#ece9e0}html:not([data-theme]) #match-cut .directory-tool-card p{color:#a7a79d}html:not([data-theme]) #match-cut .directory-tool-link{border-color:#3b3d37;color:var(--color-primary)}}
-@media(max-width:700px){#match-cut{margin:16px 0;padding:14px;border-radius:13px}}
-@media(max-width:900px){#match-cut .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){#match-cut .tool-grid{grid-template-columns:1fr}#match-cut .directory-tool-card{min-height:0}}
-
 /* EMPTY STATE + CTA */
 .tools-empty-state { display: none; margin-top: 25px; padding: 50px 22px; text-align: center; background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 15px; }
 .empty-state-symbol { display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; margin: 0 auto 16px; color: var(--tools-accent); background: var(--tools-field); border: 1px solid var(--tools-border); border-radius: 15px; font-size: 25px; }
@@ -273,43 +168,24 @@ html[data-theme="dark"] #match-cut .directory-tool-link { border-color:#3b3d37; 
 .tools-page.js-reveal .reveal.is-revealed { opacity: 1; transform: translateY(0); }
 
 /* RESPONSIVE */
-@media (min-width: 1200px) { .tool-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .tool-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
   .tools-hero { padding-top: 38px; }
-  .tool-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .tool-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
   .directory-tool-card { padding: 12px; }
   .directory-toolbar { align-items: flex-start; }
 }
 @media (max-width: 680px) {
   .tools-container { width: min(100% - 24px, 1160px); }
-  .tools-hero { padding: 31px 0 19px; }
-  .tools-hero h1 { font-size: clamp(30px, 8vw, 40px); letter-spacing: -1.2px; }
-  .tools-hero-description { font-size: 14px; }
-  .tools-hero-decoration { top: -150px; width: 360px; height: 360px; }
-  .tools-search-area { margin-top: 16px; } .tools-search-box { min-height: 54px; gap: 9px; padding: 7px 9px 7px 12px; border-radius: 12px; }
-  .tools-search-input { font-size: 13px !important; } .search-shortcut { display: none; }
-  .search-helper { font-size: 11px; } .directory-summary { gap: 7px; margin-top: 15px; }
-  .summary-card { padding: 9px 6px; } .summary-value { font-size: 18px; } .summary-label { font-size: 9px; }
-  .tools-directory { padding-top: 27px; } .directory-toolbar { gap: 13px; }
-  .directory-toolbar-copy h2 { font-size: 23px; } .directory-toolbar-actions { width: 100%; justify-content: space-between; }
-  .category-filter-wrap { padding: 11px; margin-bottom: 19px; } .category-filters { gap: 7px; }
-  .category-filter { min-height: 36px; padding: 8px 10px; font-size: 11px !important; }
-  .tool-category { margin-top: 24px; } .category-heading { gap: 9px; margin-bottom: 9px; padding-bottom: 9px; }
-  .category-heading-icon { width: 34px; height: 34px; font-size: 17px; } .category-heading h3 { font-size: 15px; } .category-heading p { font-size: 10px; }
-  .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .directory-tool-card { min-height: 142px; padding: 10px; border-radius: 11px; }
-  .directory-card-top { gap: 6px; margin-bottom: 7px; }
-  .directory-tool-icon { width: 31px; height: 31px; font-size: 16px; }
-  .directory-card-badge { padding: 3px 5px; font-size: 8px; }
-  .directory-tool-card h4 { font-size: 12px; } .directory-tool-card p { font-size: 10px; line-height: 1.4; }
-  .directory-tool-link { font-size: 9px; } .directory-bottom { margin-top: 32px; padding: 24px 15px; }
-  .directory-bottom-actions { flex-direction: column; } .directory-button { width: 100%; }
+  .tools-page { padding-bottom: 40px; }
 }
-@media (max-width: 340px) {
-  .tool-grid { grid-template-columns: 1fr; }
-  .directory-tool-card { min-height: 132px; padding: 12px; }
-  .category-filter { padding-inline: 8px; }
+
+@media (max-width: 380px) {
+  .tools-hero h1 { font-size: 24px; }
+  .category-filter { padding: 7px 9px; }
+  .summary-label { font-size: 8px; }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .tools-page *, .tools-page *::before, .tools-page *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .tools-page.js-reveal .reveal { opacity: 1; transform: none; }
@@ -317,71 +193,55 @@ html[data-theme="dark"] #match-cut .directory-tool-link { border-color:#3b3d37; 
 
 
 
-/* Focused search mode */
-body.search-mode #toolsPage > :not(.tools-hero):not(.tools-search-area) {
-    display: none !important;
-}
 
-/* Keep the hero/search section visible */
-body.search-mode #toolsPage .tools-hero {
-    display: block !important;
-}
+  @media (max-width: 899px) {
+    .category-heading { top: 60px; }
+    .tool-category { scroll-margin-top: 76px; }
+  }
 
-body.search-mode #toolsPage .tools-search-area {
-    display: block !important;
-    position: relative;
-    z-index: 100;
-    max-width: 790px;
-    margin: 24px auto 40px;
-}
-
-/* Show suggestions below the search box */
-body.search-mode #toolsPage .search-suggestions {
-    position: static;
-    display: none;
-    width: 100%;
-    max-height: none;
-    overflow: visible;
-    margin-top: 18px;
-    padding: 0;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    background: transparent;
-}
-
-body.search-mode #toolsPage .search-suggestions.is-visible {
+  /* =========================================
+     DIRECTORY LOADING SKELETON
+     Mirrors the real heading + card grid so the
+     page does not jump when tools.json arrives.
+  ========================================= */
+  .sk-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .sk {
     display: block;
-}
+    background-color: var(--color-surface-secondary);
+    background-image: linear-gradient(100deg, var(--color-surface-secondary) 28%, var(--color-border) 50%, var(--color-surface-secondary) 72%);
+    background-size: 320% 100%;
+    animation: sk-shimmer 1.5s linear infinite;
+  }
+  @keyframes sk-shimmer {
+    from { background-position: 160% 0; }
+    to { background-position: -160% 0; }
+  }
+  .skeleton-heading { display: flex; align-items: center; gap: 13px; margin-bottom: 12px; padding-bottom: 11px; border-bottom: 1px solid var(--tools-border); }
+  .sk-icon { width: 43px; height: 43px; flex-shrink: 0; border-radius: 11px; }
+  .sk-copy { display: grid; flex: 1; gap: 7px; min-width: 0; }
+  .sk-title { width: 150px; max-width: 45%; height: 15px; border-radius: 5px; }
+  .sk-sub { width: 300px; max-width: 68%; height: 10px; border-radius: 5px; }
+  .sk-count { width: 31px; height: 31px; flex-shrink: 0; border-radius: 9px; }
+  .skeleton-grid { gap: 12px; }
+  .sk-card { display: grid; gap: 9px; align-content: start; min-height: 135px; padding: 13px; background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 13px; }
+  .sk-card .sk-icon { width: 34px; height: 34px; border-radius: 10px; }
+  .sk-line { height: 11px; border-radius: 6px; }
+  .sk-line-lg { width: 72%; height: 14px; }
+  .sk-line-sm { width: 90%; }
 
-body.search-mode #toolsPage .suggestions-heading {
-    margin-bottom: 12px;
-}
+  @media (max-width: 680px) {
+    .sk-icon { width: 32px; height: 32px; border-radius: 9px; }
+    .sk-count { width: 27px; height: 27px; border-radius: 8px; }
+    .sk-card { grid-template-columns: auto minmax(0, 1fr); column-gap: 11px; row-gap: 6px; align-items: center; min-height: 62px; padding: 11px; }
+    .sk-card .sk-icon { grid-column: 1; grid-row: 1 / span 2; width: 38px; height: 38px; }
+    .sk-card .sk-line-lg,
+    .sk-card .sk-line-sm { grid-column: 2; }
+    .sk-card:nth-child(n + 7) { display: none; }
+  }
 
-body.search-mode #toolsPage .suggestion-list {
-    display: grid;
-    gap: 8px;
-}
-
-body.search-mode #toolsPage .suggestion-item {
-    display: flex;
-    padding: 14px;
-    background: var(--tools-card);
-    border: 1px solid var(--tools-border);
-    border-radius: 12px;
-}
-
-body.search-mode #toolsPage .suggestions-footer {
-    margin-top: 16px;
-}
-
-@media (max-width: 600px) {
-    body.search-mode #toolsPage .tools-search-area {
-        margin: 18px 14px 30px;
-    }
-}
-
-
+  @media (prefers-reduced-motion: reduce) {
+    .sk { animation: none; background-image: none; }
+  }
 </style>
   <link rel="stylesheet" href="/assets/css/tool-page.css">
 </head>
@@ -394,34 +254,14 @@ body.search-mode #toolsPage .suggestions-footer {
       <div class="tools-container">
         <div class="tools-hero-inner reveal">
           <div class="tools-eyebrow"><span class="tools-eyebrow-dot" aria-hidden="true"></span>MOHAKTOOLS DIRECTORY</div>
-          <h1>Every tool you need.<br><span>All in one place.</span></h1>
-          <p class="tools-hero-description">Explore our complete collection of online tools. Search by name, discover a category, and open the tool you need without digging through unnecessary pages.</p>
-        </div>
-
-        <div class="tools-search-area reveal">
-          <form class="tools-search-box" id="directorySearchForm" role="search">
-            <span class="search-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
-            </span>
-            <input class="tools-search-input" id="directorySearch" type="search" placeholder="Search tools, tasks, or keywords..." autocomplete="off" aria-label="Search all tools" aria-controls="searchSuggestions" aria-expanded="false">
-            <kbd class="search-shortcut" id="searchShortcut">/</kbd>
-            <button class="clear-search" type="button" id="clearSearch" aria-label="Clear search" title="Clear search">×</button>
-          </form>
-          <div class="search-helper">
-            <span>Try <strong>calculator</strong>, <strong>JSON</strong>, or <strong>word counter</strong></span>
-            <span>Search across the complete directory</span>
-          </div>
-          <div class="search-suggestions" id="searchSuggestions" role="region" aria-label="Search suggestions">
-            <p class="suggestions-heading" id="suggestionsHeading">Matching tools</p>
-            <div class="suggestion-list" id="suggestionList"></div>
-            <div class="suggestions-footer">Select a result to open its tool page.</div>
-          </div>
+          <h1>One page.<br><span>Every tool on the site.</span></h1>
+          <p class="tools-hero-description">Every tool on the site, grouped by what it does. Filter by category below, or use the search box in the header.</p>
         </div>
 
         <div class="directory-summary reveal">
           <div class="summary-card"><span class="summary-value" id="totalToolsStat">—</span><span class="summary-label">Tools in directory</span></div>
           <div class="summary-card"><span class="summary-value" id="totalCategoriesStat">—</span><span class="summary-label">Categories</span></div>
-          <div class="summary-card"><span class="summary-value">1</span><span class="summary-label">Convenient directory</span></div>
+          <div class="summary-card"><span class="summary-value">0</span><span class="summary-label">Sign-ups required</span></div>
         </div>
       </div>
     </section>
@@ -430,7 +270,7 @@ body.search-mode #toolsPage .suggestions-footer {
       <div class="directory-toolbar reveal">
         <div class="directory-toolbar-copy">
           <h2 id="directoryTitle">Explore all tools</h2>
-          <p>Browse by category or search for something specific.</p>
+          <p>Filter by category, or use the search box in the header.</p>
         </div>
         <div class="directory-toolbar-actions">
           <span class="view-count" id="viewCount" aria-live="polite">Loading tools…</span>
@@ -453,7 +293,69 @@ body.search-mode #toolsPage .suggestions-footer {
       </div>
 
       <div id="toolCategories" aria-live="polite">
-        <div class="directory-loading" id="directoryLoading">Loading the MohakTools directory…</div>
+        <div class="directory-loading" id="directoryLoading" role="status">
+          <span class="sk-sr">Loading the MohakTools directory…</span>
+          <div class="skeleton-heading" aria-hidden="true">
+            <span class="sk sk-icon"></span>
+            <span class="sk-copy">
+              <span class="sk sk-title"></span>
+              <span class="sk sk-sub"></span>
+            </span>
+            <span class="sk sk-count"></span>
+          </div>
+          <div class="tool-grid skeleton-grid" aria-hidden="true">
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
+            </div>
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
+            </div>
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
+            </div>
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
+            </div>
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
+            </div>
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
+            </div>
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
+            </div>
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
+            </div>
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
+            </div>
+            <div class="sk-card">
+              <span class="sk sk-icon"></span>
+              <span class="sk sk-line sk-line-lg"></span>
+              <span class="sk sk-line sk-line-sm"></span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <section class="tools-empty-state" id="emptyState" aria-live="polite">
@@ -472,9 +374,8 @@ body.search-mode #toolsPage .suggestions-footer {
 
       <section class="directory-bottom reveal">
         <h2>Looking for something else?</h2>
-        <p>Search the directory for another tool, explore a different category, or return to the MohakTools homepage.</p>
+        <p>Try a different keyword, clear the filters, or head back to the homepage.</p>
         <div class="directory-bottom-actions">
-          <button class="directory-button directory-button-primary" type="button" id="backToSearch"><span aria-hidden="true">⌕</span> Search tools</button>
           <a class="directory-button" href="/">Back to homepage <span aria-hidden="true">→</span></a>
         </div>
       </section>
@@ -485,7 +386,7 @@ body.search-mode #toolsPage .suggestions-footer {
 
   <style>
     .visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
-    .directory-loading { padding: 32px 16px; text-align: center; color: var(--tools-muted); background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 12px; }
+    .directory-loading { padding: 0; text-align: left; background: none; border: 0; border-radius: 0; }
     .directory-tool-card[hidden], .tool-category[hidden], .category-filter[hidden] { display: none !important; }
     #loadError { display: none; }
     #loadError.is-visible { display: block; }
@@ -497,13 +398,6 @@ body.search-mode #toolsPage .suggestions-footer {
 
     const DATA_URL = "/assets/data/tools.json";
     const page = document.getElementById("toolsPage");
-    const searchInput = document.getElementById("directorySearch");
-    const searchForm = document.getElementById("directorySearchForm");
-    const clearSearchButton = document.getElementById("clearSearch");
-    const searchShortcut = document.getElementById("searchShortcut");
-    const suggestions = document.getElementById("searchSuggestions");
-    const suggestionsHeading = document.getElementById("suggestionsHeading");
-    const suggestionList = document.getElementById("suggestionList");
     const categoryFilters = document.getElementById("categoryFilters");
     const categoriesRoot = document.getElementById("toolCategories");
     const sortSelect = document.getElementById("sortTools");
@@ -516,14 +410,11 @@ body.search-mode #toolsPage .suggestions-footer {
     const totalCategoriesStat = document.getElementById("totalCategoriesStat");
     const resetButton = document.getElementById("resetFilters");
     const retryButton = document.getElementById("retryLoad");
-    const backToSearch = document.getElementById("backToSearch");
     const directoryTitle = document.getElementById("directoryTitle");
 
     let tools = [];
     let categories = [];
     let activeCategory = "all";
-    let currentSuggestions = [];
-    let focusedSuggestionIndex = -1;
     let originalTitle = "Explore all tools";
 
     const categoryMeta = {
@@ -699,8 +590,7 @@ body.search-mode #toolsPage .suggestions-footer {
             </div>
             ${cardPreview}
             <h4>${escapeHTML(tool.name)}</h4>
-            <p>${escapeHTML(toolDescription(tool))}</p>
-            <span class="directory-tool-link"><span>${tool.external ? "Visit external tool" : "Open tool"}</span><span aria-hidden="true">→</span></span>`;
+            <p>${escapeHTML(toolDescription(tool))}</p>`;
 
           grid.appendChild(card);
         });
@@ -779,18 +669,10 @@ body.search-mode #toolsPage .suggestions-footer {
       return Array.from(categoriesRoot.querySelectorAll(".directory-tool-card"));
     }
 
-    function searchable(card) {
-      return card.dataset.search || normalize([
-        card.dataset.name, card.dataset.description, card.dataset.keywords, card.dataset.category
-      ].join(" "));
-    }
-
     function getFilteredCards() {
-      const query = normalize(searchInput.value);
-      return getCards().filter(card => {
-        const categoryMatches = activeCategory === "all" || card.dataset.category === activeCategory;
-        return categoryMatches && (!query || searchable(card).includes(query));
-      });
+      return getCards().filter(
+        card => activeCategory === "all" || card.dataset.category === activeCategory
+      );
     }
 
     function applyFilters() {
@@ -814,109 +696,29 @@ body.search-mode #toolsPage .suggestions-footer {
 
       viewCount.textContent = `${sorted.length} tool${sorted.length === 1 ? "" : "s"}`;
       emptyState.style.display = sorted.length === 0 ? "block" : "none";
-      clearSearchButton.classList.toggle("is-visible", searchInput.value.length > 0);
 
       categoryFilters.querySelectorAll(".category-filter").forEach(button => {
         const id = button.dataset.category;
         const count = id === "all"
-          ? tools.filter(tool => !normalize(searchInput.value) || allSearchText(tool).includes(normalize(searchInput.value))).length
-          : tools.filter(tool => toolCategoryId(tool) === id && (!normalize(searchInput.value) || allSearchText(tool).includes(normalize(searchInput.value)))).length;
+          ? tools.length
+          : tools.filter(tool => toolCategoryId(tool) === id).length;
         const countElement = button.querySelector(".filter-count");
         if (countElement) countElement.textContent = String(count);
         button.setAttribute("aria-pressed", String(id === activeCategory));
       });
     }
 
-    function makeSuggestion(tool) {
-      const link = document.createElement("a");
-      link.className = "suggestion-item";
-      link.href = tool.url;
-      if (tool.external) {
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.setAttribute("aria-label", `${tool.name} (opens external website in a new tab)`);
-      }
-      const symbol = document.createElement("span");
-      symbol.className = "suggestion-symbol";
-      symbol.setAttribute("aria-hidden", "true");
-      symbol.textContent = toolIcon(tool);
-      const copy = document.createElement("span");
-      copy.className = "suggestion-copy";
-      const title = document.createElement("strong");
-      title.textContent = tool.name;
-      const description = document.createElement("span");
-      description.textContent = toolDescription(tool);
-      if (tool.external) {
-        const externalBadge = document.createElement("span");
-        externalBadge.className = "suggestion-external-badge";
-        externalBadge.textContent = "External ↗";
-        copy.append(title, description, externalBadge);
-      } else {
-        copy.append(title, description);
-      }
-      const arrow = document.createElement("span");
-      arrow.className = "suggestion-arrow";
-      arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = "↗";
-      link.append(symbol, copy, arrow);
-      return link;
-    }
-
-    function updateSuggestions() {
-      const query = normalize(searchInput.value);
-      suggestionList.replaceChildren();
-      focusedSuggestionIndex = -1;
-      currentSuggestions = [];
-      if (!query) {
-        closeSuggestions();
-        return;
-      }
-
-      const matches = tools.filter(tool => allSearchText(tool).includes(query))
-        .sort((a, b) => {
-          const aName = normalize(a.name), bName = normalize(b.name);
-          return (aName.startsWith(query) ? 0 : 1) - (bName.startsWith(query) ? 0 : 1) || aName.localeCompare(bName);
-        }).slice(0, 6);
-
-      currentSuggestions = matches;
-      suggestionsHeading.textContent = matches.length
-        ? `Matching tools (${matches.length}${matches.length === 6 ? "+" : ""})`
-        : "No matching tools";
-
-      if (!matches.length) {
-        const empty = document.createElement("div");
-        empty.className = "suggestions-empty";
-        empty.textContent = "Try another keyword, such as calculator, converter, text, or JSON.";
-        suggestionList.appendChild(empty);
-      } else {
-        matches.forEach(tool => suggestionList.appendChild(makeSuggestion(tool)));
-      }
-      suggestions.classList.add("is-visible");
-      searchInput.setAttribute("aria-expanded", "true");
-    }
-
-    function closeSuggestions() {
-      suggestions.classList.remove("is-visible");
-      searchInput.setAttribute("aria-expanded", "false");
-      focusedSuggestionIndex = -1;
-    }
-
     function resetDirectory() {
-      searchInput.value = "";
-      document.body.classList.remove("search-mode");
       activeCategory = "all";
       sortSelect.value = "default";
       directoryTitle.textContent = originalTitle;
-      closeSuggestions();
       applyFilters();
-      searchInput.focus();
     }
 
     async function loadDirectory() {
       loadError.classList.remove("is-visible");
       emptyState.style.display = "none";
       loading.hidden = false;
-      loading.textContent = "Loading the MohakTools directory…";
 
       try {
         const response = await fetch(DATA_URL, { cache: "no-cache" });
@@ -946,54 +748,6 @@ body.search-mode #toolsPage .suggestions-footer {
     }
 
     
-searchInput.addEventListener("input", () => {
-  const hasQuery = searchInput.value.trim().length > 0;
-
-  document.body.classList.toggle("search-mode", hasQuery);
-
-  applyFilters();
-  updateSuggestions();
-
-  directoryTitle.textContent = hasQuery
-    ? `Search results for "${searchInput.value.trim()}"`
-    : originalTitle;
-});
-
-
-    searchForm.addEventListener("submit", event => {
-      event.preventDefault();
-      const query = normalize(searchInput.value);
-      if (!query) {
-        searchInput.focus();
-        return;
-      }
-      const matches = tools.filter(tool => allSearchText(tool).includes(query));
-      if (matches.length === 1) {
-        window.location.href = matches[0].url;
-        return;
-      }
-      closeSuggestions();
-      applyFilters();
-      directoryTitle.textContent = matches.length
-        ? `Search results for "${searchInput.value.trim()}"`
-        : "No matching tools";
-      document.querySelector(".tools-directory").scrollIntoView({
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-        block: "start"
-      });
-    });
-
-   
-clearSearchButton.addEventListener("click", () => {
-  searchInput.value = "";
-  document.body.classList.remove("search-mode");
-  directoryTitle.textContent = originalTitle;
-  applyFilters();
-  closeSuggestions();
-  searchInput.focus();
-});
-
-
     categoryFilters.addEventListener("click", event => {
       const button = event.target.closest(".category-filter");
       if (!button) return;
@@ -1002,7 +756,6 @@ clearSearchButton.addEventListener("click", () => {
         ? originalTitle
         : categoryName(categories.find(category => categoryId(category) === activeCategory));
       directoryTitle.textContent = selectedName;
-      closeSuggestions();
       applyFilters();
     });
 
@@ -1011,44 +764,6 @@ clearSearchButton.addEventListener("click", () => {
     sortSelect.addEventListener("change", applyFilters);
     resetButton.addEventListener("click", resetDirectory);
     retryButton.addEventListener("click", loadDirectory);
-
-    backToSearch.addEventListener("click", () => {
-      searchInput.focus();
-      document.querySelector(".tools-hero").scrollIntoView({
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-        block: "start"
-      });
-    });
-
-    document.addEventListener("click", event => {
-      if (!event.target.closest(".tools-search-area")) closeSuggestions();
-    });
-
-    searchInput.addEventListener("keydown", event => {
-      const links = Array.from(suggestionList.querySelectorAll(".suggestion-item"));
-      if (event.key === "Escape") {
-        closeSuggestions();
-      } else if (event.key === "ArrowDown" && links.length) {
-        event.preventDefault();
-        focusedSuggestionIndex = Math.min(focusedSuggestionIndex + 1, links.length - 1);
-        links[focusedSuggestionIndex].focus();
-      } else if (event.key === "ArrowUp" && links.length) {
-        event.preventDefault();
-        focusedSuggestionIndex = Math.max(focusedSuggestionIndex - 1, 0);
-        links[focusedSuggestionIndex].focus();
-      }
-    });
-
-    document.addEventListener("keydown", event => {
-      const target = event.target;
-      const isTyping = target instanceof HTMLElement && (
-        target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)
-      );
-      if (event.key === "/" && !isTyping && !event.ctrlKey && !event.metaKey && !event.altKey) {
-        event.preventDefault();
-        searchInput.focus();
-      }
-    });
 
     const revealElements = page.querySelectorAll(".reveal");
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1067,7 +782,6 @@ clearSearchButton.addEventListener("click", () => {
       revealElements.forEach(element => observer.observe(element));
     }
 
-    if (searchShortcut) searchShortcut.addEventListener("click", () => searchInput.focus());
     loadDirectory();
   })();
   </script>

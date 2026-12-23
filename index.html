@@ -926,19 +926,19 @@
     .hero-description { margin-left: 0; }
     .hero-actions { justify-content: flex-start; }
     .hero-mini-note { letter-spacing: .015em; }
-    .hero-art { width: 100%; max-width: 560px; justify-self: end; filter: drop-shadow(0 22px 30px rgb(28 56 43 / 9%)); }
+    .hero-art { width: 100%; height: auto; max-width: 560px; justify-self: end; filter: drop-shadow(0 22px 30px rgb(28 56 43 / 9%)); }
     .hero-badge { color: var(--color-text); background: var(--color-surface-secondary); border-color: var(--color-border); }
     @media (max-width: 820px) {
-      .home-hero { min-height: auto; padding: 62px 0 72px; }
-      .hero-layout { grid-template-columns: 1fr; gap: 34px; }
-      .hero-content { max-width: 690px; margin-inline: auto; text-align: center; }
+      .home-hero { min-height: auto; padding: 44px 0 40px; }
+      .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+      .hero-content { max-width: 690px; min-width: 0; margin-inline: auto; text-align: center; }
       .hero-content h1, .hero-description { margin-inline: auto; }
       .hero-actions { justify-content: center; }
-      .hero-art { max-width: min(560px, 100%); justify-self: center; }
+      .hero-art { width: 100%; max-width: min(420px, 100%); min-width: 0; justify-self: center; }
     }
     @media (max-width: 560px) {
       .hero-content h1 { font-size: clamp(38px, 10vw, 52px); letter-spacing: -1.8px; }
-      .hero-art { width: calc(100% + 12px); margin-inline: -6px; }
+      .hero-art { width: 100%; max-width: 100%; margin-inline: 0; }
     }
   </style>
 </head>
@@ -958,7 +958,7 @@
         <div class="hero-content">
           <div class="hero-badge">
             <span class="hero-badge-dot" aria-hidden="true"></span>
-            The quick fix for everyday tasks
+            Free · No sign-up · Calculates in your browser
           </div>
 
           <h1 id="hero-title">
@@ -967,8 +967,8 @@
           </h1>
 
           <p class="hero-description">
-            Need to split a bill, fix a block of text, or check a quick conversion?
-            Pick a tool, get the answer, and get on with your day.
+            A percentage you can't do in your head. A unit you can't convert.
+            A JSON blob stuck on one long line. Pick the tool, get the answer, close the tab.
           </p>
 
           <div class="hero-actions">
@@ -982,7 +982,7 @@
           </div>
 
           <p class="hero-mini-note">
-            Free to use · No account needed for most tools
+            Free · No sign-up · Most tools run entirely in your browser
           </p>
         </div>
         <img class="hero-art" src="/assets/images/mohak-workbench.svg" alt="A set of practical MohakTools cards for calculations, writing, and everyday tasks" width="620" height="470" fetchpriority="high">
@@ -1016,18 +1016,18 @@
       <div class="home-container">
         <div class="feature-strip-grid">
           <article class="feature-strip-item reveal">
-            <h3>Simple to Use</h3>
-            <p>Clear interfaces that help you complete everyday tasks with less friction.</p>
+            <h3>Answers, not articles</h3>
+            <p>The tool sits at the top of every page. The explanation comes after it, in case you want the formula.</p>
           </article>
 
           <article class="feature-strip-item reveal reveal-delay-1">
-            <h3>Tools for Different Tasks</h3>
-            <p>Find calculators, converters, text utilities, and developer helpers.</p>
+            <h3>Nothing to install</h3>
+            <p>No account, no app, no email address. Open the page and start typing.</p>
           </article>
 
           <article class="feature-strip-item reveal reveal-delay-2">
-            <h3>One Convenient Directory</h3>
-            <p>Search for a tool or browse the complete collection by category.</p>
+            <h3>Built for Indian numbers</h3>
+            <p>GST, EMIs, rupees, lakh and crore — not just dollars and US tax brackets.</p>
           </article>
         </div>
       </div>
@@ -1038,10 +1038,9 @@
       <div class="home-container">
         <div class="section-heading reveal">
           <span class="section-eyebrow">Featured tools</span>
-          <h2>Tools for your everyday workflow</h2>
+          <h2>Start with these</h2>
           <p>
-            Start with some useful tools from the MohakTools collection.
-            Select a tool to open its dedicated page.
+            The ones people open most often. Each card goes to its own page.
           </p>
         </div>
 
@@ -1056,7 +1055,7 @@
               <span class="tool-type">Calculator</span>
             </div>
             <h3>Basic Calculator</h3>
-            <p>Perform everyday arithmetic calculations with a straightforward calculator.</p>
+            <p>Add, subtract, multiply and divide — with a keyboard or the buttons.</p>
             <span class="tool-card-link">Use Calculator <span aria-hidden="true">→</span></span>
           </a>
 
@@ -1069,7 +1068,7 @@
               <span class="tool-type">Calculator</span>
             </div>
             <h3>Percentage Calculator</h3>
-            <p>Calculate percentages and percentage changes for everyday problems.</p>
+            <p>What is 20% of 1,800? What percent is 45 of 60? What is the rise from 1,200 to 1,500?</p>
             <span class="tool-card-link">Calculate Percentage <span aria-hidden="true">→</span></span>
           </a>
 
@@ -1082,7 +1081,7 @@
               <span class="tool-type">Calculator</span>
             </div>
             <h3>Age Calculator</h3>
-            <p>Find the time between your date of birth and a selected date.</p>
+            <p>Exact age in years, months and days between any two dates.</p>
             <span class="tool-card-link">Calculate Age <span aria-hidden="true">→</span></span>
           </a>
 
@@ -1095,7 +1094,7 @@
               <span class="tool-type">Text Tool</span>
             </div>
             <h3>Word Counter</h3>
-            <p>Count words, characters, and lines in text while writing or editing.</p>
+            <p>Words, characters and lines, counted as you type or paste.</p>
             <span class="tool-card-link">Count Words <span aria-hidden="true">→</span></span>
           </a>
 
@@ -1108,7 +1107,7 @@
               <span class="tool-type">Converter</span>
             </div>
             <h3>Time Converter</h3>
-            <p>Convert between common time units in a few steps.</p>
+            <p>Seconds to hours, hours to days, days to weeks — and back again.</p>
             <span class="tool-card-link">Convert Time <span aria-hidden="true">→</span></span>
           </a>
 
@@ -1121,7 +1120,7 @@
               <span class="tool-type">Developer Tool</span>
             </div>
             <h3>UUID Generator</h3>
-            <p>Generate UUID identifiers for development, testing, and data records.</p>
+            <p>UUID v4, one click, copy-ready. Generated in your browser.</p>
             <span class="tool-card-link">Generate UUID <span aria-hidden="true">→</span></span>
           </a>
 
@@ -1134,7 +1133,7 @@
               <span class="tool-type">Developer Tool</span>
             </div>
             <h3>JSON Formatter</h3>
-            <p>Format JSON into a more readable structure when working with data.</p>
+            <p>Paste messy JSON, get it indented and readable. Nothing gets uploaded.</p>
             <span class="tool-card-link">Format JSON <span aria-hidden="true">→</span></span>
           </a>
 
@@ -1147,7 +1146,7 @@
               <span class="tool-type">Utility</span>
             </div>
             <h3>Password Generator</h3>
-            <p>Generate random passwords with configurable character options.</p>
+            <p>Random passwords with the length and character sets you choose.</p>
             <span class="tool-card-link">Generate Password <span aria-hidden="true">→</span></span>
           </a>
 
@@ -1160,7 +1159,7 @@
               <span class="tool-type">Utility</span>
             </div>
             <h3>QR Code Generator</h3>
-            <p>Create QR codes from links and other supported content.</p>
+            <p>Turn a link or a line of text into a QR code you can download.</p>
             <span class="tool-card-link">Create QR Code <span aria-hidden="true">→</span></span>
           </a>
 
@@ -1179,10 +1178,9 @@
       <div class="home-container">
         <div class="section-heading reveal">
           <span class="section-eyebrow">Explore by category</span>
-          <h2>Find the right tool for the task</h2>
+          <h2>Browse by what you're trying to do</h2>
           <p>
-            Browse the full directory by the type of work you need to do.
-            Each category links to the complete collection of tools.
+            Seven categories, all on one page. No menus to dig through.
           </p>
         </div>
 
@@ -1194,7 +1192,7 @@
               <span class="category-arrow" aria-hidden="true">↗</span>
             </div>
             <h3>Calculators</h3>
-            <p>Calculate percentages, ages, discounts, loan instalments, and more.</p>
+            <p>Percentages, discounts, GST, EMIs, age, BMI — the sums you would otherwise do on your phone and get wrong.</p>
           </a>
 
           <a class="category-card reveal reveal-delay-1" href="/tools/#converters">
@@ -1203,7 +1201,7 @@
               <span class="category-arrow" aria-hidden="true">↗</span>
             </div>
             <h3>Converters</h3>
-            <p>Convert length, area, temperature, speed, time, and other units.</p>
+            <p>Length, area, temperature, speed and time, in both directions.</p>
           </a>
 
           <a class="category-card reveal reveal-delay-2" href="/tools/#text-tools">
@@ -1212,7 +1210,7 @@
               <span class="category-arrow" aria-hidden="true">↗</span>
             </div>
             <h3>Text Tools</h3>
-            <p>Count, sort, reverse, clean, and transform text for different tasks.</p>
+            <p>Count, change case, sort, reverse and clean up text.</p>
           </a>
 
           <a class="category-card reveal" href="/tools/#developer-tools">
@@ -1221,7 +1219,7 @@
               <span class="category-arrow" aria-hidden="true">↗</span>
             </div>
             <h3>Developer Tools</h3>
-            <p>Work with JSON, Base64, URL encoding, UUIDs, and HTML entities.</p>
+            <p>JSON, Base64, URL encoding, UUIDs, HTML entities.</p>
           </a>
 
           <a class="category-card reveal reveal-delay-1" href="/tools/#time-tools">
@@ -1230,7 +1228,7 @@
               <span class="category-arrow" aria-hidden="true">↗</span>
             </div>
             <h3>Time &amp; Productivity</h3>
-            <p>Use clocks, countdowns, alarms, a stopwatch, and a Pomodoro timer.</p>
+            <p>A clock, countdown, alarm, stopwatch and Pomodoro timer.</p>
           </a>
 
           <a class="category-card reveal reveal-delay-2" href="/tools/#everyday-utilities">
@@ -1239,7 +1237,7 @@
               <span class="category-arrow" aria-hidden="true">↗</span>
             </div>
             <h3>Everyday Utilities</h3>
-            <p>Handle common everyday tasks with simple, useful online tools.</p>
+            <p>QR codes, passwords, random numbers and the rest of the small stuff.</p>
           </a>
 
           <a class="category-card reveal" href="/tools/#ai-tools">
@@ -1248,7 +1246,7 @@
               <span class="category-arrow" aria-hidden="true">↗</span>
             </div>
             <h3>AI Tools</h3>
-            <p>Write thoughtful emails with AI, then send them from your Gmail account.</p>
+            <p>Draft an email with AI, then send it from your own Gmail.</p>
           </a>
 
         </div>
@@ -1265,30 +1263,30 @@
     <section class="home-section" id="how-it-works">
       <div class="home-container">
         <div class="section-heading reveal">
-          <span class="section-eyebrow">Getting started</span>
-          <h2>Three simple steps</h2>
+          <span class="section-eyebrow">What to expect</span>
+          <h2>How it works</h2>
           <p>
-            Find a tool, enter what you need, and use the result for your task.
+            No walkthrough needed, but this is the whole flow.
           </p>
         </div>
 
         <div class="steps-grid">
           <article class="step-card reveal">
             <div class="step-number">01</div>
-            <h3>Find a Tool</h3>
-            <p>Search by name or browse the categories to find a suitable utility.</p>
+            <h3>Pick a tool</h3>
+            <p>Search by name, or browse by category if you only know the task.</p>
           </article>
 
           <article class="step-card reveal reveal-delay-1">
             <div class="step-number">02</div>
-            <h3>Enter Your Details</h3>
-            <p>Provide the numbers, text, dates, or other input required by the tool.</p>
+            <h3>Type your numbers</h3>
+            <p>The answer updates as you type. No submit button to hunt for.</p>
           </article>
 
           <article class="step-card reveal reveal-delay-2">
             <div class="step-number">03</div>
-            <h3>Get Your Result</h3>
-            <p>View the output and use the available options on that tool's page.</p>
+            <h3>Copy and go</h3>
+            <p>One tap to copy the result. Nothing saved, nothing to log back into.</p>
           </article>
         </div>
       </div>
@@ -1299,10 +1297,10 @@
       <div class="home-container">
         <div class="cta-panel reveal">
           <span class="section-eyebrow">MohakTools directory</span>
-          <h2>Ready to find your next tool?</h2>
+          <h2>Find the tool you came for.</h2>
           <p>
-            Explore the full collection of online utilities, from everyday
-            calculations to text processing and developer tasks.
+            The directory is one page, grouped by category and searchable.
+            If something is missing, the contact page is open.
           </p>
 
           <div class="hero-actions">
@@ -1471,7 +1469,7 @@
     })();
   </script>
 
-!-- Google Tag Manager -->
+<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
