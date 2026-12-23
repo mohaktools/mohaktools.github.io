@@ -95,14 +95,14 @@
 .category-filter[aria-pressed="true"] .filter-count { color: var(--color-primary-text); background: color-mix(in srgb, #ffffff 24%, transparent); border-color: transparent; }
 .filter-count { display: inline-flex; align-items: center; justify-content: center; min-width: 21px; height: 21px; padding: 0 5px; color: var(--tools-muted); background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 6px; font-size: 10px; font-weight: 700; }
 .tool-category { margin-top: 30px; scroll-margin-top: 84px; } .tool-category:first-child { margin-top: 0; }
-.category-heading { position: sticky; top: 64px; z-index: 6; display: flex; align-items: center; gap: 13px; margin-bottom: 12px; padding: 10px 0 11px; border-bottom: 1px solid var(--tools-border); background: var(--color-background, var(--tools-card)); }
+.category-heading { position: sticky; top: 64px; z-index: 6; display: flex; align-items: center; gap: 13px; margin-bottom: 12px; padding: 10px 0 11px; border-bottom: 1px solid var(--tools-border); background-color: var(--color-surface, var(--color-background, Canvas)); }
 .category-heading-icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 43px; height: 43px; color: var(--tools-accent); background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 11px; font-size: 20px; font-weight: 750; }
 .category-heading-copy { flex: 1; min-width: 0; } .category-heading h3 { margin: 0 0 4px; color: var(--color-text); font-size: 18px; font-weight: 750; }
 .category-heading p { margin: 0; color: var(--tools-muted); font-size: 12px; line-height: 1.6; }
 .category-heading-count { display: inline-flex; align-items: center; justify-content: center; min-width: 31px; height: 31px; padding: 0 8px; color: var(--tools-muted); background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 9px; font-size: 12px; font-weight: 700; }
 
 /* CARDS */
-.tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(198px, 1fr)); gap: 12px; }
+.tools-page .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(198px, 1fr)); gap: 12px; }
 .directory-tool-card { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 13px; overflow: hidden; color: var(--color-text); background: var(--tools-card); border: 1px solid var(--tools-border); border-radius: 13px; box-shadow: 0 2px 8px rgb(20 35 28 / 4%); text-decoration: none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
 .directory-tool-card::before { position: absolute; top: 0; left: 0; width: 0; height: 2px; background: var(--tools-accent); content: ""; transition: width .25s ease; }
 .directory-tool-card:hover { transform: translateY(-2px); border-color: var(--tools-accent); box-shadow: 0 8px 18px rgb(20 35 28 / 8%); } .directory-tool-card:hover::before { width: 100%; }
@@ -168,16 +168,91 @@
 .tools-page.js-reveal .reveal.is-revealed { opacity: 1; transform: translateY(0); }
 
 /* RESPONSIVE */
-@media (min-width: 1200px) { .tool-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .tools-page .tool-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
   .tools-hero { padding-top: 38px; }
-  .tool-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+  .tools-page .tool-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
   .directory-tool-card { padding: 12px; }
   .directory-toolbar { align-items: flex-start; }
 }
 @media (max-width: 680px) {
   .tools-container { width: min(100% - 24px, 1160px); }
   .tools-page { padding-bottom: 40px; }
+
+  /* Hero: shorter, tighter */
+  .tools-hero { padding: 22px 0 14px; }
+  .tools-hero h1 { font-size: clamp(25px, 7.2vw, 33px); letter-spacing: -1px; line-height: 1.12; }
+  .tools-hero-description { max-width: 36ch; font-size: 13px; line-height: 1.6; }
+  .tools-hero-decoration { top: -180px; width: 320px; height: 320px; opacity: .3; }
+
+  /* Stats */
+  .directory-summary { gap: 6px; margin-top: 14px; }
+  .summary-card { padding: 8px 4px; border-radius: 9px; }
+  .summary-value { font-size: 17px; }
+  .summary-label { font-size: 9px; }
+
+  /* Toolbar */
+  .tools-directory { padding-top: 20px; }
+  .directory-toolbar { gap: 9px; margin-bottom: 16px; }
+  .directory-toolbar-copy h2 { font-size: 21px; }
+  .directory-toolbar-copy p { font-size: 12px; }
+  .directory-toolbar-actions { width: 100%; justify-content: space-between; gap: 10px; }
+
+  /* Categories: one scrolling row instead of a tall boxed wrap */
+  .category-filter-wrap { margin-bottom: 15px; padding: 0; background: none; border: 0; }
+  .filter-label { margin: 0 0 7px 1px; font-size: 10px; }
+  .category-filters {
+    flex-wrap: nowrap;
+    gap: 7px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 3px;
+  }
+  .category-filters::-webkit-scrollbar { display: none; }
+  .category-filter { flex: 0 0 auto; min-height: 34px; padding: 7px 11px; font-size: 11px !important; }
+
+  /* Category headings */
+  .tool-category { margin-top: 20px; }
+  .category-heading { gap: 9px; margin-bottom: 9px; padding: 8px 0 9px; }
+  .category-heading-icon { width: 32px; height: 32px; font-size: 16px; border-radius: 9px; }
+  .category-heading h3 { font-size: 15px; }
+  .category-heading p { font-size: 10px; line-height: 1.45; }
+  .category-heading-count { min-width: 27px; height: 27px; font-size: 11px; border-radius: 8px; }
+
+  /* Cards: one per row, icon left, text right */
+  .tools-page .tool-grid { grid-template-columns: 1fr; gap: 8px; }
+  .directory-tool-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 11px;
+    align-items: center;
+    min-height: 0;
+    padding: 11px;
+    border-radius: 11px;
+  }
+  .directory-tool-card::before { display: none; }
+  .directory-card-top { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+  .directory-card-badges { display: none; }
+  .directory-tool-icon { width: 38px; height: 38px; font-size: 17px; }
+  .directory-tool-card h4 { grid-column: 2; min-width: 0; margin: 0 0 2px; font-size: 13px; }
+  .directory-tool-card p { grid-column: 2; min-width: 0; margin: 0; font-size: 11px; line-height: 1.45; -webkit-line-clamp: 1; }
+
+  /* Match Cut cards use the same layout as every other tool on a phone */
+  .matchcut-card-preview { display: none; }
+
+  /* Bottom */
+  .directory-bottom { margin-top: 26px; padding: 22px 15px; }
+  .directory-bottom p { font-size: 12px; }
+  .directory-bottom-actions { flex-direction: column; }
+  .directory-button { width: 100%; }
+}
+
+@media (max-width: 380px) {
+  .tools-hero h1 { font-size: 24px; }
+  .category-filter { padding: 7px 9px; }
+  .summary-label { font-size: 8px; }
 }
 
 @media (max-width: 380px) {
