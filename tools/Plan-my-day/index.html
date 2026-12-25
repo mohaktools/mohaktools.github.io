@@ -1,655 +1,1467 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="3998a0d3-18fd-4b06-855d-4cd0f15ebed7"></script>
-  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261116" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116" />
-  <link rel="shortcut icon" href="/favicon.ico?v=20261116" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261116" />
-  <link rel="manifest" href="/site.webmanifest?v=20261116" />
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Plan My Day | MohakTools</title>
-  <meta name="description" content="Plan your day by adding tasks with a from and till time in 12-hour format. Track what's done and export your plan as SVG, PDF, CSV, TXT or JSON.">
-  <meta name="keywords" content="daily planner, plan my day, day planner online, daily schedule, study planner, time planner">
-  <meta name="author" content="MohakTools">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#2563eb">
-  <meta name="application-name" content="MohakTools">
-  <link rel="canonical" href="https://mohaktools.com/tools/Plan-my-day/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan My Day - Free Daily Planner</title>
+<meta name="description" content="Lay out your day in blocks: set priorities, block out time and tick off what you finish. Free plan-my-day planner that runs in the browser.">
+<meta name="keywords" content="daily planner, plan my day, day schedule, time blocking, timeline planner, repeating tasks, study planner, work planner">
+<meta name="robots" content="index, follow">
+<meta name="author" content="MohakTools">
+<meta name="theme-color" content="#2563eb">
+<meta name="application-name" content="MohakTools">
+<link rel="canonical" href="https://mohaktools.com/tools/Plan-my-day/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MohakTools">
+<meta property="og:title" content="Plan My Day - Free Daily Planner">
+<meta property="og:description" content="Lay out your day in blocks: set priorities, block out time and tick off what you finish. Free plan-my-day planner that runs in the browser.">
+<meta property="og:url" content="https://mohaktools.com/tools/Plan-my-day/">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Plan My Day - Free Daily Planner">
+<meta name="twitter:description" content="Lay out your day in blocks: set priorities, block out time and tick off what you finish. Free plan-my-day planner that runs in the browser.">
+<link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261223" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261223">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/css/global.css">
+<link rel="stylesheet" href="/assets/css/themes.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Plan My Day","url":"https://mohaktools.com/tools/Plan-my-day/",
+"description":"Plan your day in one line, add custom repeats, see a timeline, avoid calendar clashes and send your plan to your calendar or to-do list.","applicationCategory":"ProductivityApplication","operatingSystem":"Any",
+"browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},
+"publisher":{"@type":"Organization","name":"MohakTools","url":"https://mohaktools.com/"}}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Plan My Day free to use?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It's free, works in your browser, and doesn't need an account."}}, {"@type": "Question", "name": "Why do I need to set a From and Till time?", "acceptedAnswer": {"@type": "Answer", "text": "The times show when each task starts and when you expect to finish it. This makes the plan easy to follow and easy to compare with what actually happened."}}, {"@type": "Question", "name": "Are the times in 12-hour or 24-hour format?", "acceptedAnswer": {"@type": "Answer", "text": "The table always shows 12-hour times with AM or PM. Your device may show the time picker in its own format, but the saved plan and the table use 12-hour format."}}, {"@type": "Question", "name": "Is my plan saved if I close the page?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Without Google sign-in, your plan stays in the same browser. If you sign in from Settings, it can sync across devices. Clearing browser data removes the local copy, so keep an export backup if needed."}}, {"@type": "Question", "name": "Can I edit a task after adding it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Click the task name to edit it in place, or open the row menu to duplicate, move it to tomorrow or delete it. Repeating tasks can be changed for every day or for this day only."}}, {"@type": "Question", "name": "Which export format should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "Use PDF to print, SVG for a picture you can share, CSV for Excel or Google Sheets, TXT for a quick plain-text note, and JSON if you want the data for a program."}}, {"@type": "Question", "name": "Does the plan work on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On small screens each task stacks into a card, with its From and Till times shown underneath."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --mt-bg:#f5f6f8; --mt-surface:#ffffff; --mt-surface-2:#fafbfc; --mt-text:#111827;
+  --mt-muted:#6b7280; --mt-border:#e6e8ec; --mt-primary:#2563eb; --mt-soft:#eff5ff;
+  --mt-ok:#0f9d58; --mt-danger:#dc2626; --mt-warn:#b45309; --mt-line:#eef0f4;
+  --mt-radius:16px; --mt-shadow:0 1px 2px rgba(16,24,40,.04), 0 10px 28px rgba(16,24,40,.06);
+}
+[data-theme="dark"]{
+  --mt-bg:#0b0d10; --mt-surface:#14171c; --mt-surface-2:#191d23; --mt-text:#e7eaee;
+  --mt-muted:#98a2b3; --mt-border:#262b33; --mt-primary:#4f8cff; --mt-soft:#16233a;
+  --mt-ok:#34d399; --mt-danger:#f87171; --mt-warn:#fbbf24; --mt-line:#1f242b;
+  --mt-shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px rgba(0,0,0,.35);
+}
+html,body{height:100%}
+body{
+  margin:0;background:var(--color-bg,var(--mt-bg));color:var(--color-text,var(--mt-text));
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--color-primary,var(--mt-primary))}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 72px}
+.wrap-narrow{max-width:760px}
 
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="MohakTools">
-  <meta property="og:title" content="Plan My Day – MohakTools">
-  <meta property="og:description" content="Plan your day with tasks, from and till times, and export it in five formats.">
-  <meta property="og:url" content="https://mohaktools.com/tools/Plan-my-day/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Plan My Day – MohakTools">
-  <meta name="twitter:description" content="Plan your day with tasks, from and till times.">
+/* ---------- header row ---------- */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.top h1{margin:0;font-size:22px;letter-spacing:-.02em;line-height:1.2}
+.top p{margin:4px 0 0;font-size:14px;color:var(--color-text-secondary,var(--mt-muted))}
+.top-actions{display:flex;gap:6px;flex:0 0 auto}
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Plan My Day",
-    "url": "https://mohaktools.com/tools/Plan-my-day/",
-    "description": "A free online daily planner. Add tasks with from and till times in 12-hour format, track progress, and export as SVG, PDF, CSV, TXT or JSON.",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Any",
-    "browserRequirements": "Requires JavaScript",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-    "publisher": { "@type": "Organization", "name": "MohakTools", "url": "https://mohaktools.com/" }
-  }
-  </script>
+/* ---------- controls ---------- */
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--color-border,var(--mt-border));
+  background:var(--color-surface,var(--mt-surface));color:var(--color-text,var(--mt-text));
+  display:grid;place-items:center;cursor:pointer;font-size:16px;line-height:1}
+.icon-btn:hover{background:var(--color-surface-secondary,var(--mt-surface-2))}
+.btn{height:40px;padding:0 15px;border-radius:10px;border:1px solid var(--color-border,var(--mt-border));
+  background:var(--color-surface,var(--mt-surface));color:var(--color-text,var(--mt-text));
+  font-weight:600;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{background:var(--color-surface-secondary,var(--mt-surface-2))}
+.btn-primary{background:var(--color-primary,var(--mt-primary));border-color:transparent;color:#fff;font-weight:700}
+.btn-primary:hover{filter:brightness(.96);background:var(--color-primary,var(--mt-primary))}
+.btn-danger{color:var(--color-danger,var(--mt-danger))}
+.btn-sm{height:34px;padding:0 11px;font-size:12.5px;border-radius:9px}
+input,select,textarea{background:var(--color-input-bg,var(--mt-surface-2));
+  border:1px solid var(--color-input-border,var(--mt-border));border-radius:10px;padding:9px 11px;font-size:14px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible,.icon-btn:focus-visible{
+  outline:2px solid var(--color-primary,var(--mt-primary));outline-offset:2px}
+.card{background:var(--color-surface,var(--mt-surface));border:1px solid var(--color-border,var(--mt-border));
+  border-radius:var(--mt-radius);box-shadow:var(--mt-shadow)}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:11.5px;font-weight:700;color:var(--color-text-secondary,var(--mt-muted));
+  text-transform:uppercase;letter-spacing:.04em}
 
-  <link rel="stylesheet" href="/assets/css/global.css">
-  <link rel="stylesheet" href="/assets/css/themes.css">
-  <link rel="stylesheet" href="/assets/css/tool-page.css">
-  <style>
-    [hidden] { display: none !important; }
-    .pmd { width: min(100% - 32px, 1080px); margin: 0 auto; padding: 24px 0 64px; color: var(--color-text); }
-    .pmd a { color: var(--color-primary); }
-    .pmd h2 { margin: 0 0 10px; font-size: 20px; line-height: 1.3; color: var(--color-text); }
-    .pmd p { color: var(--color-text-secondary); line-height: 1.7; }
-    .pmd-crumbs { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--color-text-secondary); margin-bottom: 16px; }
-    .pmd-crumbs a { text-decoration: none; }
-    .pmd-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
-    .pmd h1 { margin: 0 0 8px; font-size: clamp(28px, 4.2vw, 40px); line-height: 1.15; letter-spacing: -0.03em; }
-    .pmd-lead { margin: 0; max-width: 640px; font-size: 16px; }
-    .pmd-share { display: flex; gap: 8px; flex-wrap: wrap; }
+/* ---------- cross links between the three tools ---------- */
+.cross{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.cross a{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:12.5px;font-weight:600;
+  padding:8px 12px;border-radius:999px;border:1px solid var(--color-border,var(--mt-border));
+  background:var(--color-surface,var(--mt-surface));color:var(--color-text-secondary,var(--mt-muted))}
+.cross a:hover{border-color:var(--color-primary,var(--mt-primary));color:var(--color-primary,var(--mt-primary))}
+.cross b{color:var(--color-text,var(--mt-text));font-weight:800}
 
-    .pmd-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 9px 16px;
-      border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); color: var(--color-text);
-      font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
-    }
-    .pmd-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
-    .pmd-btn:hover { border-color: var(--color-primary); }
-    .pmd-btn-primary { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-text, #ffffff); }
-    .pmd-btn-primary:hover { opacity: 0.92; }
-    .pmd-btn:focus-visible, .pmd-field input:focus-visible, .pmd-x:focus-visible, .pmd-format:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
-    .pmd-status { min-height: 20px; margin: 10px 0 0; font-size: 14px; color: var(--color-text-secondary); }
-    .pmd-status.error { color: var(--color-danger, #dc2626); }
-    .pmd-status.success { color: var(--color-success, #16a34a); }
+/* ---------- popover ---------- */
+.pop{position:fixed;z-index:60;min-width:206px;background:var(--color-surface,var(--mt-surface));
+  border:1px solid var(--color-border,var(--mt-border));border-radius:13px;
+  box-shadow:0 12px 34px rgba(16,24,40,.18);padding:6px;display:flex;flex-direction:column;gap:1px}
+.pop[hidden]{display:none}
+.pop-item{border:0;background:transparent;text-align:left;padding:9px 11px;border-radius:9px;font-size:13.5px;
+  cursor:pointer;color:var(--color-text,var(--mt-text));display:flex;justify-content:space-between;gap:12px}
+.pop-item:hover{background:var(--color-surface-secondary,var(--mt-surface-2))}
+.pop-item.danger{color:var(--color-danger,var(--mt-danger))}
+.pop-item small{color:var(--color-text-secondary,var(--mt-muted));font-size:11.5px;font-weight:600}
 
-    .pmd-card {
-      padding: 22px; margin-top: 20px;
-      border: 1px solid var(--color-border); border-radius: var(--radius-xl, 18px);
-      background: var(--color-surface); box-shadow: var(--color-card-shadow, 0 2px 12px rgba(0,0,0,0.04));
-    }
-    .pmd-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-    .pmd-head h2 { margin: 0; }
-    .pmd-count { font-size: 14px; color: var(--color-text-secondary); }
+/* ---------- dialog ---------- */
+dialog{border:0;border-radius:18px;padding:0;background:var(--color-surface,var(--mt-surface));
+  color:var(--color-text,var(--mt-text));box-shadow:0 24px 60px rgba(0,0,0,.28);width:min(94vw,420px)}
+dialog::backdrop{background:rgba(10,12,16,.45)}
+.dlg{padding:18px}
+.dlg h3{margin:0 0 4px;font-size:16px}
+.dlg p{margin:0 0 14px;font-size:13px;color:var(--color-text-secondary,var(--mt-muted))}
 
-    /* ---------- Add form ---------- */
-    .pmd-form { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px; align-items: end; }
-    .pmd-field label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--color-text); }
-    .pmd-field input {
-      display: block; width: 100%; min-height: 44px; padding: 9px 12px; font: inherit; font-size: 15px;
-      border: 1px solid var(--color-input-border, var(--color-border)); border-radius: 10px;
-      background: var(--color-input-bg, var(--color-surface)); color: var(--color-text); outline: none;
-    }
-    .pmd-field input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-focus, rgba(37,99,235,0.14)); }
-    .pmd-form .pmd-btn { min-height: 44px; }
-    .pmd-row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+/* ---------- settings drawer ---------- */
+.drawer{position:fixed;inset:0;z-index:70;display:flex;justify-content:flex-end}
+.drawer[hidden]{display:none}
+.drawer .scrim{position:absolute;inset:0;background:rgba(10,12,16,.45)}
+.drawer .panel{position:relative;width:min(92vw,360px);height:100%;overflow-y:auto;
+  background:var(--color-surface,var(--mt-surface));border-left:1px solid var(--color-border,var(--mt-border));
+  padding:18px;display:flex;flex-direction:column;gap:16px}
+.drawer h2{margin:0;font-size:16px}
+.drawer .grp{display:flex;flex-direction:column;gap:8px}
+.drawer .grp>span{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--color-text-secondary,var(--mt-muted))}
+.seg{display:flex;background:var(--color-surface-secondary,var(--mt-surface-2));
+  border:1px solid var(--color-border,var(--mt-border));border-radius:11px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:7px 10px;font-size:12.5px;font-weight:600;
+  color:var(--color-text-secondary,var(--mt-muted));cursor:pointer;flex:1}
+.seg button[aria-pressed="true"]{background:var(--color-primary-soft,var(--mt-soft));
+  color:var(--color-primary,var(--mt-primary))}
+.rowline{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px}
+.note{font-size:12px;color:var(--color-text-secondary,var(--mt-muted));margin:0}
+.acct{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;
+  background:var(--color-surface-secondary,var(--mt-surface-2));font-size:12.5px}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--color-primary,var(--mt-primary));color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:13px;flex:0 0 auto}
 
-    /* ---------- Table-style list (not an HTML table) ---------- */
-    .pmd-grid { border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; }
-    .pmd-thead, .pmd-trow {
-      display: grid; grid-template-columns: 36px minmax(0, 1fr) 130px 130px 40px; align-items: center; gap: 12px;
-      padding: 12px 14px;
-    }
-    .pmd-thead {
-      background: var(--color-surface-secondary); font-size: 12px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.04em; color: var(--color-text-secondary); border-bottom: 1px solid var(--color-border);
-    }
-    .pmd-trow { border-bottom: 1px solid var(--color-border); font-size: 15px; color: var(--color-text); }
-    .pmd-trow:last-child { border-bottom: 0; }
-    .pmd-trow:hover { background: var(--color-surface-secondary); }
-    .pmd-trow input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--color-primary); }
-    .pmd-name { min-width: 0; overflow-wrap: anywhere; }
-    .pmd-trow.done .pmd-name { text-decoration: line-through; color: var(--color-text-secondary); }
-    .pmd-time { font-variant-numeric: tabular-nums; color: var(--color-text); white-space: nowrap; }
-    .pmd-time-label { display: none; font-size: 11px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
-    .pmd-del {
-      justify-self: end; border: 1px solid var(--color-border); background: transparent; color: var(--color-danger, #dc2626);
-      border-radius: 8px; min-height: 30px; min-width: 30px; font-size: 18px; line-height: 1; cursor: pointer;
-    }
-    .pmd-del:hover { background: var(--color-surface-secondary); }
-    .pmd-empty { padding: 28px 14px; text-align: center; color: var(--color-text-secondary); font-size: 15px; }
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#111827;color:#fff;
+  padding:10px 16px;border-radius:11px;font-size:13.5px;opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;z-index:80;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast-btn{margin-left:10px;background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;
+  border-radius:8px;padding:3px 10px;font-size:12.5px;font-weight:700;cursor:pointer}
+.toast-btn:hover{background:rgba(255,255,255,.14)}
 
-    .pmd-export-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
-    .pmd-export-bar .pmd-status { margin: 0; }
+/* ---------- page content sections ---------- */
+.crumbs{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px;margin:0 0 12px;
+  color:var(--color-text-secondary,var(--mt-muted))}
+.crumbs a{color:inherit;text-decoration:none}
+.crumbs a:hover{color:var(--color-primary,var(--mt-primary))}
+.sec{margin-top:20px;padding:18px}
+.sec h2{margin:0 0 12px;font-size:17px;letter-spacing:-.01em}
+.sec p{color:var(--color-text-secondary,var(--mt-muted));line-height:1.75;margin:0 0 12px;font-size:15px}
+.sec p:last-child{margin-bottom:0}
+.tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tool-card{display:flex;gap:11px;padding:12px;border-radius:12px;text-decoration:none;color:inherit;
+  border:1px solid var(--color-border,var(--mt-border));
+  background:var(--color-surface-secondary,var(--mt-surface-2))}
+.tool-card:hover{border-color:var(--color-primary,var(--mt-primary))}
+.tool-card .ic{width:30px;height:30px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;
+  background:var(--color-primary-soft,var(--mt-soft));color:var(--color-primary,var(--mt-primary));
+  font-weight:800;font-size:13px}
+.tool-card strong{display:block;font-size:13.5px;margin-bottom:2px}
+.tool-card span{font-size:12px;color:var(--color-text-secondary,var(--mt-muted));line-height:1.5}
+.steps{margin:0;padding-left:20px;font-size:15px;line-height:1.9;
+  color:var(--color-text-secondary,var(--mt-muted))}
+.steps strong{color:var(--color-text,var(--mt-text))}
+.tips{margin:0;padding-left:20px;font-size:15px;line-height:1.9;
+  color:var(--color-text-secondary,var(--mt-muted))}
+.tips strong{color:var(--color-text,var(--mt-text))}
+.faq details{border-top:1px solid var(--color-border,var(--mt-border));padding:10px 0}
+.faq details:first-of-type{border-top:0;padding-top:0}
+.faq summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;line-height:1.7}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+ ";color:var(--color-primary,var(--mt-primary));font-weight:800}
+.faq details[open] summary::before{content:"– ";}
+.faq p{margin:10px 0 0;font-size:14.5px}
 
-    /* ---------- Suggested tools ---------- */
-    .pmd-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .pmd-tool {
-      display: flex; gap: 14px; align-items: flex-start; padding: 18px; text-decoration: none;
-      border: 1px solid var(--color-border); border-radius: var(--radius-lg, 14px);
-      background: var(--color-surface-secondary); color: var(--color-text); transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .pmd-tool:hover { border-color: var(--color-primary); transform: translateY(-2px); }
-    .pmd-tool:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
-    .pmd-tool-icon {
-      width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; display: grid; place-items: center;
-      background: var(--color-primary); color: var(--color-primary-text, #fff);
-    }
-    .pmd-tool-icon svg { width: 22px; height: 22px; }
-    .pmd-tool-body strong { display: block; font-size: 16px; margin-bottom: 4px; color: var(--color-text); }
-    .pmd-tool-body span { display: block; font-size: 14px; line-height: 1.6; color: var(--color-text-secondary); }
-    .pmd-tool-go { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--color-primary); }
+.empty{padding:34px 20px 40px;text-align:center;color:var(--color-text-secondary,var(--mt-muted))}
+.empty p{margin:0 0 12px;font-size:14px}
+.stamp{margin:20px 2px 0;font-size:11px;color:var(--color-text-secondary,var(--mt-muted));text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:560px){
+  .wrap{padding:14px 12px 64px}
+  .top h1{font-size:17px}
+  .tools-grid{grid-template-columns:1fr}
+}
+@media print{
+  .mt-nav,.mt-foot,.top-actions,.cross,.drawer,.toast,.no-print{display:none !important}
+}
 
-    .pmd-steps, .pmd-tips { margin: 0; padding-left: 22px; }
-    .pmd-steps li, .pmd-tips li { margin-bottom: 10px; color: var(--color-text-secondary); line-height: 1.7; }
-    .pmd-steps li strong, .pmd-tips li strong { color: var(--color-text); }
-    .pmd-about p + p { margin-top: 12px; }
-    .pmd-faq details { padding: 16px 0; border-bottom: 1px solid var(--color-border); }
-    .pmd-faq details:first-of-type { padding-top: 0; }
-    .pmd-faq details:last-child { border-bottom: 0; padding-bottom: 0; }
-    .pmd-faq summary { cursor: pointer; font-weight: 700; color: var(--color-text); font-size: 16px; }
-    .pmd-faq details p { margin: 10px 0 0; }
 
-    /* ---------- Export modal ---------- */
-    .pmd-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; }
-    .pmd-modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-    .pmd-modal-box {
-      position: relative; width: min(100%, 460px); padding: 24px; border-radius: 18px;
-      background: var(--color-surface); border: 1px solid var(--color-border); box-shadow: 0 24px 60px rgba(0,0,0,0.25);
-    }
-    .pmd-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .pmd-modal-head h2 { margin: 0; }
-    .pmd-x { border: 0; background: transparent; color: var(--color-text); font-size: 26px; line-height: 1; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
-    .pmd-x:hover { background: var(--color-surface-secondary); }
-    .pmd-formats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-    .pmd-format {
-      display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; text-align: left;
-      border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface-secondary); color: var(--color-text); cursor: pointer; font: inherit;
-    }
-    .pmd-format:hover { border-color: var(--color-primary); }
-    .pmd-format b { font-size: 15px; color: var(--color-primary); }
-    .pmd-format span { font-size: 13px; color: var(--color-text-secondary); line-height: 1.45; }
-    .pmd-format.wide { grid-column: 1 / -1; }
-    .pmd-lock { overflow: hidden; }
-
-    /* ---------- Desktop-only bookmark popup ---------- */
-    .pmd-toast {
-      position: fixed; right: 20px; bottom: 20px; z-index: 50; width: 300px; padding: 14px 16px;
-      border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.12); color: var(--color-text); display: none;
-    }
-    .pmd-toast.show { display: block; }
-    .pmd-toast strong { display: block; margin-bottom: 4px; }
-    .pmd-toast p { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); }
-    @media (max-width: 899px) { .pmd-toast { display: none !important; } }
-
-    /* ---------- Responsive ---------- */
-    @media (max-width: 860px) {
-      .pmd-form { grid-template-columns: 1fr 1fr; }
-      .pmd-form .pmd-field:first-child { grid-column: 1 / -1; }
-      .pmd-form .pmd-btn { grid-column: 1 / -1; }
-      .pmd-tools { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 560px) {
-      .pmd { width: min(100% - 20px, 600px); }
-      .pmd-card { padding: 16px; }
-      .pmd-thead { display: none; }
-      .pmd-trow { grid-template-columns: 28px minmax(0, 1fr) 36px; grid-template-areas: "cb name del" ". from from" ". till till"; row-gap: 6px; padding: 12px; }
-      .pmd-trow input[type="checkbox"] { grid-area: cb; align-self: start; margin-top: 2px; }
-      .pmd-name { grid-area: name; font-weight: 600; }
-      .pmd-trow .pmd-del { grid-area: del; }
-      .pmd-trow .pmd-from { grid-area: from; }
-      .pmd-trow .pmd-till { grid-area: till; }
-      .pmd-time-label { display: inline-block; width: 46px; }
-      .pmd-formats { grid-template-columns: 1fr; }
-      .pmd-form { grid-template-columns: 1fr; }
-    }
-  </style>
+.daybar{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.datebtn{display:flex;align-items:center;gap:8px;border:1px solid var(--color-border,var(--mt-border));
+  background:var(--color-surface,var(--mt-surface));border-radius:11px;padding:0 10px;height:38px;
+  cursor:pointer;position:relative;flex:1 1 210px;min-width:0}
+.datebtn strong{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.datebtn small{font-size:12px;color:var(--color-text-secondary,var(--mt-muted));white-space:nowrap}
+.datebtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0}
+.vseg{margin-left:auto}
+.addcard{padding:12px;margin-bottom:14px}
+.quick{display:flex;gap:8px}
+.quick input{flex:1;min-width:0;height:44px;font-size:15px}
+.quick .btn-primary{height:44px;padding:0 18px}
+.linkbtn{border:0;background:transparent;color:var(--color-text-secondary,var(--mt-muted));font-size:13px;
+  font-weight:600;padding:8px 2px 0;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.linkbtn:hover{color:var(--color-primary,var(--mt-primary))}
+.linkbtn .chev{transition:transform .18s}
+.linkbtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.advanced{margin-top:10px;padding-top:12px;border-top:1px solid var(--color-border,var(--mt-border));
+  display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}
+.advanced[hidden]{display:none}
+.adv-actions{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+.status{margin:8px 0 0;font-size:13px;color:var(--color-text-secondary,var(--mt-muted))}
+.status.err{color:var(--color-danger,var(--mt-danger))}
+.status.ok{color:var(--color-success,var(--mt-ok))}
+.custom-rep{grid-column:1/-1;display:grid;gap:8px;padding:10px;border:1px dashed var(--color-border,var(--mt-border));
+  border-radius:12px;background:var(--color-surface-secondary,var(--mt-surface-2))}
+.custom-rep[hidden]{display:none}
+.rc-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;
+  color:var(--color-text-secondary,var(--mt-muted))}
+.rc-row input[type="number"]{width:64px;text-align:center}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{min-width:36px;height:30px;padding:0 7px;border-radius:8px;border:1px solid var(--color-border,var(--mt-border));
+  background:var(--color-surface,var(--mt-surface));color:var(--color-text-secondary,var(--mt-muted));
+  font-size:12px;font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--color-primary,var(--mt-primary));border-color:transparent;color:#fff}
+.daycard{padding:6px 0 0;overflow:hidden}
+.dayhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px 6px}
+.dayhead h2{margin:0;font-size:15px}
+.stats{margin:2px 0 0;font-size:12.5px;color:var(--color-text-secondary,var(--mt-muted))}
+.list{padding:2px 6px 8px}
+.row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:10px 8px;border-radius:12px}
+.row:hover{background:var(--color-surface-secondary,var(--mt-surface-2))}
+.row+.row{border-top:1px solid var(--color-border,var(--mt-border))}
+.cb{appearance:none;width:21px;height:21px;border-radius:7px;border:1.5px solid var(--color-border,var(--mt-border));
+  background:var(--color-surface,var(--mt-surface));cursor:pointer;display:grid;place-items:center;margin:0;flex:0 0 auto}
+.cb:checked{background:var(--color-success,var(--mt-ok));border-color:transparent}
+.cb:checked::after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;
+  transform:rotate(-45deg) translateY(-1px)}
+.row-main{min-width:0;cursor:text}
+.row-name{font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:7px;flex-wrap:wrap;word-break:break-word}
+.row-time{font-size:12.5px;color:var(--color-text-secondary,var(--mt-muted));margin-top:1px;font-variant-numeric:tabular-nums}
+.tag{font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+  color:var(--color-primary,var(--mt-primary));background:var(--color-primary-soft,var(--mt-soft));
+  border-radius:6px;padding:2px 6px}
+.tag.cal{color:var(--color-text-secondary,var(--mt-muted));background:transparent;
+  border:1px solid var(--color-border,var(--mt-border))}
+.warn{color:var(--color-warning,var(--mt-warn));font-weight:600}
+.row.is-done .row-name{text-decoration:line-through;color:var(--color-text-secondary,var(--mt-muted));font-weight:500}
+.row-more{width:32px;height:32px;border:0;border-radius:9px;background:transparent;
+  color:var(--color-text-secondary,var(--mt-muted));cursor:pointer;font-size:18px;display:grid;place-items:center}
+.row-more:hover{background:var(--color-border,var(--mt-border))}
+.calhead{padding:12px 14px 2px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--color-text-secondary,var(--mt-muted))}
+.row.cal{cursor:default}
+.cal-dot{width:8px;height:8px;border-radius:50%;background:var(--color-text-secondary,var(--mt-muted));margin-left:6px}
+.editor{margin:2px 8px 10px;padding:12px;border:1px solid var(--color-border,var(--mt-border));border-radius:12px;
+  background:var(--color-surface-secondary,var(--mt-surface-2));display:grid;gap:9px}
+.e-times{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.e-actions{display:flex;gap:8px;justify-content:flex-end}
+.e-once-wrap{display:flex;align-items:center;gap:8px;font-size:12.5px;
+  color:var(--color-text-secondary,var(--mt-muted));cursor:pointer}
+.e-once{width:16px;height:16px;accent-color:var(--color-primary,var(--mt-primary))}
+.timeline{padding:8px 14px 16px}
+.tl-scroll{max-height:min(70vh,720px);overflow-y:auto;overflow-x:hidden}
+.tl-wrap{position:relative;margin-left:46px}
+.tl-hour{position:absolute;left:0;right:0;height:64px;border-top:1px solid var(--color-border,var(--mt-border))}
+.tl-hour span{position:absolute;left:-46px;top:-8px;font-size:11px;
+  color:var(--color-text-secondary,var(--mt-muted));font-variant-numeric:tabular-nums}
+.tl-block{position:absolute;border-radius:10px;padding:6px 9px;overflow:hidden;cursor:pointer;text-align:left;
+  background:var(--color-primary-soft,var(--mt-soft));
+  border:1px solid var(--color-primary,var(--mt-primary));border-left-width:3px}
+.tl-block b{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-block i{font-style:normal;font-size:11px;color:var(--color-text-secondary,var(--mt-muted))}
+.tl-block.done{opacity:.55}
+.tl-block.done b{text-decoration:line-through}
+.tl-block.cal{background:var(--color-surface-secondary,var(--mt-surface-2));
+  border:1px dashed var(--color-border,var(--mt-border));border-left:3px solid var(--color-text-secondary,var(--mt-muted));
+  cursor:default}
+.tl-block.clash{box-shadow:inset 0 0 0 1.5px var(--color-warning,var(--mt-warn))}
+.tl-now{position:absolute;left:-6px;right:0;height:2px;background:var(--color-danger,var(--mt-danger));
+  z-index:3;pointer-events:none}
+.tl-gap{position:absolute;left:0;right:0;display:grid;place-items:center;pointer-events:none}
+.tl-gap span{font-size:10.5px;color:var(--color-text-secondary,var(--mt-muted));
+  background:var(--color-surface,var(--mt-surface));padding:1px 7px;border-radius:20px;
+  border:1px dashed var(--color-border,var(--mt-border))}
+.dlg-grid{display:grid;gap:8px}
+.dlg-grid button{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;
+  border-radius:11px;border:1px solid var(--color-border,var(--mt-border));cursor:pointer;font-size:14px;
+  font-weight:600;text-align:left;background:var(--color-surface-secondary,var(--mt-surface-2))}
+.dlg-grid button small{font-weight:500;color:var(--color-text-secondary,var(--mt-muted));font-size:12px}
+.dlg-grid button:hover{border-color:var(--color-primary,var(--mt-primary))}
+#print-root{display:none}
+@media print{
+  .daybar,.addcard,.cross{display:none !important}
+  #print-root{display:block;color:#000}
+  #print-root table{width:100%;border-collapse:collapse}
+  #print-root th,#print-root td{text-align:left;padding:8px 6px;border-bottom:1px solid #ddd;font-size:13px}
+}
+@media (max-width:560px){
+  .advanced{grid-template-columns:1fr 1fr}
+  .advanced .field:first-child{grid-column:1/-1}
+  .chip{min-width:30px;padding:0 5px;font-size:11.5px}
+}
+</style>
 </head>
 <body>
-  <script src="/assets/js/tools-registry.js" defer></script>
-  <div id="site-header"></div>
-
-  <main class="pmd">
-    <nav class="pmd-crumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">/</span>
-      <a href="/tools/?category=time-tools">Time &amp; Productivity</a><span aria-hidden="true">/</span>
-      <span aria-current="page">Plan My Day</span>
-    </nav>
-
-    <div class="pmd-top">
-      <div>
-        <h1>Plan My Day</h1>
-        <p class="pmd-lead">Add your tasks with a from and till time, track what's done, and export the plan when you're ready.</p>
-      </div>
-      <div class="pmd-share">
-        <button class="pmd-btn" id="share-btn" type="button" aria-label="Share this tool">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
-          Share
-        </button>
-        <button class="pmd-btn" id="copy-btn" type="button" aria-label="Copy link to this tool">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Copy link
-        </button>
-      </div>
+<div id="site-header"></div>
+<main class="wrap wrap-narrow">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/?category=time-tools">Time & Productivity</a><span aria-hidden="true">/</span><span aria-current="page">Plan My Day</span></nav>
+  <div class="top">
+    <div>
+      <h1>Plan My Day</h1>
+      <p>Type it in one line. Repeats, timeline and calendar clashes are handled for you.</p>
     </div>
-    <p class="pmd-status" id="share-status" role="status" aria-live="polite"></p>
+  </div>
+  <div class="cross" id="cross" aria-label="Across your tools"></div>
 
-    <section class="pmd-card" aria-labelledby="add-heading">
-      <h2 id="add-heading">Add a task</h2>
-      <form class="pmd-form" id="add-form" novalidate>
-        <div class="pmd-field">
-          <label for="item-name">Item name</label>
-          <input id="item-name" type="text" maxlength="120" placeholder="e.g. Maths" autocomplete="off">
-        </div>
-        <div class="pmd-field">
-          <label for="from-time">From</label>
-          <input id="from-time" type="time">
-        </div>
-        <div class="pmd-field">
-          <label for="till-time">Till</label>
-          <input id="till-time" type="time">
-        </div>
-        <button class="pmd-btn pmd-btn-primary" type="submit">Add</button>
-      </form>
-      <p class="pmd-status" id="form-status" role="status" aria-live="polite"></p>
-    </section>
-
-    <section class="pmd-card" aria-labelledby="plan-heading">
-      <div class="pmd-head">
-        <div>
-          <h2 id="plan-heading">Your plan</h2>
-          <span class="pmd-count" id="count">No tasks yet</span>
-        </div>
-        <div class="pmd-row-actions" style="margin:0">
-          <button class="pmd-btn" id="load-example" type="button">Load example</button>
-          <button class="pmd-btn" id="clear-all" type="button">Clear all</button>
-        </div>
-      </div>
-
-      <div class="pmd-grid" role="table" aria-label="Your tasks">
-        <div class="pmd-thead" role="row">
-          <span role="columnheader" aria-label="Done"></span>
-          <span role="columnheader">Item name</span>
-          <span role="columnheader">From</span>
-          <span role="columnheader">Till</span>
-          <span role="columnheader"></span>
-        </div>
-        <div id="rows" role="rowgroup"></div>
-      </div>
-
-      <div class="pmd-export-bar">
-        <p class="pmd-status" id="export-status" role="status" aria-live="polite"></p>
-        <button class="pmd-btn pmd-btn-primary" id="open-export" type="button">Export</button>
-      </div>
-    </section>
-
-    <section class="pmd-card" aria-labelledby="tools-heading">
-      <h2 id="tools-heading">Suggested tools</h2>
-      <p>These tools pair well with a daily plan.</p>
-      <div class="pmd-tools">
-        <a class="pmd-tool" href="https://mohaktools.com/tools/todo-list/">
-          <span class="pmd-tool-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
-          </span>
-          <span class="pmd-tool-body">
-            <strong>To-Do List</strong>
-            <span>Keep a running list of everything you need to finish, and tick things off as you go.</span>
-            <span class="pmd-tool-go">Open tool →</span>
-          </span>
-        </a>
-        <a class="pmd-tool" href="https://mohaktools.com/tools/habit-tracker/">
-          <span class="pmd-tool-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
-          </span>
-          <span class="pmd-tool-body">
-            <strong>Habit Tracker</strong>
-            <span>Track daily habits like studying, exercise and reading that make your plan stick over time.</span>
-            <span class="pmd-tool-go">Open tool →</span>
-          </span>
-        </a>
-      </div>
-    </section>
-
-    <section class="pmd-card" aria-labelledby="how-heading">
-      <h2 id="how-heading">How it works</h2>
-      <ol class="pmd-steps">
-        <li><strong>Type the item name.</strong> For example, "Maths" or "GK revision".</li>
-        <li><strong>Set From and Till.</strong> Pick when you start and when you expect to finish. Times show in 12-hour format, like 4:30 PM.</li>
-        <li><strong>Click Add.</strong> Tasks are listed in order of their From time.</li>
-        <li><strong>Tick the box when it's done.</strong> The count at the top updates.</li>
-        <li><strong>Export.</strong> Click Export, choose a format, and the file downloads.</li>
-      </ol>
-    </section>
-
-    <section class="pmd-card" aria-labelledby="tips-heading">
-      <h2 id="tips-heading">Tips for a better plan</h2>
-      <ul class="pmd-tips">
-        <li><strong>Keep item names short.</strong> "Maths chapter 4" is easier to act on than a long sentence.</li>
-        <li><strong>Leave gaps between tasks.</strong> A 10-minute break between tasks helps you stay on schedule.</li>
-        <li><strong>Start with the hardest task.</strong> Your focus is usually best at the beginning of a session.</li>
-        <li><strong>Plan the next day at night.</strong> Five minutes of planning saves guesswork in the morning.</li>
-        <li><strong>Export a copy.</strong> A PDF or image of your plan is handy to print or keep on your phone.</li>
-      </ul>
-    </section>
-
-    <section class="pmd-card pmd-about" aria-labelledby="about-heading">
-      <h2 id="about-heading">About Plan My Day</h2>
-      <p>Plan My Day is a simple daily planner that works in your browser. You write each task, give it a from time and a till time, and the table keeps the whole day in one place. It suits study sessions, work blocks, chores and any day where you want to see when each item starts and ends.</p>
-      <p>Times are shown in 12-hour format, such as 9:00 AM or 4:30 PM, so the plan is easy to read at a glance. The table follows your site's light and dark mode, so the text stays readable in both.</p>
-      <p>Your plan is saved in this browser by default. Sign in with Google from Settings to sync it through Firebase across devices. You can use every planner feature without signing in and export your plan as SVG, PDF, CSV, TXT, or JSON.</p>
-    </section>
-
-    <section class="pmd-card pmd-faq" aria-labelledby="faq-heading">
-      <h2 id="faq-heading">Frequently asked questions</h2>
-      <details>
-        <summary>Is Plan My Day free to use?</summary>
-        <p>Yes. It's free, works in your browser, and doesn't need an account.</p>
-      </details>
-      <details>
-        <summary>Why do I need to set a From and Till time?</summary>
-        <p>The times show when each task starts and when you expect to finish it. This makes the plan easy to follow and easy to compare with what actually happened.</p>
-      </details>
-      <details>
-        <summary>Are the times in 12-hour or 24-hour format?</summary>
-        <p>The table always shows 12-hour times with AM or PM. Your device may show the time picker in its own format, but the saved plan and the table use 12-hour format.</p>
-      </details>
-      <details>
-        <summary>Is my plan saved if I close the page?</summary>
-        <p>Yes. Without Google sign-in, your plan stays in the same browser. If you sign in from Settings, it can sync across devices. Clearing browser data removes the local copy, so keep an export backup if needed.</p>
-      </details>
-      <details>
-        <summary>Can I edit a task after adding it?</summary>
-        <p>Not yet. To change a task, delete it with the trash button and add it again with the new details.</p>
-      </details>
-      <details>
-        <summary>Which export format should I choose?</summary>
-        <p>Use PDF to print, SVG for a picture you can share, CSV for Excel or Google Sheets, TXT for a quick plain-text note, and JSON if you want the data for a program.</p>
-      </details>
-      <details>
-        <summary>Does the plan work on my phone?</summary>
-        <p>Yes. On small screens each task stacks into a card, with its From and Till times shown underneath.</p>
-      </details>
-    </section>
-  </main>
-
-  <!-- Export modal -->
-  <div class="pmd-modal" id="export-modal" hidden>
-    <div class="pmd-modal-backdrop" data-close></div>
-    <div class="pmd-modal-box" role="dialog" aria-modal="true" aria-labelledby="export-title">
-      <div class="pmd-modal-head">
-        <h2 id="export-title">Export your plan</h2>
-        <button class="pmd-x" type="button" data-close aria-label="Close export options">×</button>
-      </div>
-      <p>Choose a format. The file downloads to your device.</p>
-      <div class="pmd-formats">
-        <button class="pmd-format" type="button" data-format="svg"><b>SVG</b><span>A picture of your table</span></button>
-        <button class="pmd-format" type="button" data-format="pdf"><b>PDF</b><span>Print it or save as PDF</span></button>
-        <button class="pmd-format" type="button" data-format="csv"><b>CSV</b><span>Open in Excel or Google Sheets</span></button>
-        <button class="pmd-format" type="button" data-format="txt"><b>TXT</b><span>Plain text note</span></button>
-        <button class="pmd-format wide" type="button" data-format="json"><b>JSON</b><span>Structured data for code or apps</span></button>
-      </div>
-      <p class="pmd-status" id="modal-status" role="status" aria-live="polite"></p>
+  <div class="daybar">
+    <button class="icon-btn" id="prev-day" type="button" aria-label="Previous day">‹</button>
+    <div class="datebtn">
+      <strong id="date-title">Today</strong><small id="date-sub"></small>
+      <input type="date" id="date-input" aria-label="Pick a date">
+    </div>
+    <button class="icon-btn" id="next-day" type="button" aria-label="Next day">›</button>
+    <div class="seg vseg" role="group" aria-label="View">
+      <button type="button" data-view="list" aria-pressed="true">List</button>
+      <button type="button" data-view="time" aria-pressed="false">Timeline</button>
     </div>
   </div>
 
-  <!-- Desktop-only bookmark popup -->
-  <div class="pmd-toast" id="bookmark-toast" role="dialog" aria-labelledby="toast-title">
-    <strong id="toast-title">Keep this planner handy</strong>
-    <p>Bookmark this page to come back to your plan in one click. Press Ctrl+D (Cmd+D on Mac).</p>
-    <button class="pmd-btn pmd-btn-primary" id="toast-okay" type="button" style="width:100%">Okay!</button>
-  </div>
+  <section class="card addcard" aria-label="Add a task">
+    <form class="quick" id="quick-form" novalidate>
+      <input id="quick" type="text" autocomplete="off" placeholder="Maths 4-5pm  ·  standup 9:30 30m"
+             aria-label="Add a task in one line">
+      <button class="btn btn-primary" type="submit">Add</button>
+    </form>
+    <button class="linkbtn" id="more-toggle" type="button" aria-expanded="false" aria-controls="advanced">
+      More options
+      <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="advanced" id="advanced" hidden>
+      <div class="field"><label for="f-name">Task</label><input id="f-name" type="text" maxlength="120" placeholder="Deep work"></div>
+      <div class="field"><label for="f-from">From</label><input id="f-from" type="time"></div>
+      <div class="field"><label for="f-till">Till</label><input id="f-till" type="time"></div>
+      <div class="field"><label for="f-repeat">Repeat</label>
+        <select id="f-repeat">
+          <option value="">Doesn't repeat</option>
+          <option value="daily">Every day</option>
+          <option value="weekdays">Mon–Fri</option>
+          <option value="weekly">Every week</option>
+          <option value="custom">Custom…</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-until">Until (optional)</label><input id="f-until" type="date"></div>
+      <div class="custom-rep" id="f-custom" hidden>
+        <div class="rc-row"><span>Every</span>
+          <input type="number" id="f-every" min="1" max="60" value="1" aria-label="Repeat interval">
+          <select id="f-unit" aria-label="Repeat unit">
+            <option value="day">day(s)</option><option value="week">week(s)</option>
+          </select><span id="f-days-label" hidden>on</span>
+        </div>
+        <div class="chips" id="f-days" hidden></div>
+      </div>
+      <div class="adv-actions">
+        <button class="btn" id="adv-cancel" type="button">Cancel</button>
+        <button class="btn btn-primary" id="adv-add" type="button">Add task</button>
+      </div>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
 
-  <div id="site-footer"></div>
-  <script src="/assets/js/theme.js" defer></script>
-  <script src="/assets/js/header.js" defer></script>
-  <script src="/assets/js/footer.js" defer></script>
+  <section class="card daycard" aria-label="Your day">
+    <div class="dayhead">
+      <div><h2 id="list-title">Your plan</h2><p class="stats" id="stats"></p></div>
+      <button class="btn btn-sm" id="menu-btn" type="button" data-menu="day">Options ⋯</button>
+    </div>
+    <div class="list" id="list" role="list"></div>
+    <div class="timeline" id="timeline" hidden></div>
+    <div class="empty" id="empty" hidden>
+      <p>Nothing planned yet.</p>
+      <button class="btn" id="example-btn" type="button">Load an example day</button>
+    </div>
+  </section>
 
-  <script>
-    (() => {
-      "use strict";
-      const SHARE_URL = "https://mohaktools.com/tools/Plan-my-day/";
-      const KEY = "mohaktools-plan-my-day-v5";
-      const CLOUD_KEY = "plan-my-day";
-      const OWNER_KEY = "mt-cloud-owner-plan-my-day";
-      const BOOKMARK_KEY = "mohaktools-plan-my-day-bookmark-dismissed";
-      const EXAMPLE = [
-        { name: "Maths", from: "16:00", till: "17:00" },
-        { name: "Science chapter", from: "17:10", till: "18:10" },
-        { name: "GK revision", from: "18:20", till: "19:00" },
-        { name: "RS Agrawal practice", from: "19:10", till: "20:10" },
-        { name: "History reading", from: "20:20", till: "20:40" },
-        { name: "Book reading", from: "22:10", till: "22:40" }
-      ];
+  <dialog id="export-dialog">
+    <div class="dlg">
+      <h3>Export this day</h3>
+      <p>Save it, print it, or push it to a calendar.</p>
+      <div class="dlg-grid">
+        <button type="button" data-format="ics">Calendar file (.ics) <small>Google, Apple, Outlook</small></button>
+        <button type="button" data-format="print">Print / PDF <small>opens print dialog</small></button>
+        <button type="button" data-format="csv">CSV <small>Excel or Sheets</small></button>
+        <button type="button" data-format="txt">Text <small>plain .txt</small></button>
+        <button type="button" data-format="json">JSON <small>raw data</small></button>
+      </div>
+    </div>
+  </dialog>
+  <div id="print-root"></div>
 
-      let tasks = [];
-      let lastFocus = null;
+<section class="card sec"><h2>How it works</h2><ol class="steps"><li><strong>Type the item name.</strong> For example, "Maths" or "GK revision".</li><li><strong>Set From and Till.</strong> Pick when you start and when you expect to finish. Times show in 12-hour format, like 4:30 PM.</li><li><strong>Click Add.</strong> Tasks are listed in order of their From time.</li><li><strong>Tick the box when it's done.</strong> The count at the top updates.</li><li><strong>Export.</strong> Click Export, choose a format, and the file downloads.</li></ol></section>
+<section class="card sec"><h2>Tips</h2><ul class="tips"><li><strong>Keep item names short.</strong> "Maths chapter 4" is easier to act on than a long sentence.</li><li><strong>Leave gaps between tasks.</strong> A 10-minute break between tasks helps you stay on schedule.</li><li><strong>Start with the hardest task.</strong> Your focus is usually best at the beginning of a session.</li><li><strong>Plan the next day at night.</strong> Five minutes of planning saves guesswork in the morning.</li><li><strong>Export a copy.</strong> A PDF or image of your plan is handy to print or keep on your phone.</li></ul></section>
+<section class="card sec"><h2>About Plan My Day</h2><p>Plan My Day is a simple daily planner that works in your browser. You write each task, give it a from time and a till time, and the table keeps the whole day in one place. It suits study sessions, work blocks, chores and any day where you want to see when each item starts and ends.</p><p>Times are shown in 12-hour format, such as 9:00 AM or 4:30 PM, so the plan is easy to read at a glance. The table follows your site's light and dark mode, so the text stays readable in both.</p><p>Your plan is saved in this browser by default. Sign in with Google from Settings to sync it through Firebase across devices. You can use every planner feature without signing in and export your plan as SVG, PDF, CSV, TXT, or JSON.</p></section>
+<section class="card sec faq"><h2>Frequently asked questions</h2><details><summary>Is Plan My Day free to use?</summary><p>Yes. It's free, works in your browser, and doesn't need an account.</p></details><details><summary>Why do I need to set a From and Till time?</summary><p>The times show when each task starts and when you expect to finish it. This makes the plan easy to follow and easy to compare with what actually happened.</p></details><details><summary>Are the times in 12-hour or 24-hour format?</summary><p>The table always shows 12-hour times with AM or PM. Your device may show the time picker in its own format, but the saved plan and the table use 12-hour format.</p></details><details><summary>Is my plan saved if I close the page?</summary><p>Yes. Without Google sign-in, your plan stays in the same browser. If you sign in from Settings, it can sync across devices. Clearing browser data removes the local copy, so keep an export backup if needed.</p></details><details><summary>Can I edit a task after adding it?</summary><p>Yes. Click the task name to edit it in place, or open the row menu to duplicate, move it to tomorrow or delete it. Repeating tasks can be changed for every day or for this day only.</p></details><details><summary>Which export format should I choose?</summary><p>Use PDF to print, SVG for a picture you can share, CSV for Excel or Google Sheets, TXT for a quick plain-text note, and JSON if you want the data for a program.</p></details><details><summary>Does the plan work on my phone?</summary><p>Yes. On small screens each task stacks into a card, with its From and Till times shown underneath.</p></details></section>
+<section class="card sec"><h2>Suggested tools</h2><p>These tools pair well with Plan My Day.</p><div class="tools-grid"><a class="tool-card" href="/tools/todo-list/"><span class="ic">T</span><span><strong>To-Do List</strong><span>Keep a running list of everything you need to finish, and tick things off as you go.</span></span></a><a class="tool-card" href="/tools/habit-tracker/"><span class="ic">H</span><span><strong>Habit Tracker</strong><span>Track daily habits like studying, exercise and reading that make your plan stick over time.</span></span></a><a class="tool-card" href="/tools/calendar/"><span class="ic">C</span><span><strong>Calendar</strong><span>Month view of events and due tasks, with one-click hand-off to your plan.</span></span></a><a class="tool-card" href="/tools/countdown-timer/"><span class="ic">C</span><span><strong>Countdown Timer</strong><span>A visible timer for focused study or work blocks.</span></span></a></div></section>
+  <p class="stamp">Plan My Day v4.0 · built 23 Dec 2026</p>
+</main>
+<div id="site-footer"></div>
+<div class="pop" id="pop" role="menu" hidden></div>
+<div class="drawer" id="drawer" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const MT = (function(){
+  "use strict";
+  const K = { plan:"mt-plan-my-day-v6", cal:"mohaktools-calendar-v1", todo:"mohaktools-todo-v1" };
+  const CLOUD = { plan:"plan-my-day", cal:"calendar", todo:"todo" };
+  const SITE = { plan:"/tools/Plan-my-day/", cal:"/tools/calendar/", todo:"/tools/todo-list/" };
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const pad = n => String(n).padStart(2, "0");
+  const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const todayStr = () => ymd(new Date());
+  const parseYmd = s => { const p = String(s).split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+  const addDays = (s, n) => { const d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); };
+  const diffDays = (a, b) => Math.round((parseYmd(b) - parseYmd(a)) / 86400000);
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => (
+    { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  const toMin = t => { const p = String(t || "00:00").split(":").map(Number); return p[0] * 60 + p[1]; };
+  const minsToHm = m => { m = ((m % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ":" + pad(m % 60); };
+  const to12 = t => {
+    if(!t) return "";
+    const [h, m] = t.split(":").map(Number);
+    return (h % 12 || 12) + ":" + pad(m) + " " + (h >= 12 ? "PM" : "AM");
+  };
+  const durLabel = m => { if(m <= 0) return "0m"; const h = Math.floor(m / 60), r = m % 60;
+    return (h ? h + "h" : "") + (r ? (h ? " " : "") + r + "m" : ""); };
+  const spanOf = (a, b) => { let d = toMin(b) - toMin(a); if(d < 0) d += 1440; return d || 30; };
 
-      const $ = id => document.getElementById(id);
-      const form = $("add-form"), nameIn = $("item-name"), fromIn = $("from-time"), tillIn = $("till-time");
-      const rows = $("rows"), countEl = $("count"), formStatus = $("form-status"), exportStatus = $("export-status");
-      const shareStatus = $("share-status"), modal = $("export-modal"), modalStatus = $("modal-status");
+  /* ---------- storage ---------- */
+  const defaults = {
+    plan: () => ({ days:{}, recurring:[], skips:{}, doneRec:{}, settings:{ showCal:true } }),
+    cal:  () => ({ events:[], tasks:[], prefs:{}, deletedEvents:{}, deletedTasks:{} }),
+    todo: () => ({ items:[], prefs:{} })
+  };
+  function read(which){
+    try{
+      const raw = JSON.parse(localStorage.getItem(K[which]) || "null");
+      if(raw && typeof raw === "object") return Object.assign(defaults[which](), raw);
+    }catch(e){}
+    return defaults[which]();
+  }
+  const timers = {}, dirty = {};
+  function write(which, data){
+    try{ localStorage.setItem(K[which], JSON.stringify(data)); }
+    catch(e){ toast("Storage full — could not save."); }
+    dirty[which] = true;
+    clearTimeout(timers[which]);
+    timers[which] = setTimeout(() => flush(which), 1200);
+    try{ localStorage.setItem("mt-ping", which + ":" + Date.now()); }catch(e){}
+    return data;
+  }
+  async function flush(which){
+    if(!dirty[which]) return;
+    const acc = window.MohakAccount;
+    if(!acc || !acc.user || typeof acc.saveData !== "function") return;
+    dirty[which] = false;
+    try{ await acc.saveData(CLOUD[which], read(which)); }
+    catch(e){ dirty[which] = true; }
+  }
+  function flushAll(){ Object.keys(K).forEach(flush); }
+  window.addEventListener("beforeunload", flushAll);
+  window.addEventListener("storage", e => {
+    if(e.key === "mt-ping" || e.key === K.plan || e.key === K.cal || e.key === K.todo){
+      document.dispatchEvent(new CustomEvent("mt:data"));
+    }
+  });
 
-      const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-      const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-      const setStatus = (el, msg, type) => { el.textContent = msg; el.className = "pmd-status" + (type ? " " + type : ""); };
+  /* ---------- theme ---------- */
+  function theme(){ return localStorage.getItem("mt-theme") || "system"; }
+  function applyTheme(){
+    const t = theme();
+    const dark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    $$(".seg[data-seg='theme'] button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.theme === t)));
+  }
+  function setTheme(t){ try{ localStorage.setItem("mt-theme", t); }catch(e){} applyTheme(); }
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if(theme() === "system") applyTheme(); });
 
-      // "16:30" -> "4:30 PM"
-      function to12(hhmm) {
-        if (!hhmm) return "";
-        const [h, m] = hhmm.split(":").map(Number);
-        const suffix = h >= 12 ? "PM" : "AM";
-        const h12 = h % 12 || 12;
-        return `${h12}:${String(m).padStart(2, "0")} ${suffix}`;
+  /* ---------- notifications ---------- */
+  function notifCfg(){
+    let c = {};
+    try{ c = JSON.parse(localStorage.getItem("mt-notif") || "{}"); }catch(e){}
+    return { on: !!c.on, lead: c.lead || 10 };
+  }
+  function setNotifCfg(c){ try{ localStorage.setItem("mt-notif", JSON.stringify(c)); }catch(e){} }
+  function canNotify(){ return "Notification" in window && Notification.permission === "granted"; }
+  async function askNotify(){
+    if(!("Notification" in window)) return "unsupported";
+    if(Notification.permission === "granted") return "granted";
+    try{ return await Notification.requestPermission(); }catch(e){ return "denied"; }
+  }
+  function notify(title, body){
+    if(canNotify()){
+      try{ new Notification(title, { body, tag: title + body, icon: "/favicon-96x96.png" }); return; }catch(e){}
+    }
+    toast(title + " — " + body);
+  }
+  function firedKey(){ return "mt-fired-" + todayStr(); }
+  function firedSet(){ try{ return JSON.parse(localStorage.getItem(firedKey()) || "{}"); }catch(e){ return {}; } }
+  function markFired(id){ const f = firedSet(); f[id] = 1;
+    try{ localStorage.setItem(firedKey(), JSON.stringify(f)); }catch(e){} }
+  function reminderTick(){
+    const cfg = notifCfg();
+    if(!cfg.on) return;
+    const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
+    const fired = firedSet();
+    const blocks = planBlocksFor(todayStr());
+    blocks.forEach(b => {
+      if(b.done) return;
+      const start = toMin(b.from), diff = start - nowMin;
+      if(diff > 0 && diff <= cfg.lead && !fired["b:" + b.id]){
+        markFired("b:" + b.id);
+        notify(b.name + " · " + to12(b.from), diff <= 1 ? "Ab shuru karo" : diff + " min me shuru");
       }
-
-      function load() {
-        try {
-          const s = JSON.parse(localStorage.getItem(KEY) || "null");
-          if (s && Array.isArray(s.tasks)) tasks = s.tasks;
-        } catch (e) {}
+    });
+    calEventsFor(todayStr()).forEach(e => {
+      if(e.allDay) return;
+      const start = toMin(e.start), diff = start - nowMin;
+      if(diff > 0 && diff <= cfg.lead && !fired["e:" + e.id]){
+        markFired("e:" + e.id);
+        notify(e.title + " · " + to12(e.start), diff + " min me shuru (Calendar)");
       }
-      function save() {
-        try { localStorage.setItem(KEY, JSON.stringify({ tasks })); } catch (e) {}
-        if (window.MohakAccount?.user) window.MohakAccount.saveData(CLOUD_KEY, { tasks }).catch(() => {});
+    });
+  }
+
+  /* ---------- cross-tool data ---------- */
+  function planBlocksFor(date){
+    const s = read("plan");
+    const out = (s.days[date] || []).map(t => ({ id:t.id, name:t.name, from:t.from, till:t.till,
+      done:!!t.done, virtual:false }));
+    const skips = s.skips[date] || [], doneMap = s.doneRec[date] || {};
+    (s.recurring || []).forEach(r => {
+      if(skips.indexOf(r.id) !== -1 || !occursOn(r, date)) return;
+      out.push({ id:r.id, name:r.name, from:r.from, till:r.till, done:!!doneMap[r.id], virtual:true });
+    });
+    return out.sort((a, b) => a.from.localeCompare(b.from));
+  }
+  function occursOn(r, ds){
+    if(!r.start || ds < r.start) return false;
+    if(r.until && ds > r.until) return false;
+    if(r.repeat === "daily") return true;
+    const dow = parseYmd(ds).getDay();
+    if(r.repeat === "weekdays") return dow >= 1 && dow <= 5;
+    if(r.repeat === "weekly") return dow === parseYmd(r.start).getDay();
+    if(r.repeat === "custom"){
+      const days = r.days || [];
+      if(days.length && days.indexOf(dow) === -1) return false;
+      const every = Math.max(1, r.every || 1), diff = diffDays(r.start, ds);
+      if(diff < 0) return false;
+      if(r.unit === "week"){
+        const ws = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+          x.setDate(x.getDate() - x.getDay()); return x; };
+        const weeks = Math.round((ws(parseYmd(ds)) - ws(parseYmd(r.start))) / 604800000);
+        if(weeks % every !== 0) return false;
+        return days.length ? true : dow === parseYmd(r.start).getDay();
       }
+      return diff % every === 0;
+    }
+    return false;
+  }
+  function calEventsFor(date){
+    const s = read("cal");
+    return (s.events || []).filter(e => e && e.date && calOccurs(e, date)).map(e => {
+      const allDay = !!e.allDay || !e.start || !e.end;
+      let till = e.end;
+      if(!allDay && e.start === e.end) till = minsToHm(toMin(e.start) + 30);
+      return { id:e.id, title:e.title, date:e.date, allDay, start:e.start, end:till,
+        color:e.color || "", location:e.location || "", repeat:e.repeat || "none" };
+    }).sort((a, b) => (a.allDay ? -1 : 0) - (b.allDay ? -1 : 0) || String(a.start).localeCompare(String(b.start)));
+  }
+  function calOccurs(ev, ds){
+    if(ds < ev.date) return false;
+    const rep = ev.repeat || "none";
+    if(rep === "none") return ds === ev.date;
+    const diff = diffDays(ev.date, ds);
+    if(rep === "daily") return true;
+    if(rep === "weekly") return diff % 7 === 0;
+    if(rep === "monthly") return parseYmd(ds).getDate() === parseYmd(ev.date).getDate();
+    if(rep === "yearly"){ const a = parseYmd(ds), b = parseYmd(ev.date);
+      return a.getDate() === b.getDate() && a.getMonth() === b.getMonth(); }
+    return false;
+  }
+  function todoItems(){
+    const s = read("todo");
+    return (s.items || []).slice().sort((a, b) =>
+      (a.done ? 1 : 0) - (b.done ? 1 : 0) || String(a.due || "9999").localeCompare(String(b.due || "9999")));
+  }
+  function openTodos(){ return todoItems().filter(t => !t.done); }
+  function addTodo(o){
+    const s = read("todo");
+    const item = { id: uid(), title: o.title || "Untitled", due: o.due || "", priority: o.priority || "normal",
+      category: o.category || "", notes: o.notes || "", done: false, created: todayStr(),
+      link: o.link || null };
+    s.items.push(item); write("todo", s); return item;
+  }
+  function addEvent(o){
+    const s = read("cal");
+    const ev = { id: uid(), title: o.title || "Event", date: o.date || todayStr(),
+      allDay: !!o.allDay, start: o.allDay ? "" : (o.start || "09:00"), end: o.allDay ? "" : (o.end || "10:00"),
+      color: o.color || "#2563eb", repeat: o.repeat || "none", location: o.location || "",
+      notes: o.notes || "", link: o.link || null };
+    s.events.push(ev); write("cal", s); return ev;
+  }
+  function addBlock(o){
+    const s = read("plan");
+    const date = o.date || todayStr();
+    s.days[date] = s.days[date] || [];
+    const b = { id: uid(), name: o.name || "Block", from: o.from || "09:00", till: o.till || "10:00",
+      done: false, link: o.link || null };
+    s.days[date].push(b); write("plan", s); return b;
+  }
 
-      function sorted() {
-        return tasks.slice().sort((a, b) => a.from.localeCompare(b.from));
+  /* ---------- ui bits ---------- */
+  function toast(msg, action){
+    const t = $("#toast");
+    if(!t) return;
+    if(action){
+      t.innerHTML = '<span>' + esc(msg) + '</span><button type="button" class="toast-btn">' +
+        esc(action.label) + '</button>';
+      t.onclick = e => {
+        if(!e.target.classList || !e.target.classList.contains("toast-btn")) return;
+        t.classList.remove("show"); t.onclick = null; action.run();
+      };
+    } else {
+      t.textContent = msg; t.onclick = null;
+    }
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => { t.classList.remove("show"); t.onclick = null; }, action ? 6000 : 2400);
+  }
+  function closePop(){ const p = $("#pop"); if(p){ p.hidden = true; p._items = null; } }
+  function openPop(anchor, items){
+    const p = $("#pop"); if(!p) return;
+    closePop();
+    p.innerHTML = items.map((it, i) =>
+      '<button class="pop-item' + (it.danger ? " danger" : "") + '" type="button" role="menuitem" data-i="' + i + '">' +
+      '<span>' + esc(it.label) + '</span>' + (it.meta ? '<small>' + esc(it.meta) + '</small>' : '') + '</button>').join("");
+    p.hidden = false;
+    const r = anchor.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
+    let left = Math.min(r.right - w, innerWidth - w - 10); if(left < 10) left = 10;
+    let top = r.bottom + 6; if(top + h > innerHeight - 10) top = Math.max(10, r.top - h - 6);
+    p.style.left = left + "px"; p.style.top = top + "px";
+    p._items = items;
+    p._anchor = anchor;
+  }
+  function renderCross(){
+    const bar = $("#cross"); if(!bar) return;
+    const plan = planBlocksFor(todayStr()).filter(b => !b.done).length;
+    const todos = openTodos().length;
+    const evs = calEventsFor(todayStr()).length;
+    bar.innerHTML =
+      '<a href="' + SITE.plan + '">Plan today <b>' + plan + '</b></a>' +
+      '<a href="' + SITE.todo + '">To-do open <b>' + todos + '</b></a>' +
+      '<a href="' + SITE.cal + '">Calendar today <b>' + evs + '</b></a>';
+  }
+  function settingsHtml(){
+    const cfg = notifCfg(), acc = window.MohakAccount;
+    const user = acc && acc.user;
+    const perm = ("Notification" in window) ? Notification.permission : "unsupported";
+    return '<div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-label="Settings">' +
+      '<div class="rowline"><h2>Settings</h2><button class="icon-btn" type="button" data-close aria-label="Close">×</button></div>' +
+      '<div class="grp"><span>Account</span><div class="acct">' +
+        '<div class="avatar">' + esc(user ? (user.email || "U").charAt(0).toUpperCase() : "?") + '</div>' +
+        '<div>' + (user
+          ? '<strong>' + esc(user.displayName || user.email || "Signed in") + '</strong><br>Firebase sync on'
+          : '<strong>Not signed in</strong><br>Sign in with Google from the site settings panel to sync') +
+        '</div></div></div>' +
+      '<div class="grp"><span>Theme</span><div class="seg" data-seg="theme">' +
+        '<button type="button" data-theme="light">Light</button>' +
+        '<button type="button" data-theme="dark">Dark</button>' +
+        '<button type="button" data-theme="system">System</button></div></div>' +
+      '<div class="grp"><span>Notifications</span>' +
+        '<div class="rowline"><span>Remind me before a task</span>' +
+        '<button class="btn btn-sm" type="button" id="notif-toggle">' + (cfg.on ? "On" : "Off") + '</button></div>' +
+        '<div class="rowline"><span>How early</span><select id="notif-lead">' +
+          [5, 10, 15, 30].map(n => '<option value="' + n + '"' + (cfg.lead === n ? " selected" : "") + '>' + n + ' min</option>').join("") +
+        '</select></div>' +
+        '<p class="note" id="notif-note">' +
+          (perm === "granted" ? "Browser permission granted." :
+           perm === "denied" ? "Blocked in the browser — allow notifications in site settings." :
+           perm === "unsupported" ? "This browser has no notification support." :
+           "Browser will ask for permission when you switch this on.") +
+        '</p>' +
+        '<button class="btn btn-sm" type="button" id="notif-test">Send a test</button>' +
+      '</div>' +
+      '<div class="grp"><span>Tools</span>' +
+        '<a class="btn" href="' + SITE.plan + '">Plan My Day</a>' +
+        '<a class="btn" href="' + SITE.todo + '">To-Do List</a>' +
+        '<a class="btn" href="' + SITE.cal + '">Calendar</a>' +
+      '</div>' +
+      '<p class="note">Data stays in this browser and syncs to Firebase when you are signed in.</p>' +
+    '</div>';
+  }
+  function openSettings(){
+    const d = $("#drawer"); if(!d) return;
+    d.innerHTML = settingsHtml(); d.hidden = false;
+    d.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", () => { d.hidden = true; }));
+    d.querySelectorAll("[data-seg='theme'] button").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.theme === theme()));
+      b.addEventListener("click", () => { setTheme(b.dataset.theme); });
+    });
+    const tg = d.querySelector("#notif-toggle");
+    tg.addEventListener("click", async () => {
+      const c = notifCfg();
+      if(c.on){ c.on = false; setNotifCfg(c); tg.textContent = "Off"; toast("Reminders off."); return; }
+      const p = await askNotify();
+      if(p === "granted" || p === "unsupported"){
+        c.on = true; setNotifCfg(c); tg.textContent = "On";
+        toast(p === "granted" ? "Reminders on." : "Reminders on (in-page only).");
+        const n = d.querySelector("#notif-note");
+        if(n) n.textContent = p === "granted" ? "Browser permission granted." : "In-page reminders only.";
+      } else {
+        toast("Notifications blocked — allow them in your browser settings.");
+        const n = d.querySelector("#notif-note"); if(n) n.textContent = "Blocked in the browser.";
       }
+    });
+    d.querySelector("#notif-lead").addEventListener("change", e => {
+      const c = notifCfg(); c.lead = +e.target.value; setNotifCfg(c); toast("Reminder lead set to " + c.lead + " min.");
+    });
+    d.querySelector("#notif-test").addEventListener("click", () => notify("Test reminder", "Aapke reminders kaam kar rahe hain."));
+  }
 
-      function render() {
-        const list = sorted();
-        const done = list.filter(t => t.done).length;
-        countEl.textContent = list.length ? `${done} of ${list.length} done` : "No tasks yet";
-        rows.innerHTML = list.length ? list.map(t => `
-          <div class="pmd-trow${t.done ? " done" : ""}" role="row" data-id="${t.id}">
-            <input type="checkbox" aria-label="Mark ${esc(t.name)} as done" ${t.done ? "checked" : ""}>
-            <span class="pmd-name" role="cell">${esc(t.name)}</span>
-            <span class="pmd-time pmd-from" role="cell"><span class="pmd-time-label">From</span>${to12(t.from)}</span>
-            <span class="pmd-time pmd-till" role="cell"><span class="pmd-time-label">Till</span>${to12(t.till)}</span>
-            <button class="pmd-del" type="button" aria-label="Delete ${esc(t.name)}">×</button>
-          </div>`).join("")
-          : `<div class="pmd-empty">Nothing here yet. Add your first task above, or click Load example.</div>`;
+  /* ---------- fallback chrome ---------- */
+  /* ---------- boot ---------- */
+  function boot(page){
+    if(!document.documentElement.getAttribute("data-theme"))
+      document.documentElement.setAttribute("data-theme", "light");
+    document.addEventListener("click", e => {
+      const p = $("#pop");
+      if(!p || p.hidden) return;
+      if(p.contains(e.target)) return;
+      if(p._anchor && p._anchor.contains(e.target)) return;   // the button that opened it
+      closePop();
+    });
+    const pop = $("#pop");
+    if(pop) pop.addEventListener("click", e => {
+      const b = e.target.closest(".pop-item"); if(!b) return;
+      const it = (pop._items || [])[+b.dataset.i]; closePop();
+      if(it && it.run) it.run();
+    });
+    const sb = $("#settings-btn");
+    if(sb) sb.addEventListener("click", openSettings);
+    document.addEventListener("keydown", e => {
+      if(e.key === "Escape"){ closePop(); const d = $("#drawer"); if(d) d.hidden = true; }
+    });
+    document.addEventListener("mt:data", () => { renderCross(); document.dispatchEvent(new CustomEvent("mt:refresh")); });
+    renderCross();
+    // first visit on a new device: fill an empty local store from Firebase
+    (async () => {
+      const acc = window.MohakAccount;
+      if(!acc || !acc.user || typeof acc.loadData !== "function") return;
+      let pulled = false;
+      for(const which of Object.keys(K)){
+        const local = localStorage.getItem(K[which]);
+        if(local && local !== "null") continue;
+        try{
+          const cloud = await acc.loadData(CLOUD[which]);
+          if(cloud && typeof cloud === "object"){
+            localStorage.setItem(K[which], JSON.stringify(cloud));
+            pulled = true;
+          }
+        }catch(e){}
       }
-
-      form.addEventListener("submit", e => {
-        e.preventDefault();
-        const name = nameIn.value.trim(), from = fromIn.value, till = tillIn.value;
-        if (!name) { setStatus(formStatus, "Type an item name first.", "error"); nameIn.focus(); return; }
-        if (!from) { setStatus(formStatus, "Pick a From time.", "error"); fromIn.focus(); return; }
-        if (!till) { setStatus(formStatus, "Pick a Till time.", "error"); tillIn.focus(); return; }
-        if (till <= from) { setStatus(formStatus, "Till must be later than From.", "error"); tillIn.focus(); return; }
-        tasks.push({ id: uid(), name, from, till, done: false });
-        save(); render();
-        nameIn.value = ""; fromIn.value = ""; tillIn.value = "";
-        setStatus(formStatus, `Added ${name}, ${to12(from)} to ${to12(till)}.`, "success");
-        nameIn.focus();
-      });
-
-      rows.addEventListener("change", e => {
-        if (e.target.type !== "checkbox") return;
-        const t = tasks.find(x => x.id === e.target.closest(".pmd-trow").dataset.id);
-        if (t) { t.done = e.target.checked; save(); render(); }
-      });
-      rows.addEventListener("click", e => {
-        if (!e.target.classList.contains("pmd-del")) return;
-        const id = e.target.closest(".pmd-trow").dataset.id;
-        tasks = tasks.filter(x => x.id !== id);
-        save(); render();
-      });
-
-      $("load-example").addEventListener("click", () => {
-        if (tasks.length && !confirm("Replace your current plan with the example?")) return;
-        tasks = EXAMPLE.map(x => ({ id: uid(), name: x.name, from: x.from, till: x.till, done: false }));
-        save(); render();
-        setStatus(exportStatus, "Example loaded.", "success");
-      });
-      $("clear-all").addEventListener("click", () => {
-        if (tasks.length && confirm("Clear all tasks?")) { tasks = []; save(); render(); }
-      });
-
-      // ---------- Export ----------
-      function isDark() {
-        const t = document.documentElement.getAttribute("data-theme");
-        if (t === "dark") return true;
-        if (t === "light") return false;
-        return window.matchMedia("(prefers-color-scheme: dark)").matches;
-      }
-      function download(name, content, type) {
-        const url = URL.createObjectURL(new Blob([content], { type }));
-        const a = document.createElement("a");
-        a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }
-      const csvCell = v => '"' + String(v).replace(/"/g, '""') + '"';
-
-      function buildSVG() {
-        const dark = isDark();
-        const bg = dark ? "#000000" : "#ffffff", ink = dark ? "#ffffff" : "#000000";
-        const line = dark ? "#2b2b2b" : "#e5e7eb", head = dark ? "#9ca3af" : "#6b7280";
-        const list = sorted();
-        const w = 640, top = 96, rowH = 40;
-        const h = top + Math.max(list.length, 1) * rowH + 24;
-        const body = list.length ? list.map((t, i) => {
-          const y = top + i * rowH;
-          return `<text x="24" y="${y + 25}" font-family="Arial, sans-serif" font-size="15" fill="${t.done ? head : ink}">${t.done ? "✓ " : ""}${esc(t.name)}</text>` +
-            `<text x="330" y="${y + 25}" font-family="Arial, sans-serif" font-size="15" fill="${ink}">${esc(to12(t.from))}</text>` +
-            `<text x="470" y="${y + 25}" font-family="Arial, sans-serif" font-size="15" fill="${ink}">${esc(to12(t.till))}</text>` +
-            `<line x1="24" x2="${w - 24}" y1="${y + rowH}" y2="${y + rowH}" stroke="${line}"/>`;
-        }).join("") : `<text x="24" y="${top + 25}" font-family="Arial, sans-serif" font-size="15" fill="${head}">No tasks yet</text>`;
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">` +
-          `<rect width="100%" height="100%" fill="${bg}"/>` +
-          `<text x="24" y="40" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="${ink}">My Day Plan</text>` +
-          `<text x="24" y="66" font-family="Arial, sans-serif" font-size="13" fill="${head}">Item name</text>` +
-          `<text x="330" y="66" font-family="Arial, sans-serif" font-size="13" fill="${head}">From</text>` +
-          `<text x="470" y="66" font-family="Arial, sans-serif" font-size="13" fill="${head}">Till</text>` +
-          `<line x1="24" x2="${w - 24}" y1="78" y2="78" stroke="${ink}"/>` + body + `</svg>`;
-      }
-
-      function buildPrintHTML() {
-        const list = sorted();
-        const body = list.map(t => `<tr><td>${t.done ? "☑" : "☐"} ${esc(t.name)}</td><td>${esc(to12(t.from))}</td><td>${esc(to12(t.till))}</td></tr>`).join("");
-        return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>My Day Plan</title>
-<style>body{font-family:Arial,sans-serif;padding:40px;color:#000;background:#fff}h1{margin:0 0 20px}table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left;font-size:15px}th{font-size:12px;text-transform:uppercase;color:#555}</style>
-</head><body><h1>My Day Plan</h1><table><tr><th>Item name</th><th>From</th><th>Till</th></tr>${body || '<tr><td colspan="3">No tasks yet</td></tr>'}</table></body></html>`;
-      }
-
-      function runExport(fmt) {
-        if (fmt === "pdf") {
-          const w = window.open("", "_blank");
-          if (!w) { setStatus(modalStatus, "Allow pop-ups to save a PDF, then try again.", "error"); return; }
-          w.document.write(buildPrintHTML()); w.document.close(); w.focus(); w.print();
-          closeModal();
-          setStatus(exportStatus, 'Choose "Save as PDF" in the print dialog.', "success");
-          return;
-        }
-        const list = sorted();
-        const files = {
-          svg: () => download("my-day-plan.svg", buildSVG(), "image/svg+xml"),
-          csv: () => download("my-day-plan.csv", "Item name,From,Till,Status\n" +
-            list.map(t => [csvCell(t.name), csvCell(to12(t.from)), csvCell(to12(t.till)), csvCell(t.done ? "Done" : "To do")].join(",")).join("\n"), "text/csv"),
-          txt: () => download("my-day-plan.txt", "My Day Plan\n\n" +
-            list.map(t => `[${t.done ? "x" : " "}] ${t.name} | From ${to12(t.from)} | Till ${to12(t.till)}`).join("\n") + "\n", "text/plain"),
-          json: () => download("my-day-plan.json", JSON.stringify({ tasks: list.map(({ name, from, till, done }) => ({ name, from: to12(from), till: to12(till), done })) }, null, 2), "application/json")
-        };
-        files[fmt]();
-        closeModal();
-        setStatus(exportStatus, `Downloaded my-day-plan.${fmt}.`, "success");
-      }
-
-      function openModal() {
-        lastFocus = document.activeElement;
-        modal.hidden = false;
-        document.body.classList.add("pmd-lock");
-        setStatus(modalStatus, "");
-        modal.querySelector(".pmd-format").focus();
-      }
-      function closeModal() {
-        modal.hidden = true;
-        document.body.classList.remove("pmd-lock");
-        if (lastFocus) lastFocus.focus();
-      }
-      $("open-export").addEventListener("click", openModal);
-      modal.addEventListener("click", e => {
-        if (e.target.hasAttribute("data-close")) return closeModal();
-        const btn = e.target.closest("[data-format]");
-        if (btn) runExport(btn.dataset.format);
-      });
-      document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
-
-      // ---------- Share and copy ----------
-      async function copyLink() {
-        try { await navigator.clipboard.writeText(SHARE_URL); return true; }
-        catch (e) {
-          const ta = document.createElement("textarea");
-          ta.value = SHARE_URL; document.body.appendChild(ta); ta.select();
-          const ok = document.execCommand("copy"); ta.remove(); return ok;
-        }
-      }
-      $("copy-btn").addEventListener("click", async () => {
-        setStatus(shareStatus, (await copyLink()) ? "Link copied." : "Couldn't copy. Copy it from the address bar.", "success");
-      });
-      $("share-btn").addEventListener("click", async () => {
-        if (navigator.share) {
-          try { await navigator.share({ title: "Plan My Day – MohakTools", text: "Plan your day with tasks and times.", url: SHARE_URL }); return; }
-          catch (e) { if (e.name === "AbortError") return; }
-        }
-        setStatus(shareStatus, (await copyLink()) ? "Link copied. Paste it anywhere to share." : "Couldn't copy the link.", "success");
-      });
-
-      // ---------- Desktop-only bookmark popup ----------
-      const toast = $("bookmark-toast");
-      const desktop = window.matchMedia("(min-width: 900px) and (hover: hover)");
-      $("toast-okay").addEventListener("click", () => {
-        toast.classList.remove("show");
-        try { localStorage.setItem(BOOKMARK_KEY, "1"); } catch (e) {}
-      });
-      let dismissed = false;
-      try { dismissed = localStorage.getItem(BOOKMARK_KEY) === "1"; } catch (e) {}
-      if (desktop.matches && !dismissed) setTimeout(() => toast.classList.add("show"), 8000);
-
-      document.addEventListener("mohaktools:account-state", async event => {
-        const account = window.MohakAccount, uid = event.detail?.user?.uid;
-        if (!event.detail?.signedIn || !account || !uid) return;
-        try {
-          const previousOwner = localStorage.getItem(OWNER_KEY);
-          if (previousOwner && previousOwner !== uid) { tasks = []; localStorage.removeItem(KEY); }
-          localStorage.setItem(OWNER_KEY, uid);
-          const cloudPlan = await account.loadData(CLOUD_KEY);
-          if (cloudPlan && Array.isArray(cloudPlan.tasks)) {
-            const merged = new Map(tasks.map(task => [task.id, task]));
-            cloudPlan.tasks.filter(t => t && typeof t.name === "string" && typeof t.from === "string" && typeof t.till === "string").forEach(task => merged.set(task.id, task));
-            tasks = [...merged.values()];
-            localStorage.setItem(KEY, JSON.stringify({ tasks }));
-            render();
-            save();
-          } else save();
-        } catch (e) { /* Local planner remains available when cloud sync is offline. */ }
-      });
-      if (window.MohakAccount?.user) document.dispatchEvent(new CustomEvent("mohaktools:account-state", { detail: { signedIn: true, user: window.MohakAccount.user } }));
-
-      load(); render();
+      if(pulled) document.dispatchEvent(new CustomEvent("mt:data"));
     })();
-  </script>
+    setInterval(reminderTick, 30000);
+    setTimeout(reminderTick, 3000);
+    document.addEventListener("mohaktools:account-state", () => renderCross());
+  }
+
+  return { $, $$, K, SITE, pad, ymd, todayStr, parseYmd, addDays, diffDays, uid, esc,
+    toMin, minsToHm, to12, durLabel, spanOf, read, write, flush, theme, setTheme, applyTheme,
+    notifCfg, setNotifCfg, askNotify, notify, reminderTick,
+    planBlocksFor, calEventsFor, calOccurs, occursOn, todoItems, openTodos,
+    addTodo, addEvent, addBlock, toast, openPop, closePop, renderCross, openSettings, boot };
+})();
+
+
+(function(){
+  "use strict";
+  const { $, $$, esc, pad, todayStr, parseYmd, addDays, diffDays, uid, toMin, minsToHm, to12,
+          durLabel, spanOf, read, write, toast, openPop, calEventsFor, occursOn, addTodo } = MT;
+  const WEEK = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+  let date = todayStr(), view = "list", editing = null;
+
+  const plan = () => read("plan");
+  const savePlan = s => write("plan", s);
+
+  /* ---------- recurrence ---------- */
+  function tasksFor(ds){
+    const s = plan();
+    const out = (s.days[ds] || []).map(t => ({ id:t.id, name:t.name, from:t.from, till:t.till,
+      done:!!t.done, virtual:false }));
+    const skips = s.skips[ds] || [], doneMap = s.doneRec[ds] || {};
+    (s.recurring || []).forEach(r => {
+      if(skips.indexOf(r.id) !== -1 || !occursOn(r, ds)) return;
+      out.push({ id:r.id, name:r.name, from:r.from, till:r.till, done:!!doneMap[r.id], virtual:true,
+        repeat:r.repeat, every:r.every, unit:r.unit, days:r.days });
+    });
+    return out.sort((a, b) => a.from.localeCompare(b.from) || a.name.localeCompare(b.name));
+  }
+  function repeatLabel(rep, every, unit, days){
+    if(rep === "daily") return "Daily";
+    if(rep === "weekdays") return "Mon–Fri";
+    if(rep === "weekly") return "Weekly";
+    if(rep === "custom"){
+      every = Math.max(1, every || 1);
+      if(days && days.length) return (every > 1 ? every + "w · " : "") + days.map(d => DOW[d]).join(", ");
+      return "Every " + every + " " + unit + (every > 1 ? "s" : "");
+    }
+    return "";
+  }
+
+  /* ---------- quick parse ---------- */
+  function parseQuick(raw){
+    let text = " " + raw.replace(/\s+/g, " ").trim() + " ";
+    let from = null, till = null, bare = false;
+    const cut = [];
+    const duro = /(\d+(?:\.\d+)?)\s*(m|min|mins|minute|minutes|h|hr|hrs|hour|hours)\b/i.exec(text);
+    const dur = duro ? (/^h/.test(duro[2].toLowerCase()) ? Math.round(parseFloat(duro[1]) * 60)
+                                                   : Math.round(parseFloat(duro[1]))) : null;
+    const rre = /(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?\s*(?:-|–|—|to|till|until)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?/i;
+    let m = rre.exec(text);
+    if(m){
+      const marked = /(am|pm|a\.m\.|p\.m\.)/i.test(m[0]) || m[0].indexOf(":") !== -1 ||
+                     /(^|\s)(to|till|until)(\s|$)/i.test(m[0]);
+      if(!marked){ bare = true; m = null; }
+    }
+    if(m){
+      let sMer = (m[3] || "").replace(/\./g, "").toLowerCase();
+      let eMer = (m[6] || "").replace(/\./g, "").toLowerCase();
+      if(!sMer && eMer) sMer = eMer;
+      if(!eMer && sMer) eMer = sMer;
+      const to24 = (h, mer) => mer === "pm" ? (h % 12) * 60 + 720 : mer === "am" ? (h % 12) * 60 : h * 60;
+      let s24 = to24(+m[1], sMer) + (m[2] ? +m[2] : 0);
+      let e24 = to24(+m[4], eMer) + (m[5] ? +m[5] : 0);
+      if(!sMer && !eMer){ if(s24 < 480) s24 += 720; if(e24 <= s24) e24 += 720; }
+      else if(e24 <= s24) e24 += 720;
+      from = minsToHm(s24); till = minsToHm(e24);
+      cut.push([m.index, m.index + m[0].length]);
+    }
+    if(!from){
+      const s1 = /(^|\s)(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)/i.exec(text);
+      let st = null;
+      if(s1){
+        const mer = (s1[4] || "").replace(/\./g, "").toLowerCase();
+        st = (mer === "pm" ? (+s1[2] % 12) * 60 + 720 : mer === "am" ? (+s1[2] % 12) * 60 : +s1[2] * 60) +
+             (s1[3] ? +s1[3] : 0);
+        cut.push([s1.index + s1[1].length, s1.index + s1[0].length]);
+      } else {
+        const s2 = /(^|\s)(\d{1,2}):(\d{2})(?!\d)/.exec(text);
+        if(s2){
+          let hh = +s2[2]; if(hh < 8) hh += 12;
+          st = hh * 60 + +s2[3];
+          cut.push([s2.index + s2[1].length, s2.index + s2[0].length]);
+        }
+      }
+      if(st !== null){
+        from = minsToHm(st); till = minsToHm(st + (dur || 60));
+        if(duro) cut.push([duro.index, duro.index + duro[0].length]);
+      }
+    } else if(duro){ cut.push([duro.index, duro.index + duro[0].length]); }
+
+    let name = text;
+    cut.sort((a, b) => b[0] - a[0]).forEach(c => { name = name.slice(0, c[0]) + " " + name.slice(c[1]); });
+    name = name.replace(/\s+/g, " ").replace(/^[\s,\-–—:]+|[\s,\-–—:]+$/g, "").trim();
+    return { name, from, till, bare };
+  }
+
+  /* ---------- render ---------- */
+  const showCal = () => plan().settings.showCal !== false;
+  function dayTitle(ds){
+    const t = todayStr();
+    if(ds === t) return "Today";
+    if(ds === addDays(t, 1)) return "Tomorrow";
+    if(ds === addDays(t, -1)) return "Yesterday";
+    return "Your plan";
+  }
+  const daySub = ds => { const d = parseYmd(ds);
+    return WEEK[d.getDay()].slice(0, 3) + ", " + d.getDate() + " " + MON[d.getMonth()] + " " + d.getFullYear(); };
+
+  function render(){
+    const list = tasksFor(date), cal = showCal() ? calEventsFor(date) : [];
+    $("#date-input").value = date;
+    $("#date-title").textContent = dayTitle(date);
+    $("#date-sub").textContent = daySub(date);
+    const done = list.filter(t => t.done).length;
+    const planned = list.reduce((a, t) => a + spanOf(t.from, t.till), 0);
+    let stat = list.length ? done + " of " + list.length + " done · " + durLabel(planned) + " planned" : "No tasks yet";
+    if(cal.length) stat += " · " + cal.length + " from calendar";
+    $("#stats").textContent = stat;
+    $("#list").hidden = view !== "list";
+    $("#timeline").hidden = view !== "time";
+    $("#empty").hidden = (list.length + cal.length) > 0;
+    if(view === "list") renderList(list, cal); else renderTimeline(list, cal);
+    MT.renderCross();
+  }
+
+  function clashFor(t, cal){
+    const s = toMin(t.from), e = s + spanOf(t.from, t.till);
+    for(const c of cal){
+      if(c.allDay || !c.start) continue;
+      const cs = toMin(c.start), ce = cs + spanOf(c.start, c.end);
+      if(s < ce && cs < e) return c;
+    }
+    return null;
+  }
+
+  function renderList(list, cal){
+    let html = list.map(t => {
+      const tag = t.repeat ? '<span class="tag">' + esc(repeatLabel(t.repeat, t.every, t.unit, t.days)) + '</span>' : "";
+      const clash = clashFor(t, cal);
+      const cName = clash ? (clash.title.length > 20 ? clash.title.slice(0, 20) + "…" : clash.title) : "";
+      const note = clash ? ' · <span class="warn">overlaps ' + esc(cName) + '</span>' : "";
+      let row = '<div class="row' + (t.done ? " is-done" : "") + '" role="listitem" data-id="' + t.id +
+        '" data-v="' + (t.virtual ? 1 : 0) + '">' +
+        '<input class="cb" type="checkbox" ' + (t.done ? "checked" : "") + ' aria-label="Mark ' + esc(t.name) + ' done">' +
+        '<div class="row-main" data-act="edit"><div class="row-name">' + esc(t.name) + tag + '</div>' +
+        '<div class="row-time">' + to12(t.from) + " – " + to12(t.till) + " · " + durLabel(spanOf(t.from, t.till)) + note + '</div></div>' +
+        '<button class="row-more" type="button" data-act="menu" aria-label="Options for ' + esc(t.name) + '">⋯</button></div>';
+      if(editing === t.id) row += editorHtml(t);
+      return row;
+    }).join("");
+    if(cal.length){
+      html += '<div class="calhead">From your calendar</div>' + cal.map(c => {
+        const when = c.allDay ? "All day" : to12(c.start) + " – " + to12(c.end);
+        return '<div class="row cal" role="listitem"><span class="cal-dot"></span><div class="row-main">' +
+          '<div class="row-name">' + esc(c.title) + '<span class="tag cal">Calendar</span></div>' +
+          '<div class="row-time">' + when + (c.location ? " · " + esc(c.location) : "") + '</div></div><span></span></div>';
+      }).join("");
+    }
+    $("#list").innerHTML = html;
+  }
+
+  function dayChips(sel){
+    return DOW.map((d, i) => '<button class="chip" type="button" data-dow="' + i + '" aria-pressed="' +
+      (sel.indexOf(i) !== -1 ? "true" : "false") + '">' + d + '</button>').join("");
+  }
+  function editorHtml(t){
+    const rep = t.repeat || "";
+    const opts = [["", "Doesn't repeat"], ["daily", "Every day"], ["weekdays", "Mon–Fri"],
+      ["weekly", "Every week"], ["custom", "Custom…"]]
+      .map(o => '<option value="' + o[0] + '"' + (o[0] === rep ? " selected" : "") + '>' + o[1] + '</option>').join("");
+    return '<div class="editor" data-id="' + t.id + '" data-v="' + (t.virtual ? 1 : 0) + '">' +
+      '<input class="e-name" type="text" maxlength="120" value="' + esc(t.name) + '" aria-label="Task name">' +
+      '<div class="e-times"><input class="e-from" type="time" value="' + t.from + '" aria-label="From">' +
+      '<span>to</span><input class="e-till" type="time" value="' + t.till + '" aria-label="Till"></div>' +
+      '<div class="field"><label>Repeats</label><select class="e-rep">' + opts + '</select></div>' +
+      '<div class="custom-rep e-custom"' + (rep === "custom" ? "" : " hidden") + '>' +
+        '<div class="rc-row"><span>Every</span>' +
+        '<input type="number" class="e-every" min="1" max="60" value="' + (t.every || 1) + '">' +
+        '<select class="e-unit"><option value="day"' + ((t.unit || "day") === "day" ? " selected" : "") + '>day(s)</option>' +
+        '<option value="week"' + (t.unit === "week" ? " selected" : "") + '>week(s)</option></select></div>' +
+        '<div class="chips e-days">' + dayChips(t.days || []) + '</div></div>' +
+      (t.virtual ? '<label class="e-once-wrap"><input type="checkbox" class="e-once"> Change only this day</label>' : "") +
+      '<div class="e-actions"><button class="btn" type="button" data-act="cancel">Cancel</button>' +
+      '<button class="btn btn-primary" type="button" data-act="save">Save</button></div></div>';
+  }
+
+  function layoutLanes(items){
+    items.forEach(it => { it.ve = Math.max(it.e, it.s + 21); });
+    const clusters = []; let cur = [], curEnd = -1;
+    items.forEach(it => {
+      if(cur.length && it.s >= curEnd){ clusters.push(cur); cur = []; curEnd = -1; }
+      cur.push(it); curEnd = Math.max(curEnd, it.ve);
+    });
+    if(cur.length) clusters.push(cur);
+    clusters.forEach(cl => {
+      const lanes = [];
+      cl.forEach(it => {
+        let li = -1;
+        for(let k = 0; k < lanes.length; k++){ if(lanes[k] <= it.s){ li = k; break; } }
+        if(li === -1){ lanes.push(it.ve); li = lanes.length - 1; } else { lanes[li] = it.ve; }
+        it.lane = li;
+      });
+      cl.forEach(it => { it.lanes = lanes.length; });
+    });
+  }
+
+  function renderTimeline(list, cal){
+    const el = $("#timeline");
+    if(!list.length && !cal.length){ el.innerHTML = ""; return; }
+    const items = [];
+    list.forEach(t => {
+      const s = toMin(t.from);
+      items.push({ kind:"task", id:t.id, name:t.name, done:t.done, s, e:s + spanOf(t.from, t.till),
+        clash: !!clashFor(t, cal) });
+    });
+    cal.forEach(c => {
+      if(c.allDay || !c.start) return;
+      const s = toMin(c.start);
+      items.push({ kind:"cal", id:c.id, name:c.title, done:false, s, e:s + spanOf(c.start, c.end) });
+    });
+    items.sort((a, b) => a.s - b.s || a.e - b.e);
+    const startMin = Math.min(...items.map(i => i.s)), endMin = Math.max(...items.map(i => i.e));
+    let sh = Math.floor(startMin / 60); if(sh > 8) sh -= 1; if(sh < 0) sh = 0;
+    let eh = Math.min(24, Math.ceil(endMin / 60) + 1); if(eh < 12) eh = 12;
+    const winStart = sh * 60, winEnd = eh * 60, H = 64;
+    layoutLanes(items);
+
+    let html = '<div class="tl-scroll"><div class="tl-wrap" style="height:' + ((winEnd - winStart) / 60 * H + 14) + 'px">';
+    for(let h = sh; h <= eh; h++){
+      html += '<div class="tl-hour" style="top:' + ((h * 60 - winStart) / 60 * H) + 'px"><span>' +
+        to12(pad(h % 24) + ":00") + '</span></div>';
+    }
+    const busy = items.map(i => [Math.max(i.s, winStart), Math.min(i.e, winEnd)]).filter(b => b[1] > b[0])
+      .sort((a, b) => a[0] - b[0]);
+    const merged = [];
+    busy.forEach(b => {
+      const last = merged[merged.length - 1];
+      if(last && b[0] <= last[1]) last[1] = Math.max(last[1], b[1]); else merged.push([b[0], b[1]]);
+    });
+    let cursor = winStart;
+    merged.forEach(b => {
+      if(b[0] - cursor >= 20){
+        const mid = (cursor + b[0]) / 2;
+        html += '<div class="tl-gap" style="top:' + ((mid - winStart) / 60 * H - 9) + 'px"><span>' +
+          durLabel(b[0] - cursor) + ' free</span></div>';
+      }
+      cursor = Math.max(cursor, b[1]);
+    });
+    if(winEnd - cursor >= 20){
+      const mid = (cursor + winEnd) / 2;
+      html += '<div class="tl-gap" style="top:' + ((mid - winStart) / 60 * H - 9) + 'px"><span>' +
+        durLabel(winEnd - cursor) + ' free</span></div>';
+    }
+    items.forEach(it => {
+      const top = (Math.max(it.s, winStart) - winStart) / 60 * H;
+      let hgt = (Math.min(it.e, winEnd) - Math.max(it.s, winStart)) / 60 * H;
+      if(hgt < 22) hgt = 22;
+      const laneW = 100 / (it.lanes || 1);
+      html += '<div class="tl-block' + (it.kind === "cal" ? " cal" : "") + (it.done ? " done" : "") +
+        (it.clash ? " clash" : "") + '" data-id="' + it.id + '" data-k="' + it.kind + '" style="top:' + top +
+        'px;height:' + hgt + 'px;left:calc(' + (it.lane * laneW) + '% + 2px);width:calc(' + laneW + '% - 6px)" title="' +
+        esc(it.name) + '"><b>' + esc(it.name) + '</b><i>' + to12(minsToHm(it.s)) + ' · ' + durLabel(it.e - it.s) + '</i></div>';
+    });
+    if(date === todayStr()){
+      const n = new Date(), nowMin = n.getHours() * 60 + n.getMinutes();
+      if(nowMin >= winStart && nowMin <= winEnd){
+        html += '<div class="tl-now" style="top:' + ((nowMin - winStart) / 60 * H) + 'px"></div>';
+      }
+    }
+    html += '</div></div>';
+    const prev = el.querySelector(".tl-scroll"), keep = prev ? prev.scrollTop : 0;
+    el.innerHTML = html;
+    const next = el.querySelector(".tl-scroll"); if(next) next.scrollTop = keep;
+  }
+
+  /* ---------- mutations ---------- */
+  function setStatus(msg, kind){ const el = $("#status"); el.textContent = msg || ""; el.className = "status" + (kind ? " " + kind : ""); }
+
+  function addTask(name, from, till, repeat, until, rule){
+    if(!name){ setStatus("Give the task a name.", "err"); return false; }
+    if(!from || !till){ setStatus("Pick a From and Till time.", "err"); return false; }
+    if(from === till){ setStatus("From and Till can't match.", "err"); return false; }
+    const s = plan();
+    if(repeat){
+      const r = { id: uid(), name, from, till, repeat, start: date, until: until || "" };
+      if(repeat === "custom"){
+        r.every = Math.max(1, parseInt(rule && rule.every, 10) || 1);
+        r.unit = (rule && rule.unit) || "day";
+        r.days = (rule && rule.days) || [];
+      }
+      s.recurring.push(r);
+      setStatus("Added " + name + " — repeats " + repeatLabel(r.repeat, r.every, r.unit, r.days).toLowerCase() + ".", "ok");
+    } else {
+      s.days[date] = s.days[date] || [];
+      s.days[date].push({ id: uid(), name, from, till, done:false });
+      setStatus("Added " + name + ", " + to12(from) + " to " + to12(till) + ".", "ok");
+    }
+    savePlan(s); render(); return true;
+  }
+  function toggleDone(id, virtual, checked){
+    const s = plan();
+    if(virtual){ s.doneRec[date] = s.doneRec[date] || {}; s.doneRec[date][id] = checked; }
+    else (s.days[date] || []).forEach(t => { if(t.id === id) t.done = checked; });
+    savePlan(s); render();
+  }
+  function removeTask(id, virtual){
+    const d = date, s = plan();
+    if(virtual){
+      (s.skips[d] = s.skips[d] || []).push(id); savePlan(s); render();
+      toast("Removed from this day.", { label:"Undo", run: () => {
+        const s2 = plan(); s2.skips[d] = (s2.skips[d] || []).filter(x => x !== id); savePlan(s2); render(); } });
+    } else {
+      const list = s.days[d] || [];
+      const idx = list.findIndex(t => t.id === id);
+      if(idx === -1) return;
+      const backup = list[idx];
+      list.splice(idx, 1); savePlan(s); render();
+      toast("Task deleted.", { label:"Undo", run: () => {
+        const s2 = plan(); (s2.days[d] = s2.days[d] || []).splice(idx, 0, backup); savePlan(s2); render(); } });
+    }
+  }
+  function findTask(id){
+    const s = plan();
+    const one = (s.days[date] || []).find(t => t.id === id);
+    if(one) return { t:one, virtual:false };
+    const rec = (s.recurring || []).find(r => r.id === id);
+    return rec ? { t:rec, virtual:true } : null;
+  }
+  function selectedDays(box){
+    return $$('.chip[aria-pressed="true"]', box).map(b => +b.dataset.dow).sort();
+  }
+  function saveEdit(ed){
+    const id = ed.dataset.id, virtual = ed.dataset.v === "1";
+    const name = ed.querySelector(".e-name").value.trim();
+    const from = ed.querySelector(".e-from").value, till = ed.querySelector(".e-till").value;
+    if(!name){ toast("Give the task a name."); return; }
+    if(!from || !till || from === till){ toast("Check the From and Till times."); return; }
+    const repEl = ed.querySelector(".e-rep");
+    const newRep = repEl ? repEl.value : "";
+    const rule = {
+      every: Math.max(1, parseInt(ed.querySelector(".e-every") ? ed.querySelector(".e-every").value : 1, 10) || 1),
+      unit: ed.querySelector(".e-unit") ? ed.querySelector(".e-unit").value : "day",
+      days: ed.querySelector(".e-days") ? selectedDays(ed.querySelector(".e-days")) : []
+    };
+    if(newRep === "custom" && rule.unit === "week" && !rule.days.length){
+      toast("Pick at least one weekday."); return;
+    }
+    const s = plan();
+    const once = ed.querySelector(".e-once");
+    if(virtual && once && once.checked){
+      (s.skips[date] = s.skips[date] || []).push(id);
+      (s.days[date] = s.days[date] || []).push({ id: uid(), name, from, till,
+        done: !!(s.doneRec[date] || {})[id] });
+      editing = null; savePlan(s); render(); toast("Changed for this day only."); return;
+    }
+    if(virtual){
+      const rec = (s.recurring || []).find(r => r.id === id);
+      if(!rec) return;
+      if(newRep === ""){
+        s.recurring = s.recurring.filter(r => r.id !== id);
+        (s.days[date] = s.days[date] || []).push({ id: uid(), name, from, till,
+          done: !!(s.doneRec[date] || {})[id] });
+        toast("Saved as a one-off for this day.");
+      } else {
+        rec.name = name; rec.from = from; rec.till = till; rec.repeat = newRep;
+        if(newRep === "custom"){ rec.every = rule.every; rec.unit = rule.unit; rec.days = rule.days; }
+        else { delete rec.every; delete rec.unit; delete rec.days; }
+        toast("Updated — applies to every repeat.");
+      }
+    } else if(newRep){
+      s.days[date] = (s.days[date] || []).filter(t => t.id !== id);
+      const nr = { id: uid(), name, from, till, repeat:newRep, start:date, until:"" };
+      if(newRep === "custom"){ nr.every = rule.every; nr.unit = rule.unit; nr.days = rule.days; }
+      s.recurring.push(nr);
+      toast("Now repeats " + repeatLabel(nr.repeat, nr.every, nr.unit, nr.days).toLowerCase() + ".");
+    } else {
+      (s.days[date] || []).forEach(t => { if(t.id === id){ t.name = name; t.from = from; t.till = till; } });
+    }
+    editing = null; savePlan(s); render();
+  }
+  function duplicate(id){
+    const f = findTask(id); if(!f) return;
+    const dur = spanOf(f.t.from, f.t.till), start = toMin(f.t.till), s = plan();
+    (s.days[date] = s.days[date] || []).push({ id: uid(), name:f.t.name + " (2)",
+      from:minsToHm(start), till:minsToHm(start + dur), done:false });
+    savePlan(s); render(); toast("Duplicated after the original.");
+  }
+  function moveTomorrow(id){
+    const f = findTask(id); if(!f || f.virtual) return;
+    const s = plan(), next = addDays(date, 1);
+    s.days[date] = (s.days[date] || []).filter(t => t.id !== id);
+    (s.days[next] = s.days[next] || []).push({ id: uid(), name:f.t.name, from:f.t.from, till:f.t.till, done:false });
+    savePlan(s); render(); toast("Moved to " + daySub(next) + ".");
+  }
+  function carryUnfinished(){
+    const s = plan(), next = addDays(date, 1);
+    const left = (s.days[date] || []).filter(t => !t.done);
+    if(!left.length){ toast("Nothing left to carry over."); return; }
+    s.days[date] = (s.days[date] || []).filter(t => t.done);
+    s.days[next] = s.days[next] || [];
+    left.forEach(t => s.days[next].push({ id: uid(), name:t.name, from:t.from, till:t.till, done:false }));
+    savePlan(s); render(); toast(left.length + " task(s) moved to " + daySub(next) + ".");
+  }
+  function clearDay(){
+    const s = plan();
+    const n = (s.days[date] || []).length;
+    const recs = (s.recurring || []).filter(r => occursOn(r, date)).length;
+    if(!n && !recs){ toast("This day is already empty."); return; }
+    s.days[date] = [];
+    if(recs){
+      const sk = s.skips[date] = s.skips[date] || [];
+      s.recurring.forEach(r => { if(occursOn(r, date) && sk.indexOf(r.id) === -1) sk.push(r.id); });
+    }
+    savePlan(s); render(); toast("Cleared " + (n + recs) + " item(s) from this day.");
+  }
+  const EXAMPLE = [
+    ["Inbox zero", "09:00", "09:30"], ["Team standup", "09:30", "09:45"],
+    ["Deep work: report", "10:00", "11:30"], ["Lunch break", "13:00", "13:45"],
+    ["Walk", "18:00", "18:30"], ["Plan tomorrow", "21:00", "21:15"]
+  ];
+  function loadExample(){
+    const s = plan();
+    s.days[date] = EXAMPLE.map(x => ({ id: uid(), name:x[0], from:x[1], till:x[2], done:false }));
+    savePlan(s); render(); toast("Example day loaded.");
+  }
+
+  /* ---------- send to other tools ---------- */
+  function sendToTodo(t){
+    addTodo({ title:t.name, due:date, notes:"Planned " + to12(t.from) + "–" + to12(t.till) + " on " + daySub(date),
+      priority:"normal", link:{ plan:{ date, id:t.id } } });
+    toast("Added to your To-Do List.");
+  }
+  function sendToCalendar(){
+    const list = tasksFor(date);
+    if(!list.length){ toast("Nothing to send yet."); return; }
+    const s = read("cal");
+    const stamp = "pmd-" + date;
+    s.events = (s.events || []).filter(e => String(e.id || "").indexOf(stamp) !== 0);
+    list.forEach((t, i) => {
+      s.events.push({ id:stamp + "-" + i, title:t.name, date, allDay:false, start:t.from, end:t.till,
+        color:"#2563eb", repeat:"none", location:"", notes:"Planned in Plan My Day" });
+    });
+    write("cal", s);
+    toast(list.length + " event(s) added to your Calendar.");
+    render();
+  }
+  function gcalUrl(t){
+    const d = date.replace(/-/g, "");
+    const endDate = toMin(t.till) <= toMin(t.from) ? addDays(date, 1) : date;
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(t.name) +
+      "&dates=" + d + "T" + t.from.replace(":", "") + "00/" + endDate.replace(/-/g, "") + "T" +
+      t.till.replace(":", "") + "00&details=" + encodeURIComponent("Planned in Plan My Day (MohakTools)");
+  }
+
+  /* ---------- export ---------- */
+  function download(name, content, type){
+    const url = URL.createObjectURL(new Blob([content], { type }));
+    const a = document.createElement("a");
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  const csvCell = v => '"' + String(v).replace(/"/g, '""') + '"';
+  function buildICS(list){
+    const base = date.replace(/-/g, "");
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    const out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//MohakTools//Plan My Day//EN", "CALSCALE:GREGORIAN"];
+    list.forEach((t, i) => {
+      const endDate = toMin(t.till) <= toMin(t.from) ? addDays(date, 1) : date;
+      out.push("BEGIN:VEVENT", "UID:" + base + "-" + i + "@mohaktools.com", "DTSTAMP:" + stamp,
+        "DTSTART:" + base + "T" + t.from.replace(":", "") + "00",
+        "DTEND:" + endDate.replace(/-/g, "") + "T" + t.till.replace(":", "") + "00",
+        "SUMMARY:" + String(t.name).replace(/([,;\\])/g, "\\$1"),
+        "DESCRIPTION:Planned in Plan My Day (MohakTools)", "END:VEVENT");
+    });
+    out.push("END:VCALENDAR");
+    return out.join("\r\n");
+  }
+  function runExport(fmt){
+    const list = tasksFor(date);
+    if(!list.length){ $("#export-dialog").close(); toast("Nothing to export yet."); return; }
+    if(fmt === "print"){
+      const rows = list.map(t => "<tr><td>" + (t.done ? "☑" : "☐") + " " + esc(t.name) + "</td><td>" +
+        to12(t.from) + "</td><td>" + to12(t.till) + "</td><td>" + durLabel(spanOf(t.from, t.till)) + "</td></tr>").join("");
+      $("#print-root").innerHTML = "<h1>My Day Plan</h1><p>" + daySub(date) + "</p><table><thead><tr><th>Task</th>" +
+        "<th>From</th><th>Till</th><th>Length</th></tr></thead><tbody>" + rows + "</tbody></table>";
+      $("#export-dialog").close();
+      setTimeout(() => window.print(), 60);
+      return;
+    }
+    if(fmt === "ics") download("plan-" + date + ".ics", buildICS(list), "text/calendar");
+    else if(fmt === "csv"){
+      download("plan-" + date + ".csv", "Task,From,Till,Length,Status\n" + list.map(t =>
+        [csvCell(t.name), csvCell(to12(t.from)), csvCell(to12(t.till)),
+         csvCell(durLabel(spanOf(t.from, t.till))), csvCell(t.done ? "Done" : "To do")].join(",")).join("\n"), "text/csv");
+    } else if(fmt === "txt"){
+      download("plan-" + date + ".txt", "My Day Plan — " + daySub(date) + "\n\n" + list.map(t =>
+        "[" + (t.done ? "x" : " ") + "] " + t.name + "  |  " + to12(t.from) + " – " + to12(t.till)).join("\n") + "\n", "text/plain");
+    } else if(fmt === "json"){
+      download("plan-" + date + ".json", JSON.stringify({ date, tasks:list }, null, 2), "application/json");
+    }
+    $("#export-dialog").close();
+    toast("Downloaded plan-" + date + "." + fmt);
+  }
+
+  /* ---------- events ---------- */
+  $("#quick-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const raw = $("#quick").value.trim();
+    if(!raw){ $("#quick").focus(); return; }
+    const p = parseQuick(raw);
+    if(!p.name){ setStatus('Type a task name too, like "Maths 4-5pm".', "err"); return; }
+    let from = p.from, till = p.till;
+    if(!from || !till){
+      const list = tasksFor(date);
+      let start;
+      if(list.length) start = toMin(list[list.length - 1].till);
+      else if(date === todayStr()){ const n = new Date(); start = Math.ceil((n.getHours() * 60 + n.getMinutes()) / 15) * 15; }
+      else start = 540;
+      from = minsToHm(start); till = minsToHm(start + 30);
+    }
+    if(addTask(p.name, from, till)){
+      $("#quick").value = "";
+      if(p.bare) setStatus('Time nahi padha — "4-5pm" ya "4pm 1h" likho. Abhi ' + to12(from) + " se " + to12(till) + " rakha hai.");
+    }
+    $("#quick").focus();
+  });
+
+  $("#more-toggle").addEventListener("click", function(){
+    const a = $("#advanced"), open = a.hidden;
+    a.hidden = !open;
+    this.setAttribute("aria-expanded", String(open));
+    if(open && !$("#f-name").value) $("#f-name").value = $("#quick").value.trim();
+  });
+  $("#adv-cancel").addEventListener("click", () => {
+    $("#advanced").hidden = true; $("#more-toggle").setAttribute("aria-expanded", "false"); setStatus("");
+  });
+  function syncCustom(){
+    const isC = $("#f-repeat").value === "custom";
+    $("#f-custom").hidden = !isC; if(!isC) return;
+    const isW = $("#f-unit").value === "week";
+    $("#f-days").hidden = !isW; $("#f-days-label").hidden = !isW;
+  }
+  $("#f-repeat").addEventListener("change", syncCustom);
+  $("#f-unit").addEventListener("change", syncCustom);
+  $("#f-days").innerHTML = dayChips([]);
+  $("#f-days").addEventListener("click", e => {
+    const c = e.target.closest(".chip"); if(!c) return;
+    c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") === "true" ? "false" : "true");
+  });
+  $("#adv-add").addEventListener("click", () => {
+    const rep = $("#f-repeat").value;
+    const rule = rep === "custom" ? { every:$("#f-every").value, unit:$("#f-unit").value,
+      days:selectedDays($("#f-days")) } : null;
+    if(rep === "custom" && rule.unit === "week" && !rule.days.length){
+      setStatus("Pick at least one weekday.", "err"); return;
+    }
+    if(addTask($("#f-name").value.trim(), $("#f-from").value, $("#f-till").value, rep, $("#f-until").value, rule)){
+      $("#f-name").value = ""; $("#f-from").value = ""; $("#f-till").value = "";
+      $("#f-repeat").value = ""; $("#f-until").value = ""; $("#f-every").value = "1";
+      $("#f-days").innerHTML = dayChips([]); syncCustom();
+    }
+  });
+
+  $("#list").addEventListener("change", e => {
+    if(e.target.classList.contains("cb")){
+      const row = e.target.closest(".row");
+      toggleDone(row.dataset.id, row.dataset.v === "1", e.target.checked); return;
+    }
+    if(e.target.classList.contains("e-rep")){
+      e.target.closest(".editor").querySelector(".e-custom").hidden = e.target.value !== "custom"; return;
+    }
+    if(e.target.classList.contains("e-unit")){
+      e.target.closest(".editor").querySelector(".e-days").hidden = e.target.value !== "week";
+    }
+  });
+  $("#list").addEventListener("keydown", e => {
+    const ed = e.target.closest ? e.target.closest(".editor") : null;
+    if(!ed) return;
+    if(e.key === "Enter"){ e.preventDefault(); saveEdit(ed); }
+    else if(e.key === "Escape"){ e.preventDefault(); editing = null; render(); }
+  });
+  $("#list").addEventListener("click", e => {
+    const chip = e.target.closest(".e-days .chip");
+    if(chip){
+      chip.setAttribute("aria-pressed", chip.getAttribute("aria-pressed") === "true" ? "false" : "true"); return;
+    }
+    const act = e.target.closest("[data-act]");
+    if(!act) return;
+    if(act.dataset.act === "save"){ saveEdit(act.closest(".editor")); return; }
+    if(act.dataset.act === "cancel"){ editing = null; render(); return; }
+    if(act.dataset.act === "edit"){
+      const row = act.closest(".row");
+      if(row.classList.contains("cal")) return;
+      editing = row.dataset.id; render();
+      const ed = document.querySelector('.editor[data-id="' + editing + '"] .e-name');
+      if(ed){ ed.focus(); ed.select(); }
+      return;
+    }
+    if(act.dataset.act === "menu"){
+      const row = act.closest(".row");
+      const id = row.dataset.id, virtual = row.dataset.v === "1";
+      const f = findTask(id);
+      const items = [
+        { label:"Edit", run: () => { editing = id; render(); } },
+        { label:"Duplicate", run: () => duplicate(id) },
+        { label:"Send to To-Do List", run: () => { if(f) sendToTodo(f.t); } },
+        { label:"Add to Google Calendar", meta:"new tab", run: () => { if(f) window.open(gcalUrl(f.t), "_blank", "noopener"); } }
+      ];
+      if(virtual){
+        items.push({ label:"Stop repeating", danger:true, run: () => {
+          const s = plan(); s.recurring = s.recurring.filter(r => r.id !== id); savePlan(s); render();
+          toast("Stopped repeating."); } });
+        items.push({ label:"Remove from this day", danger:true, run: () => removeTask(id, true) });
+      } else {
+        items.push({ label:"Move to tomorrow", run: () => moveTomorrow(id) });
+        items.push({ label:"Delete", danger:true, run: () => removeTask(id, false) });
+      }
+      openPop(act, items);
+    }
+  });
+  $("#timeline").addEventListener("click", e => {
+    const b = e.target.closest(".tl-block");
+    if(!b || b.dataset.k === "cal") return;
+    const t = tasksFor(date).find(x => x.id === b.dataset.id);
+    if(t) toggleDone(t.id, t.virtual, !t.done);
+  });
+
+  $("#menu-btn").addEventListener("click", function(){
+    const s = plan();
+    openPop(this, [
+      { label:"Export…", run: () => $("#export-dialog").showModal() },
+      { label:"Send this day to Calendar", meta:"Calendar", run: sendToCalendar },
+      { label:(s.settings.showCal === false ? "Show" : "Hide") + " calendar events", run: () => {
+        const s2 = plan(); s2.settings.showCal = s2.settings.showCal === false; savePlan(s2); render(); } },
+      { label:"Carry unfinished to tomorrow", run: carryUnfinished },
+      { label:"Copy the previous day's tasks", run: () => {
+        const s2 = plan(), prev = addDays(date, -1), src = s2.days[prev] || [];
+        if(!src.length){ toast("Nothing to copy from " + daySub(prev) + "."); return; }
+        s2.days[date] = s2.days[date] || [];
+        src.forEach(t => s2.days[date].push({ id: uid(), name:t.name, from:t.from, till:t.till, done:false }));
+        savePlan(s2); render(); toast("Copied " + src.length + " task(s)."); } },
+      { label:"Load example day", run: loadExample },
+      { label:"Clear this day", danger:true, run: clearDay }
+    ]);
+  });
+
+  $("#export-dialog").addEventListener("click", e => {
+    const b = e.target.closest("[data-format]");
+    if(b) runExport(b.dataset.format);
+  });
+  $("#example-btn").addEventListener("click", loadExample);
+  $("#prev-day").addEventListener("click", () => { date = addDays(date, -1); editing = null; setStatus(""); render(); });
+  $("#next-day").addEventListener("click", () => { date = addDays(date, 1); editing = null; setStatus(""); render(); });
+  $("#date-input").addEventListener("change", function(){
+    if(this.value){ date = this.value; editing = null; setStatus(""); render(); }
+  });
+  $$(".vseg button").forEach(b => b.addEventListener("click", () => {
+    $$(".vseg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    view = b.dataset.view; render();
+  }));
+
+  document.addEventListener("mt:refresh", render);
+  MT.boot("plan");
+  render();
+  if(innerWidth < 560) $("#quick").setAttribute("placeholder", "Maths 4-5pm");
+})();
+</script>
+<script src="/assets/js/tools-registry.js" defer></script>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/header.js" defer></script>
+<script src="/assets/js/footer.js" defer></script>
 </body>
 </html>

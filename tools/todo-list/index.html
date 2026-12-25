@@ -1,169 +1,1003 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="3998a0d3-18fd-4b06-855d-4cd0f15ebed7"></script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b6f83">
-  <title>To-Do List | MohakTools</title>
-  <meta name="description" content="Organize tasks with due dates, priorities, notes, categories, search, filters, and browser-based saving. Edit tasks and export a backup anytime.">
-  <meta name="keywords" content="to-do list, task manager, task planner, checklist, priority task list">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://mohaktools.com/tools/todo-list/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="MohakTools">
-  <meta property="og:title" content="To-Do List | MohakTools">
-  <meta property="og:description" content="Plan and manage tasks with priorities, due dates, notes, and filters.">
-  <meta property="og:url" content="https://mohaktools.com/tools/todo-list/">
-  <link rel="stylesheet" href="/assets/css/global.css">
-  <link rel="stylesheet" href="/assets/css/themes.css">
-  <link rel="stylesheet" href="/assets/css/interactive-tools.css">
-  <script src="/assets/js/theme.js" defer></script>
-  <script src="/assets/js/tools-registry.js" defer></script>
-  <script src="/assets/js/header.js" defer></script>
-  <script src="/assets/js/footer.js" defer></script>
-  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261116" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116" />
-  <link rel="shortcut icon" href="/favicon.ico?v=20261116" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261116" />
-  <meta name="apple-mobile-web-app-title" content="MohakTools" />
-  <link rel="manifest" href="/site.webmanifest?v=20261116" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To-Do List Online - Free, Stays in Your Browser</title>
+<meta name="description" content="A simple to-do list that keeps your tasks in the browser. Add, tick off and clear items as you go - no account, no app, nothing to install.">
+<meta name="keywords" content="to do list, task manager, checklist, daily tasks, priority tasks, due date tracker, task planner">
+<meta name="robots" content="index, follow">
+<meta name="author" content="MohakTools">
+<meta name="theme-color" content="#2563eb">
+<meta name="application-name" content="MohakTools">
+<link rel="canonical" href="https://mohaktools.com/tools/todo-list/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MohakTools">
+<meta property="og:title" content="To-Do List Online - Free, Stays in Your Browser">
+<meta property="og:description" content="A simple to-do list that keeps your tasks in the browser. Add, tick off and clear items as you go - no account, no app, nothing to install.">
+<meta property="og:url" content="https://mohaktools.com/tools/todo-list/">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="To-Do List Online - Free, Stays in Your Browser">
+<meta name="twitter:description" content="A simple to-do list that keeps your tasks in the browser. Add, tick off and clear items as you go - no account, no app, nothing to install.">
+<link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261223" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261223">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/css/global.css">
+<link rel="stylesheet" href="/assets/css/themes.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"To-Do List","url":"https://mohaktools.com/tools/todo-list/",
+"description":"Keep a to-do list with due dates, priorities, notes and categories. Schedule any task into your day plan or add it to your calendar in one click.","applicationCategory":"ProductivityApplication","operatingSystem":"Any",
+"browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},
+"publisher":{"@type":"Organization","name":"MohakTools","url":"https://mohaktools.com/"}}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I edit a task after saving it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Click the task title to open it in place, change anything, and save."}}, {"@type": "Question", "name": "How do Today, Upcoming, and Overdue work?", "acceptedAnswer": {"@type": "Answer", "text": "Today counts tasks due on today's date, Upcoming counts tasks with a future due date, and Overdue counts open tasks whose due date has already passed."}}, {"@type": "Question", "name": "Where are my tasks saved?", "acceptedAnswer": {"@type": "Answer", "text": "In this browser's local storage, so they survive a reload and stay on this device. Signing in with Google also saves them to Firebase."}}, {"@type": "Question", "name": "How do I back up or move my list?", "acceptedAnswer": {"@type": "Answer", "text": "Use Export JSON from the menu at the top right of the list to download every task, then import that file on another browser."}}, {"@type": "Question", "name": "Can I recover tasks after clearing browser data?", "acceptedAnswer": {"@type": "Answer", "text": "Not from this device. Clearing site data removes the local copy, so export a backup first if the list matters."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --mt-bg:#f5f6f8; --mt-surface:#ffffff; --mt-surface-2:#fafbfc; --mt-text:#111827;
+  --mt-muted:#6b7280; --mt-border:#e6e8ec; --mt-primary:#2563eb; --mt-soft:#eff5ff;
+  --mt-ok:#0f9d58; --mt-danger:#dc2626; --mt-warn:#b45309; --mt-line:#eef0f4;
+  --mt-radius:16px; --mt-shadow:0 1px 2px rgba(16,24,40,.04), 0 10px 28px rgba(16,24,40,.06);
+}
+[data-theme="dark"]{
+  --mt-bg:#0b0d10; --mt-surface:#14171c; --mt-surface-2:#191d23; --mt-text:#e7eaee;
+  --mt-muted:#98a2b3; --mt-border:#262b33; --mt-primary:#4f8cff; --mt-soft:#16233a;
+  --mt-ok:#34d399; --mt-danger:#f87171; --mt-warn:#fbbf24; --mt-line:#1f242b;
+  --mt-shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px rgba(0,0,0,.35);
+}
+html,body{height:100%}
+body{
+  margin:0;background:var(--color-bg,var(--mt-bg));color:var(--color-text,var(--mt-text));
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--color-primary,var(--mt-primary))}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 72px}
+.wrap-narrow{max-width:760px}
+
+/* ---------- header row ---------- */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.top h1{margin:0;font-size:22px;letter-spacing:-.02em;line-height:1.2}
+.top p{margin:4px 0 0;font-size:14px;color:var(--color-text-secondary,var(--mt-muted))}
+.top-actions{display:flex;gap:6px;flex:0 0 auto}
+
+/* ---------- controls ---------- */
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--color-border,var(--mt-border));
+  background:var(--color-surface,var(--mt-surface));color:var(--color-text,var(--mt-text));
+  display:grid;place-items:center;cursor:pointer;font-size:16px;line-height:1}
+.icon-btn:hover{background:var(--color-surface-secondary,var(--mt-surface-2))}
+.btn{height:40px;padding:0 15px;border-radius:10px;border:1px solid var(--color-border,var(--mt-border));
+  background:var(--color-surface,var(--mt-surface));color:var(--color-text,var(--mt-text));
+  font-weight:600;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{background:var(--color-surface-secondary,var(--mt-surface-2))}
+.btn-primary{background:var(--color-primary,var(--mt-primary));border-color:transparent;color:#fff;font-weight:700}
+.btn-primary:hover{filter:brightness(.96);background:var(--color-primary,var(--mt-primary))}
+.btn-danger{color:var(--color-danger,var(--mt-danger))}
+.btn-sm{height:34px;padding:0 11px;font-size:12.5px;border-radius:9px}
+input,select,textarea{background:var(--color-input-bg,var(--mt-surface-2));
+  border:1px solid var(--color-input-border,var(--mt-border));border-radius:10px;padding:9px 11px;font-size:14px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible,.icon-btn:focus-visible{
+  outline:2px solid var(--color-primary,var(--mt-primary));outline-offset:2px}
+.card{background:var(--color-surface,var(--mt-surface));border:1px solid var(--color-border,var(--mt-border));
+  border-radius:var(--mt-radius);box-shadow:var(--mt-shadow)}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:11.5px;font-weight:700;color:var(--color-text-secondary,var(--mt-muted));
+  text-transform:uppercase;letter-spacing:.04em}
+
+/* ---------- cross links between the three tools ---------- */
+.cross{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.cross a{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:12.5px;font-weight:600;
+  padding:8px 12px;border-radius:999px;border:1px solid var(--color-border,var(--mt-border));
+  background:var(--color-surface,var(--mt-surface));color:var(--color-text-secondary,var(--mt-muted))}
+.cross a:hover{border-color:var(--color-primary,var(--mt-primary));color:var(--color-primary,var(--mt-primary))}
+.cross b{color:var(--color-text,var(--mt-text));font-weight:800}
+
+/* ---------- popover ---------- */
+.pop{position:fixed;z-index:60;min-width:206px;background:var(--color-surface,var(--mt-surface));
+  border:1px solid var(--color-border,var(--mt-border));border-radius:13px;
+  box-shadow:0 12px 34px rgba(16,24,40,.18);padding:6px;display:flex;flex-direction:column;gap:1px}
+.pop[hidden]{display:none}
+.pop-item{border:0;background:transparent;text-align:left;padding:9px 11px;border-radius:9px;font-size:13.5px;
+  cursor:pointer;color:var(--color-text,var(--mt-text));display:flex;justify-content:space-between;gap:12px}
+.pop-item:hover{background:var(--color-surface-secondary,var(--mt-surface-2))}
+.pop-item.danger{color:var(--color-danger,var(--mt-danger))}
+.pop-item small{color:var(--color-text-secondary,var(--mt-muted));font-size:11.5px;font-weight:600}
+
+/* ---------- dialog ---------- */
+dialog{border:0;border-radius:18px;padding:0;background:var(--color-surface,var(--mt-surface));
+  color:var(--color-text,var(--mt-text));box-shadow:0 24px 60px rgba(0,0,0,.28);width:min(94vw,420px)}
+dialog::backdrop{background:rgba(10,12,16,.45)}
+.dlg{padding:18px}
+.dlg h3{margin:0 0 4px;font-size:16px}
+.dlg p{margin:0 0 14px;font-size:13px;color:var(--color-text-secondary,var(--mt-muted))}
+
+/* ---------- settings drawer ---------- */
+.drawer{position:fixed;inset:0;z-index:70;display:flex;justify-content:flex-end}
+.drawer[hidden]{display:none}
+.drawer .scrim{position:absolute;inset:0;background:rgba(10,12,16,.45)}
+.drawer .panel{position:relative;width:min(92vw,360px);height:100%;overflow-y:auto;
+  background:var(--color-surface,var(--mt-surface));border-left:1px solid var(--color-border,var(--mt-border));
+  padding:18px;display:flex;flex-direction:column;gap:16px}
+.drawer h2{margin:0;font-size:16px}
+.drawer .grp{display:flex;flex-direction:column;gap:8px}
+.drawer .grp>span{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--color-text-secondary,var(--mt-muted))}
+.seg{display:flex;background:var(--color-surface-secondary,var(--mt-surface-2));
+  border:1px solid var(--color-border,var(--mt-border));border-radius:11px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:7px 10px;font-size:12.5px;font-weight:600;
+  color:var(--color-text-secondary,var(--mt-muted));cursor:pointer;flex:1}
+.seg button[aria-pressed="true"]{background:var(--color-primary-soft,var(--mt-soft));
+  color:var(--color-primary,var(--mt-primary))}
+.rowline{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px}
+.note{font-size:12px;color:var(--color-text-secondary,var(--mt-muted));margin:0}
+.acct{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;
+  background:var(--color-surface-secondary,var(--mt-surface-2));font-size:12.5px}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--color-primary,var(--mt-primary));color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:13px;flex:0 0 auto}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#111827;color:#fff;
+  padding:10px 16px;border-radius:11px;font-size:13.5px;opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;z-index:80;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast-btn{margin-left:10px;background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;
+  border-radius:8px;padding:3px 10px;font-size:12.5px;font-weight:700;cursor:pointer}
+.toast-btn:hover{background:rgba(255,255,255,.14)}
+
+/* ---------- page content sections ---------- */
+.crumbs{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px;margin:0 0 12px;
+  color:var(--color-text-secondary,var(--mt-muted))}
+.crumbs a{color:inherit;text-decoration:none}
+.crumbs a:hover{color:var(--color-primary,var(--mt-primary))}
+.sec{margin-top:20px;padding:18px}
+.sec h2{margin:0 0 12px;font-size:17px;letter-spacing:-.01em}
+.sec p{color:var(--color-text-secondary,var(--mt-muted));line-height:1.75;margin:0 0 12px;font-size:15px}
+.sec p:last-child{margin-bottom:0}
+.tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tool-card{display:flex;gap:11px;padding:12px;border-radius:12px;text-decoration:none;color:inherit;
+  border:1px solid var(--color-border,var(--mt-border));
+  background:var(--color-surface-secondary,var(--mt-surface-2))}
+.tool-card:hover{border-color:var(--color-primary,var(--mt-primary))}
+.tool-card .ic{width:30px;height:30px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;
+  background:var(--color-primary-soft,var(--mt-soft));color:var(--color-primary,var(--mt-primary));
+  font-weight:800;font-size:13px}
+.tool-card strong{display:block;font-size:13.5px;margin-bottom:2px}
+.tool-card span{font-size:12px;color:var(--color-text-secondary,var(--mt-muted));line-height:1.5}
+.steps{margin:0;padding-left:20px;font-size:15px;line-height:1.9;
+  color:var(--color-text-secondary,var(--mt-muted))}
+.steps strong{color:var(--color-text,var(--mt-text))}
+.tips{margin:0;padding-left:20px;font-size:15px;line-height:1.9;
+  color:var(--color-text-secondary,var(--mt-muted))}
+.tips strong{color:var(--color-text,var(--mt-text))}
+.faq details{border-top:1px solid var(--color-border,var(--mt-border));padding:10px 0}
+.faq details:first-of-type{border-top:0;padding-top:0}
+.faq summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;line-height:1.7}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+ ";color:var(--color-primary,var(--mt-primary));font-weight:800}
+.faq details[open] summary::before{content:"– ";}
+.faq p{margin:10px 0 0;font-size:14.5px}
+
+.empty{padding:34px 20px 40px;text-align:center;color:var(--color-text-secondary,var(--mt-muted))}
+.empty p{margin:0 0 12px;font-size:14px}
+.stamp{margin:20px 2px 0;font-size:11px;color:var(--color-text-secondary,var(--mt-muted));text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:560px){
+  .wrap{padding:14px 12px 64px}
+  .top h1{font-size:17px}
+  .tools-grid{grid-template-columns:1fr}
+}
+@media print{
+  .mt-nav,.mt-foot,.top-actions,.cross,.drawer,.toast,.no-print{display:none !important}
+}
+
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.stat{padding:10px 12px;border-radius:14px;background:var(--color-surface,var(--mt-surface));
+  border:1px solid var(--color-border,var(--mt-border))}
+.stat span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  color:var(--color-text-secondary,var(--mt-muted))}
+.stat strong{font-size:20px;letter-spacing:-.02em}
+.stat.warn strong{color:var(--color-danger,var(--mt-danger))}
+.addcard{padding:12px;margin-bottom:14px}
+.quick{display:flex;gap:8px}
+.quick input{flex:1;min-width:0;height:44px;font-size:15px}
+.quick .btn-primary{height:44px;padding:0 18px}
+.linkbtn{border:0;background:transparent;color:var(--color-text-secondary,var(--mt-muted));font-size:13px;
+  font-weight:600;padding:8px 2px 0;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.linkbtn:hover{color:var(--color-primary,var(--mt-primary))}
+.advanced{margin-top:10px;padding-top:12px;border-top:1px solid var(--color-border,var(--mt-border));
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.advanced[hidden]{display:none}
+.advanced .wide{grid-column:1/-1}
+.adv-actions{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;
+  border-bottom:1px solid var(--color-border,var(--mt-border))}
+.toolbar input[type="search"]{flex:1 1 180px;min-width:0}
+.toolbar select{flex:0 0 auto}
+.filters{display:flex;gap:4px;background:var(--color-surface-secondary,var(--mt-surface-2));
+  border:1px solid var(--color-border,var(--mt-border));border-radius:11px;padding:3px}
+.filters button{border:0;background:transparent;border-radius:8px;padding:6px 10px;font-size:12.5px;
+  font-weight:600;color:var(--color-text-secondary,var(--mt-muted));cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--color-primary-soft,var(--mt-soft));
+  color:var(--color-primary,var(--mt-primary))}
+.list{padding:2px 6px 8px}
+.row{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:10px;padding:11px 8px;border-radius:12px}
+.row:hover{background:var(--color-surface-secondary,var(--mt-surface-2))}
+.row+.row{border-top:1px solid var(--color-border,var(--mt-border))}
+.cb{appearance:none;width:21px;height:21px;border-radius:7px;border:1.5px solid var(--color-border,var(--mt-border));
+  background:var(--color-surface,var(--mt-surface));cursor:pointer;display:grid;place-items:center;margin:3px 0 0}
+.cb:checked{background:var(--color-success,var(--mt-ok));border-color:transparent}
+.cb:checked::after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;
+  transform:rotate(-45deg) translateY(-1px)}
+.row-main{min-width:0;cursor:text}
+.row-title{font-size:14.5px;font-weight:600;word-break:break-word}
+.row-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:11.5px;
+  color:var(--color-text-secondary,var(--mt-muted));align-items:center}
+.chip{font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:6px;
+  border:1px solid var(--color-border,var(--mt-border))}
+.chip.high{color:var(--color-danger,var(--mt-danger));border-color:currentColor}
+.chip.low{opacity:.75}
+.chip.due{color:var(--color-primary,var(--mt-primary));border-color:currentColor}
+.chip.over{color:var(--color-danger,var(--mt-danger));border-color:currentColor}
+.chip.linked{color:var(--color-success,var(--mt-ok));border-color:currentColor}
+.row.is-done .row-title{text-decoration:line-through;color:var(--color-text-secondary,var(--mt-muted));font-weight:500}
+.row-more{width:32px;height:32px;border:0;border-radius:9px;background:transparent;
+  color:var(--color-text-secondary,var(--mt-muted));cursor:pointer;font-size:18px;display:grid;place-items:center}
+.row-more:hover{background:var(--color-border,var(--mt-border))}
+.editor{margin:2px 8px 10px;padding:12px;border:1px solid var(--color-border,var(--mt-border));border-radius:12px;
+  background:var(--color-surface-secondary,var(--mt-surface-2));display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.editor .wide{grid-column:1/-1}
+.editor textarea{min-height:60px;resize:vertical}
+.e-actions{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+@media (max-width:560px){
+  .stats{grid-template-columns:1fr 1fr}
+  .advanced,.editor{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
-  <div id="site-header"></div>
-  <main class="interactive-page">
-    <nav class="interactive-breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">/</span>
-      <a href="/tools/?category=time-tools">Time &amp; Productivity</a><span aria-hidden="true">/</span>
-      <span aria-current="page">To-Do List</span>
-    </nav>
-
-    <header class="interactive-hero">
-      <p class="interactive-eyebrow">Make your next step clear</p>
+<div id="site-header"></div>
+<main class="wrap ">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/?category=time-tools">Time & Productivity</a><span aria-hidden="true">/</span><span aria-current="page">To-Do List</span></nav>
+  <div class="top">
+    <div>
       <h1>To-Do List</h1>
-      <p>Capture tasks, set a due date and priority, then focus on what needs doing next. Your list saves in this browser.</p>
-    </header>
-
-    <section class="habit-dashboard" aria-label="Task overview">
-      <div class="habit-stat"><span>Open tasks</span><strong id="todo-stat-open">0</strong></div>
-      <div class="habit-stat"><span>Due today</span><strong id="todo-stat-today">0</strong></div>
-      <div class="habit-stat"><span>Overdue</span><strong id="todo-stat-overdue">0</strong></div>
-      <div class="habit-stat"><span>Completed</span><strong id="todo-stat-completed">0</strong></div>
-    </section>
-
-    <div class="todo-layout">
-      <section class="interactive-panel" aria-labelledby="todo-form-heading">
-        <div class="interactive-section-heading">
-          <div><h2 id="todo-form-heading">Add a task</h2><p>Keep it specific and easy to act on.</p></div>
-          <button class="interactive-button interactive-button-quiet" id="todo-form-toggle" type="button" aria-expanded="true">Hide</button>
-        </div>
-        <form class="todo-form-wrap" id="todo-form">
-          <input id="todo-edit-id" type="hidden">
-          <div class="todo-form-grid">
-            <div>
-              <label class="interactive-label" for="todo-title">Task</label>
-              <input class="interactive-input" id="todo-title" type="text" maxlength="160" placeholder="e.g. Send the project update" required>
-            </div>
-            <div class="todo-form-row">
-              <div>
-                <label class="interactive-label" for="todo-due">Due date</label>
-                <input class="interactive-input" id="todo-due" type="date">
-              </div>
-              <div>
-                <label class="interactive-label" for="todo-priority">Priority</label>
-                <select class="interactive-select" id="todo-priority">
-                  <option value="medium" selected>Medium</option>
-                  <option value="high">High</option>
-                  <option value="low">Low</option>
-                </select>
-              </div>
-            </div>
-            <div>
-              <label class="interactive-label" for="todo-category">List</label>
-              <select class="interactive-select" id="todo-category">
-                <option>Personal</option>
-                <option>Work</option>
-                <option>Study</option>
-                <option>Errands</option>
-                <option>Shopping</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div>
-              <label class="interactive-label" for="todo-notes">Notes <span class="interactive-muted">(optional)</span></label>
-              <textarea class="interactive-textarea" id="todo-notes" maxlength="1000" placeholder="Add details, links, or a reminder…"></textarea>
-            </div>
-            <div class="interactive-actions">
-              <button class="interactive-button interactive-button-primary" id="todo-save" type="submit">Add task</button>
-              <button class="interactive-button" id="todo-cancel-edit" type="button" hidden>Cancel edit</button>
-            </div>
-          </div>
-          <p class="interactive-status" id="todo-status" role="status" aria-live="polite"></p>
-        </form>
-      </section>
-
-      <section class="interactive-panel" aria-labelledby="todo-list-heading">
-        <div class="interactive-section-heading">
-          <div><h2 id="todo-list-heading">Your tasks</h2><p id="todo-list-summary">Nothing on your list yet.</p></div>
-          <button class="interactive-button" id="todo-export" type="button">Export backup</button>
-        </div>
-
-        <div class="todo-toolbar">
-          <label class="todo-search">
-            <span class="visually-hidden">Search tasks</span>
-            <input class="interactive-input" id="todo-search" type="search" placeholder="Search tasks or notes…">
-          </label>
-          <label>
-            <span class="visually-hidden">Sort tasks</span>
-            <select class="interactive-select" id="todo-sort">
-              <option value="smart">Smart order</option>
-              <option value="due">Due date</option>
-              <option value="priority">Priority</option>
-              <option value="newest">Newest first</option>
-              <option value="oldest">Oldest first</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="todo-filters" id="todo-filters" role="group" aria-label="Filter tasks">
-          <button class="interactive-chip" data-filter="all" aria-pressed="true" type="button">All <span>0</span></button>
-          <button class="interactive-chip" data-filter="today" aria-pressed="false" type="button">Today <span>0</span></button>
-          <button class="interactive-chip" data-filter="upcoming" aria-pressed="false" type="button">Upcoming <span>0</span></button>
-          <button class="interactive-chip" data-filter="overdue" aria-pressed="false" type="button">Overdue <span>0</span></button>
-          <button class="interactive-chip" data-filter="completed" aria-pressed="false" type="button">Done <span>0</span></button>
-        </div>
-
-        <div class="todo-list" id="todo-list"></div>
-        <div class="interactive-empty" id="todo-empty" hidden>
-          <strong id="todo-empty-title">Nothing to do here</strong>
-          <p id="todo-empty-copy" style="margin:6px 0 0;font-size:13px">Add a task to get started.</p>
-        </div>
-        <div class="todo-footer">
-          <span id="todo-count"></span>
-          <div class="interactive-actions">
-            <label class="interactive-button interactive-button-quiet" for="todo-import-file">Import backup</label>
-            <input class="visually-hidden" id="todo-import-file" type="file" accept="application/json,.json">
-            <button class="interactive-button interactive-button-quiet" id="todo-clear-completed" type="button">Clear completed</button>
-          </div>
-        </div>
-      </section>
+      <p>Capture it once. Schedule it in your plan or drop it on your calendar when you are ready.</p>
     </div>
+  </div>
+  <div class="cross" id="cross" aria-label="Across your tools"></div>
 
-    <section class="interactive-panel interactive-section" aria-labelledby="todo-about">
-      <h2 id="todo-about">About this to-do list</h2>
-      <p class="interactive-muted" style="margin:0;font-size:13px;line-height:1.75">Keep each task actionable, add a due date when one matters, and use priority to decide what comes next. Tasks are stored in local browser storage on this device. Export a JSON backup if you want to move your list to another browser or keep a copy.</p>
-    </section>
+  <section class="stats" aria-label="Task overview">
+    <div class="stat"><span>Open</span><strong id="s-open">0</strong></div>
+    <div class="stat"><span>Due today</span><strong id="s-today">0</strong></div>
+    <div class="stat warn"><span>Overdue</span><strong id="s-over">0</strong></div>
+    <div class="stat"><span>Done</span><strong id="s-done">0</strong></div>
+  </section>
 
-    <section class="interactive-panel interactive-section interactive-faq" aria-labelledby="todo-faq">
-      <h2 id="todo-faq">Frequently asked questions</h2>
-      <details><summary>Can I edit a task after saving it?</summary><p>Yes. Select Edit on the task to update its title, notes, date, priority, or list.</p></details>
-      <details><summary>How do Today, Upcoming, and Overdue work?</summary><p>Today shows unfinished tasks due today. Upcoming shows unfinished tasks due later. Overdue shows unfinished tasks with a date before today.</p></details>
-      <details><summary>Where are my tasks saved?</summary><p>Without Google sign-in, tasks stay in this browser on this device. If you sign in from Settings, your list can sync through Firebase so you can access it on another device.</p></details>
-      <details><summary>How do I back up or move my list?</summary><p>Choose Export backup to download a JSON file. On another browser, select Import backup and choose that file.</p></details>
-      <details><summary>Can I recover tasks after clearing browser data?</summary><p>Only if you exported a backup first. Keep the downloaded backup somewhere safe if the list matters to you.</p></details>
-    </section>
-  </main>
-  <div id="site-footer"></div>
-  <script src="/assets/js/todo-list.js" defer></script>
+  <section class="card addcard" aria-label="Add a task">
+    <form class="quick" id="quick-form" novalidate>
+      <input id="quick" type="text" autocomplete="off" placeholder="What needs doing?"
+             aria-label="Task title">
+      <button class="btn btn-primary" type="submit">Add</button>
+    </form>
+    <button class="linkbtn" id="more-toggle" type="button" aria-expanded="false" aria-controls="advanced">
+      More options
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+           stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="advanced" id="advanced" hidden>
+      <div class="field"><label for="f-title">Task</label><input id="f-title" type="text" maxlength="160"></div>
+      <div class="field"><label for="f-due">Due date</label><input id="f-due" type="date"></div>
+      <div class="field"><label for="f-priority">Priority</label>
+        <select id="f-priority">
+          <option value="normal">Normal</option>
+          <option value="high">High</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-cat">Category</label>
+        <input id="f-cat" type="text" maxlength="30" placeholder="Work, Home, Personal" list="cat-list">
+        <datalist id="cat-list"></datalist>
+      </div>
+      <div class="field wide"><label for="f-notes">Notes</label><textarea id="f-notes" maxlength="500"></textarea></div>
+      <div class="adv-actions">
+        <button class="btn" id="adv-cancel" type="button">Cancel</button>
+        <button class="btn btn-primary" id="adv-add" type="button">Add task</button>
+      </div>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"
+       style="margin:8px 0 0;font-size:13px;color:var(--color-text-secondary,var(--mt-muted))"></p>
+  </section>
+
+  <section class="card" aria-label="Your tasks">
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter">
+        <button type="button" data-filter="open" aria-pressed="true">Open</button>
+        <button type="button" data-filter="all" aria-pressed="false">All</button>
+        <button type="button" data-filter="done" aria-pressed="false">Done</button>
+        <button type="button" data-filter="over" aria-pressed="false">Overdue</button>
+      </div>
+      <input type="search" id="search" placeholder="Search tasks" aria-label="Search tasks">
+      <select id="sort" aria-label="Sort">
+        <option value="due">Sort: due date</option>
+        <option value="priority">Sort: priority</option>
+        <option value="created">Sort: newest</option>
+      </select>
+      <button class="btn btn-sm" id="menu-btn" type="button" data-menu="todo">⋯</button>
+    </div>
+    <div class="list" id="list" role="list"></div>
+    <div class="empty" id="empty" hidden>
+      <p>No tasks here yet.</p>
+      <button class="btn" id="example-btn" type="button">Load an example list</button>
+    </div>
+  </section>
+
+<section class="card sec"><h2>How it works</h2><ol class="steps"><li><strong>Add a task.</strong> A title is enough; open More options for a due date, priority, category and notes.</li><li><strong>Filter what matters.</strong> Open, All, Done or Overdue, plus search and sort.</li><li><strong>Move it into your day.</strong> The row menu schedules a task into Plan My Day, today or tomorrow.</li><li><strong>Or put it on the calendar.</strong> One click creates an event on the due date.</li></ol></section>
+<section class="card sec"><h2>Tips</h2><ul class="tips"><li><strong>Start titles with a verb.</strong> "Reply to pending emails" beats "emails".</li><li><strong>One due date per task.</strong> Split big items instead of stretching one.</li><li><strong>Clear the overdue list weekly.</strong> Reschedule or delete; do not let it pile up.</li></ul></section>
+<section class="card sec"><h2>About To-Do List</h2><p>Keep each task actionable, add a due date when one matters, and use priority to decide what comes next. Tasks are stored in local browser storage on this device, and sync to Firebase when you sign in with Google from the header Settings gear.</p><p>The list is built to hand work off rather than trap it: any task can be scheduled into a day plan or dropped onto the calendar, and linked items are marked so you can see where they went.</p></section>
+<section class="card sec faq"><h2>Frequently asked questions</h2><details><summary>Can I edit a task after saving it?</summary><p>Yes. Click the task title to open it in place, change anything, and save.</p></details><details><summary>How do Today, Upcoming, and Overdue work?</summary><p>Today counts tasks due on today's date, Upcoming counts tasks with a future due date, and Overdue counts open tasks whose due date has already passed.</p></details><details><summary>Where are my tasks saved?</summary><p>In this browser's local storage, so they survive a reload and stay on this device. Signing in with Google also saves them to Firebase.</p></details><details><summary>How do I back up or move my list?</summary><p>Use Export JSON from the menu at the top right of the list to download every task, then import that file on another browser.</p></details><details><summary>Can I recover tasks after clearing browser data?</summary><p>Not from this device. Clearing site data removes the local copy, so export a backup first if the list matters.</p></details></section>
+<section class="card sec"><h2>Suggested tools</h2><p>These tools pair well with To-Do List.</p><div class="tools-grid"><a class="tool-card" href="/tools/plan-my-day/"><span class="ic">P</span><span><strong>Plan My Day</strong><span>Turn your open tasks into timed blocks for today.</span></span></a><a class="tool-card" href="/tools/calendar/"><span class="ic">C</span><span><strong>Calendar</strong><span>See due dates next to events in a month view.</span></span></a><a class="tool-card" href="/tools/habit-tracker/"><span class="ic">H</span><span><strong>Habit Tracker</strong><span>Keep the daily habits that sit behind your tasks.</span></span></a><a class="tool-card" href="/tools/work-hours-timesheet-calculator/"><span class="ic">W</span><span><strong>Work Hours & Timesheet</strong><span>Total your working hours and breaks.</span></span></a></div></section>
+  <p class="stamp">To-Do List v4.0 · built 23 Dec 2026</p>
+</main>
+<div id="site-footer"></div>
+<div class="pop" id="pop" role="menu" hidden></div>
+<div class="drawer" id="drawer" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const MT = (function(){
+  "use strict";
+  const K = { plan:"mt-plan-my-day-v6", cal:"mohaktools-calendar-v1", todo:"mohaktools-todo-v1" };
+  const CLOUD = { plan:"plan-my-day", cal:"calendar", todo:"todo" };
+  const SITE = { plan:"/tools/Plan-my-day/", cal:"/tools/calendar/", todo:"/tools/todo-list/" };
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const pad = n => String(n).padStart(2, "0");
+  const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const todayStr = () => ymd(new Date());
+  const parseYmd = s => { const p = String(s).split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+  const addDays = (s, n) => { const d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); };
+  const diffDays = (a, b) => Math.round((parseYmd(b) - parseYmd(a)) / 86400000);
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => (
+    { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  const toMin = t => { const p = String(t || "00:00").split(":").map(Number); return p[0] * 60 + p[1]; };
+  const minsToHm = m => { m = ((m % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ":" + pad(m % 60); };
+  const to12 = t => {
+    if(!t) return "";
+    const [h, m] = t.split(":").map(Number);
+    return (h % 12 || 12) + ":" + pad(m) + " " + (h >= 12 ? "PM" : "AM");
+  };
+  const durLabel = m => { if(m <= 0) return "0m"; const h = Math.floor(m / 60), r = m % 60;
+    return (h ? h + "h" : "") + (r ? (h ? " " : "") + r + "m" : ""); };
+  const spanOf = (a, b) => { let d = toMin(b) - toMin(a); if(d < 0) d += 1440; return d || 30; };
+
+  /* ---------- storage ---------- */
+  const defaults = {
+    plan: () => ({ days:{}, recurring:[], skips:{}, doneRec:{}, settings:{ showCal:true } }),
+    cal:  () => ({ events:[], tasks:[], prefs:{}, deletedEvents:{}, deletedTasks:{} }),
+    todo: () => ({ items:[], prefs:{} })
+  };
+  function read(which){
+    try{
+      const raw = JSON.parse(localStorage.getItem(K[which]) || "null");
+      if(raw && typeof raw === "object") return Object.assign(defaults[which](), raw);
+    }catch(e){}
+    return defaults[which]();
+  }
+  const timers = {}, dirty = {};
+  function write(which, data){
+    try{ localStorage.setItem(K[which], JSON.stringify(data)); }
+    catch(e){ toast("Storage full — could not save."); }
+    dirty[which] = true;
+    clearTimeout(timers[which]);
+    timers[which] = setTimeout(() => flush(which), 1200);
+    try{ localStorage.setItem("mt-ping", which + ":" + Date.now()); }catch(e){}
+    return data;
+  }
+  async function flush(which){
+    if(!dirty[which]) return;
+    const acc = window.MohakAccount;
+    if(!acc || !acc.user || typeof acc.saveData !== "function") return;
+    dirty[which] = false;
+    try{ await acc.saveData(CLOUD[which], read(which)); }
+    catch(e){ dirty[which] = true; }
+  }
+  function flushAll(){ Object.keys(K).forEach(flush); }
+  window.addEventListener("beforeunload", flushAll);
+  window.addEventListener("storage", e => {
+    if(e.key === "mt-ping" || e.key === K.plan || e.key === K.cal || e.key === K.todo){
+      document.dispatchEvent(new CustomEvent("mt:data"));
+    }
+  });
+
+  /* ---------- theme ---------- */
+  function theme(){ return localStorage.getItem("mt-theme") || "system"; }
+  function applyTheme(){
+    const t = theme();
+    const dark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    $$(".seg[data-seg='theme'] button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.theme === t)));
+  }
+  function setTheme(t){ try{ localStorage.setItem("mt-theme", t); }catch(e){} applyTheme(); }
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if(theme() === "system") applyTheme(); });
+
+  /* ---------- notifications ---------- */
+  function notifCfg(){
+    let c = {};
+    try{ c = JSON.parse(localStorage.getItem("mt-notif") || "{}"); }catch(e){}
+    return { on: !!c.on, lead: c.lead || 10 };
+  }
+  function setNotifCfg(c){ try{ localStorage.setItem("mt-notif", JSON.stringify(c)); }catch(e){} }
+  function canNotify(){ return "Notification" in window && Notification.permission === "granted"; }
+  async function askNotify(){
+    if(!("Notification" in window)) return "unsupported";
+    if(Notification.permission === "granted") return "granted";
+    try{ return await Notification.requestPermission(); }catch(e){ return "denied"; }
+  }
+  function notify(title, body){
+    if(canNotify()){
+      try{ new Notification(title, { body, tag: title + body, icon: "/favicon-96x96.png" }); return; }catch(e){}
+    }
+    toast(title + " — " + body);
+  }
+  function firedKey(){ return "mt-fired-" + todayStr(); }
+  function firedSet(){ try{ return JSON.parse(localStorage.getItem(firedKey()) || "{}"); }catch(e){ return {}; } }
+  function markFired(id){ const f = firedSet(); f[id] = 1;
+    try{ localStorage.setItem(firedKey(), JSON.stringify(f)); }catch(e){} }
+  function reminderTick(){
+    const cfg = notifCfg();
+    if(!cfg.on) return;
+    const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
+    const fired = firedSet();
+    const blocks = planBlocksFor(todayStr());
+    blocks.forEach(b => {
+      if(b.done) return;
+      const start = toMin(b.from), diff = start - nowMin;
+      if(diff > 0 && diff <= cfg.lead && !fired["b:" + b.id]){
+        markFired("b:" + b.id);
+        notify(b.name + " · " + to12(b.from), diff <= 1 ? "Ab shuru karo" : diff + " min me shuru");
+      }
+    });
+    calEventsFor(todayStr()).forEach(e => {
+      if(e.allDay) return;
+      const start = toMin(e.start), diff = start - nowMin;
+      if(diff > 0 && diff <= cfg.lead && !fired["e:" + e.id]){
+        markFired("e:" + e.id);
+        notify(e.title + " · " + to12(e.start), diff + " min me shuru (Calendar)");
+      }
+    });
+  }
+
+  /* ---------- cross-tool data ---------- */
+  function planBlocksFor(date){
+    const s = read("plan");
+    const out = (s.days[date] || []).map(t => ({ id:t.id, name:t.name, from:t.from, till:t.till,
+      done:!!t.done, virtual:false }));
+    const skips = s.skips[date] || [], doneMap = s.doneRec[date] || {};
+    (s.recurring || []).forEach(r => {
+      if(skips.indexOf(r.id) !== -1 || !occursOn(r, date)) return;
+      out.push({ id:r.id, name:r.name, from:r.from, till:r.till, done:!!doneMap[r.id], virtual:true });
+    });
+    return out.sort((a, b) => a.from.localeCompare(b.from));
+  }
+  function occursOn(r, ds){
+    if(!r.start || ds < r.start) return false;
+    if(r.until && ds > r.until) return false;
+    if(r.repeat === "daily") return true;
+    const dow = parseYmd(ds).getDay();
+    if(r.repeat === "weekdays") return dow >= 1 && dow <= 5;
+    if(r.repeat === "weekly") return dow === parseYmd(r.start).getDay();
+    if(r.repeat === "custom"){
+      const days = r.days || [];
+      if(days.length && days.indexOf(dow) === -1) return false;
+      const every = Math.max(1, r.every || 1), diff = diffDays(r.start, ds);
+      if(diff < 0) return false;
+      if(r.unit === "week"){
+        const ws = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+          x.setDate(x.getDate() - x.getDay()); return x; };
+        const weeks = Math.round((ws(parseYmd(ds)) - ws(parseYmd(r.start))) / 604800000);
+        if(weeks % every !== 0) return false;
+        return days.length ? true : dow === parseYmd(r.start).getDay();
+      }
+      return diff % every === 0;
+    }
+    return false;
+  }
+  function calEventsFor(date){
+    const s = read("cal");
+    return (s.events || []).filter(e => e && e.date && calOccurs(e, date)).map(e => {
+      const allDay = !!e.allDay || !e.start || !e.end;
+      let till = e.end;
+      if(!allDay && e.start === e.end) till = minsToHm(toMin(e.start) + 30);
+      return { id:e.id, title:e.title, date:e.date, allDay, start:e.start, end:till,
+        color:e.color || "", location:e.location || "", repeat:e.repeat || "none" };
+    }).sort((a, b) => (a.allDay ? -1 : 0) - (b.allDay ? -1 : 0) || String(a.start).localeCompare(String(b.start)));
+  }
+  function calOccurs(ev, ds){
+    if(ds < ev.date) return false;
+    const rep = ev.repeat || "none";
+    if(rep === "none") return ds === ev.date;
+    const diff = diffDays(ev.date, ds);
+    if(rep === "daily") return true;
+    if(rep === "weekly") return diff % 7 === 0;
+    if(rep === "monthly") return parseYmd(ds).getDate() === parseYmd(ev.date).getDate();
+    if(rep === "yearly"){ const a = parseYmd(ds), b = parseYmd(ev.date);
+      return a.getDate() === b.getDate() && a.getMonth() === b.getMonth(); }
+    return false;
+  }
+  function todoItems(){
+    const s = read("todo");
+    return (s.items || []).slice().sort((a, b) =>
+      (a.done ? 1 : 0) - (b.done ? 1 : 0) || String(a.due || "9999").localeCompare(String(b.due || "9999")));
+  }
+  function openTodos(){ return todoItems().filter(t => !t.done); }
+  function addTodo(o){
+    const s = read("todo");
+    const item = { id: uid(), title: o.title || "Untitled", due: o.due || "", priority: o.priority || "normal",
+      category: o.category || "", notes: o.notes || "", done: false, created: todayStr(),
+      link: o.link || null };
+    s.items.push(item); write("todo", s); return item;
+  }
+  function addEvent(o){
+    const s = read("cal");
+    const ev = { id: uid(), title: o.title || "Event", date: o.date || todayStr(),
+      allDay: !!o.allDay, start: o.allDay ? "" : (o.start || "09:00"), end: o.allDay ? "" : (o.end || "10:00"),
+      color: o.color || "#2563eb", repeat: o.repeat || "none", location: o.location || "",
+      notes: o.notes || "", link: o.link || null };
+    s.events.push(ev); write("cal", s); return ev;
+  }
+  function addBlock(o){
+    const s = read("plan");
+    const date = o.date || todayStr();
+    s.days[date] = s.days[date] || [];
+    const b = { id: uid(), name: o.name || "Block", from: o.from || "09:00", till: o.till || "10:00",
+      done: false, link: o.link || null };
+    s.days[date].push(b); write("plan", s); return b;
+  }
+
+  /* ---------- ui bits ---------- */
+  function toast(msg, action){
+    const t = $("#toast");
+    if(!t) return;
+    if(action){
+      t.innerHTML = '<span>' + esc(msg) + '</span><button type="button" class="toast-btn">' +
+        esc(action.label) + '</button>';
+      t.onclick = e => {
+        if(!e.target.classList || !e.target.classList.contains("toast-btn")) return;
+        t.classList.remove("show"); t.onclick = null; action.run();
+      };
+    } else {
+      t.textContent = msg; t.onclick = null;
+    }
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => { t.classList.remove("show"); t.onclick = null; }, action ? 6000 : 2400);
+  }
+  function closePop(){ const p = $("#pop"); if(p){ p.hidden = true; p._items = null; } }
+  function openPop(anchor, items){
+    const p = $("#pop"); if(!p) return;
+    closePop();
+    p.innerHTML = items.map((it, i) =>
+      '<button class="pop-item' + (it.danger ? " danger" : "") + '" type="button" role="menuitem" data-i="' + i + '">' +
+      '<span>' + esc(it.label) + '</span>' + (it.meta ? '<small>' + esc(it.meta) + '</small>' : '') + '</button>').join("");
+    p.hidden = false;
+    const r = anchor.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
+    let left = Math.min(r.right - w, innerWidth - w - 10); if(left < 10) left = 10;
+    let top = r.bottom + 6; if(top + h > innerHeight - 10) top = Math.max(10, r.top - h - 6);
+    p.style.left = left + "px"; p.style.top = top + "px";
+    p._items = items;
+    p._anchor = anchor;
+  }
+  function renderCross(){
+    const bar = $("#cross"); if(!bar) return;
+    const plan = planBlocksFor(todayStr()).filter(b => !b.done).length;
+    const todos = openTodos().length;
+    const evs = calEventsFor(todayStr()).length;
+    bar.innerHTML =
+      '<a href="' + SITE.plan + '">Plan today <b>' + plan + '</b></a>' +
+      '<a href="' + SITE.todo + '">To-do open <b>' + todos + '</b></a>' +
+      '<a href="' + SITE.cal + '">Calendar today <b>' + evs + '</b></a>';
+  }
+  function settingsHtml(){
+    const cfg = notifCfg(), acc = window.MohakAccount;
+    const user = acc && acc.user;
+    const perm = ("Notification" in window) ? Notification.permission : "unsupported";
+    return '<div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-label="Settings">' +
+      '<div class="rowline"><h2>Settings</h2><button class="icon-btn" type="button" data-close aria-label="Close">×</button></div>' +
+      '<div class="grp"><span>Account</span><div class="acct">' +
+        '<div class="avatar">' + esc(user ? (user.email || "U").charAt(0).toUpperCase() : "?") + '</div>' +
+        '<div>' + (user
+          ? '<strong>' + esc(user.displayName || user.email || "Signed in") + '</strong><br>Firebase sync on'
+          : '<strong>Not signed in</strong><br>Sign in with Google from the site settings panel to sync') +
+        '</div></div></div>' +
+      '<div class="grp"><span>Theme</span><div class="seg" data-seg="theme">' +
+        '<button type="button" data-theme="light">Light</button>' +
+        '<button type="button" data-theme="dark">Dark</button>' +
+        '<button type="button" data-theme="system">System</button></div></div>' +
+      '<div class="grp"><span>Notifications</span>' +
+        '<div class="rowline"><span>Remind me before a task</span>' +
+        '<button class="btn btn-sm" type="button" id="notif-toggle">' + (cfg.on ? "On" : "Off") + '</button></div>' +
+        '<div class="rowline"><span>How early</span><select id="notif-lead">' +
+          [5, 10, 15, 30].map(n => '<option value="' + n + '"' + (cfg.lead === n ? " selected" : "") + '>' + n + ' min</option>').join("") +
+        '</select></div>' +
+        '<p class="note" id="notif-note">' +
+          (perm === "granted" ? "Browser permission granted." :
+           perm === "denied" ? "Blocked in the browser — allow notifications in site settings." :
+           perm === "unsupported" ? "This browser has no notification support." :
+           "Browser will ask for permission when you switch this on.") +
+        '</p>' +
+        '<button class="btn btn-sm" type="button" id="notif-test">Send a test</button>' +
+      '</div>' +
+      '<div class="grp"><span>Tools</span>' +
+        '<a class="btn" href="' + SITE.plan + '">Plan My Day</a>' +
+        '<a class="btn" href="' + SITE.todo + '">To-Do List</a>' +
+        '<a class="btn" href="' + SITE.cal + '">Calendar</a>' +
+      '</div>' +
+      '<p class="note">Data stays in this browser and syncs to Firebase when you are signed in.</p>' +
+    '</div>';
+  }
+  function openSettings(){
+    const d = $("#drawer"); if(!d) return;
+    d.innerHTML = settingsHtml(); d.hidden = false;
+    d.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", () => { d.hidden = true; }));
+    d.querySelectorAll("[data-seg='theme'] button").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.theme === theme()));
+      b.addEventListener("click", () => { setTheme(b.dataset.theme); });
+    });
+    const tg = d.querySelector("#notif-toggle");
+    tg.addEventListener("click", async () => {
+      const c = notifCfg();
+      if(c.on){ c.on = false; setNotifCfg(c); tg.textContent = "Off"; toast("Reminders off."); return; }
+      const p = await askNotify();
+      if(p === "granted" || p === "unsupported"){
+        c.on = true; setNotifCfg(c); tg.textContent = "On";
+        toast(p === "granted" ? "Reminders on." : "Reminders on (in-page only).");
+        const n = d.querySelector("#notif-note");
+        if(n) n.textContent = p === "granted" ? "Browser permission granted." : "In-page reminders only.";
+      } else {
+        toast("Notifications blocked — allow them in your browser settings.");
+        const n = d.querySelector("#notif-note"); if(n) n.textContent = "Blocked in the browser.";
+      }
+    });
+    d.querySelector("#notif-lead").addEventListener("change", e => {
+      const c = notifCfg(); c.lead = +e.target.value; setNotifCfg(c); toast("Reminder lead set to " + c.lead + " min.");
+    });
+    d.querySelector("#notif-test").addEventListener("click", () => notify("Test reminder", "Aapke reminders kaam kar rahe hain."));
+  }
+
+  /* ---------- fallback chrome ---------- */
+  /* ---------- boot ---------- */
+  function boot(page){
+    if(!document.documentElement.getAttribute("data-theme"))
+      document.documentElement.setAttribute("data-theme", "light");
+    document.addEventListener("click", e => {
+      const p = $("#pop");
+      if(!p || p.hidden) return;
+      if(p.contains(e.target)) return;
+      if(p._anchor && p._anchor.contains(e.target)) return;   // the button that opened it
+      closePop();
+    });
+    const pop = $("#pop");
+    if(pop) pop.addEventListener("click", e => {
+      const b = e.target.closest(".pop-item"); if(!b) return;
+      const it = (pop._items || [])[+b.dataset.i]; closePop();
+      if(it && it.run) it.run();
+    });
+    const sb = $("#settings-btn");
+    if(sb) sb.addEventListener("click", openSettings);
+    document.addEventListener("keydown", e => {
+      if(e.key === "Escape"){ closePop(); const d = $("#drawer"); if(d) d.hidden = true; }
+    });
+    document.addEventListener("mt:data", () => { renderCross(); document.dispatchEvent(new CustomEvent("mt:refresh")); });
+    renderCross();
+    // first visit on a new device: fill an empty local store from Firebase
+    (async () => {
+      const acc = window.MohakAccount;
+      if(!acc || !acc.user || typeof acc.loadData !== "function") return;
+      let pulled = false;
+      for(const which of Object.keys(K)){
+        const local = localStorage.getItem(K[which]);
+        if(local && local !== "null") continue;
+        try{
+          const cloud = await acc.loadData(CLOUD[which]);
+          if(cloud && typeof cloud === "object"){
+            localStorage.setItem(K[which], JSON.stringify(cloud));
+            pulled = true;
+          }
+        }catch(e){}
+      }
+      if(pulled) document.dispatchEvent(new CustomEvent("mt:data"));
+    })();
+    setInterval(reminderTick, 30000);
+    setTimeout(reminderTick, 3000);
+    document.addEventListener("mohaktools:account-state", () => renderCross());
+  }
+
+  return { $, $$, K, SITE, pad, ymd, todayStr, parseYmd, addDays, diffDays, uid, esc,
+    toMin, minsToHm, to12, durLabel, spanOf, read, write, flush, theme, setTheme, applyTheme,
+    notifCfg, setNotifCfg, askNotify, notify, reminderTick,
+    planBlocksFor, calEventsFor, calOccurs, occursOn, todoItems, openTodos,
+    addTodo, addEvent, addBlock, toast, openPop, closePop, renderCross, openSettings, boot };
+})();
+
+
+(function(){
+  "use strict";
+  const { $, $$, esc, uid, todayStr, addDays, read, write, toast, openPop,
+          addBlock, addEvent, calEventsFor } = MT;
+  const P_ORDER = { high:0, normal:1, low:2 };
+  let filter = "open", search = "", sortBy = "due", editing = null;
+
+  const store = () => read("todo");
+  const save = s => write("todo", s);
+
+  function items(){ return store().items || []; }
+
+  function matches(t){
+    if(search && (t.title + " " + (t.notes || "") + " " + (t.category || "")).toLowerCase().indexOf(search) === -1)
+      return false;
+    const today = todayStr();
+    if(filter === "open") return !t.done;
+    if(filter === "done") return !!t.done;
+    if(filter === "over") return !t.done && t.due && t.due < today;
+    return true;
+  }
+  function sorted(list){
+    const arr = list.slice();
+    if(sortBy === "priority") arr.sort((a, b) => (P_ORDER[a.priority] ?? 1) - (P_ORDER[b.priority] ?? 1));
+    else if(sortBy === "created") arr.sort((a, b) => String(b.created || "").localeCompare(String(a.created || "")));
+    else arr.sort((a, b) => String(a.due || "9999-12-31").localeCompare(String(b.due || "9999-12-31")));
+    return arr.sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0));
+  }
+
+  function dueLabel(due){
+    if(!due) return "";
+    const today = todayStr();
+    if(due === today) return "Today";
+    if(due === addDays(today, 1)) return "Tomorrow";
+    if(due < today) return "Overdue · " + due.slice(8) + "/" + due.slice(5, 7);
+    const d = MT.parseYmd(due);
+    return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()] + " " + d.getDate() +
+      " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()];
+  }
+
+  function render(){
+    const all = items(), today = todayStr();
+    $("#s-open").textContent = all.filter(t => !t.done).length;
+    $("#s-today").textContent = all.filter(t => !t.done && t.due === today).length;
+    $("#s-over").textContent = all.filter(t => !t.done && t.due && t.due < today).length;
+    $("#s-done").textContent = all.filter(t => t.done).length;
+
+    const cats = [...new Set(all.map(t => t.category).filter(Boolean))];
+    $("#cat-list").innerHTML = cats.map(c => '<option value="' + esc(c) + '">').join("");
+
+    const list = sorted(all.filter(matches));
+    $("#empty").hidden = list.length > 0;
+    $("#list").innerHTML = list.map(t => {
+      const chips = [];
+      if(t.due){
+        const over = !t.done && t.due < today;
+        chips.push('<span class="chip ' + (over ? "over" : "due") + '">' + esc(dueLabel(t.due)) + '</span>');
+      }
+      if(t.priority && t.priority !== "normal")
+        chips.push('<span class="chip ' + (t.priority === "high" ? "high" : "low") + '">' +
+          (t.priority === "high" ? "High" : "Low") + '</span>');
+      if(t.category) chips.push('<span class="chip">' + esc(t.category) + '</span>');
+      if(t.link && (t.link.plan || t.link.event)) chips.push('<span class="chip linked">Linked</span>');
+      const row = '<div class="row' + (t.done ? " is-done" : "") + '" role="listitem" data-id="' + t.id + '">' +
+        '<input class="cb" type="checkbox" ' + (t.done ? "checked" : "") +
+          ' aria-label="Mark ' + esc(t.title) + ' done">' +
+        '<div class="row-main" data-act="edit"><div class="row-title">' + esc(t.title) + '</div>' +
+          (chips.length ? '<div class="row-meta">' + chips.join("") + '</div>' : "") +
+          (t.notes ? '<div class="row-meta">' + esc(t.notes.slice(0, 120)) + '</div>' : "") +
+        '</div>' +
+        '<button class="row-more" type="button" data-act="menu" aria-label="Options for ' + esc(t.title) + '">⋯</button>' +
+      '</div>';
+      return row + (editing === t.id ? editorHtml(t) : "");
+    }).join("");
+    MT.renderCross();
+  }
+
+  function editorHtml(t){
+    return '<div class="editor" data-id="' + t.id + '">' +
+      '<input class="e-title wide" type="text" maxlength="160" value="' + esc(t.title) + '" aria-label="Title">' +
+      '<div class="field"><label>Due date</label><input class="e-due" type="date" value="' + (t.due || "") + '"></div>' +
+      '<div class="field"><label>Priority</label><select class="e-prio">' +
+        ["high", "normal", "low"].map(p => '<option value="' + p + '"' +
+          ((t.priority || "normal") === p ? " selected" : "") + '>' +
+          p.charAt(0).toUpperCase() + p.slice(1) + '</option>').join("") + '</select></div>' +
+      '<div class="field"><label>Category</label><input class="e-cat" type="text" maxlength="30" value="' +
+        esc(t.category || "") + '"></div>' +
+      '<div class="field wide"><label>Notes</label><textarea class="e-notes" maxlength="500">' +
+        esc(t.notes || "") + '</textarea></div>' +
+      '<div class="e-actions"><button class="btn" type="button" data-act="cancel">Cancel</button>' +
+      '<button class="btn btn-primary" type="button" data-act="save">Save</button></div></div>';
+  }
+
+  function addTask(o){
+    if(!o.title){ toast("Type a task first."); return null; }
+    const s = store();
+    const item = { id: uid(), title: o.title, due: o.due || "", priority: o.priority || "normal",
+      category: o.category || "", notes: o.notes || "", done: false, created: todayStr(), link: null };
+    s.items.push(item); save(s); render();
+    return item;
+  }
+  function toggle(id, done){
+    const s = store();
+    s.items.forEach(t => { if(t.id === id) t.done = done; });
+    save(s); render();
+  }
+  function remove(id){
+    const s = store();
+    const idx = s.items.findIndex(t => t.id === id);
+    if(idx === -1) return;
+    const backup = s.items[idx];
+    s.items.splice(idx, 1); save(s); render();
+    toast("Task deleted.", { label:"Undo", run: () => {
+      const s2 = store(); s2.items.splice(idx, 0, backup); save(s2); render(); } });
+  }
+  function scheduleInPlan(id, when){
+    const t = items().find(x => x.id === id);
+    if(!t) return;
+    const date = when === "tomorrow" ? addDays(todayStr(), 1) : todayStr();
+    const blocks = MT.planBlocksFor(date);
+    const start = blocks.length ? MT.toMin(blocks[blocks.length - 1].till) : 9 * 60;
+    const b = addBlock({ date, name:t.title, from:MT.minsToHm(start), till:MT.minsToHm(start + 30),
+      link:{ todo:id } });
+    const s = store();
+    s.items.forEach(x => { if(x.id === id) x.link = Object.assign({}, x.link, { plan:{ date, id:b.id } }); });
+    save(s); render();
+    toast("Scheduled in your plan at " + MT.to12(b.from) + ".");
+  }
+  function toCalendar(id){
+    const t = items().find(x => x.id === id);
+    if(!t) return;
+    const date = t.due || todayStr();
+    const ev = addEvent({ title:t.title, date, start:"09:00", end:"09:30",
+      notes:t.notes || "", link:{ todo:id } });
+    const s = store();
+    s.items.forEach(x => { if(x.id === id) x.link = Object.assign({}, x.link, { event:ev.id }); });
+    save(s); render();
+    toast("Added to your Calendar on " + date + ".");
+  }
+
+  /* ---------- events ---------- */
+  $("#quick-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = $("#quick").value.trim();
+    if(!v){ $("#quick").focus(); return; }
+    addTask({ title:v });
+    $("#quick").value = "";
+    $("#quick").focus();
+  });
+  $("#more-toggle").addEventListener("click", function(){
+    const a = $("#advanced"), open = a.hidden;
+    a.hidden = !open; this.setAttribute("aria-expanded", String(open));
+    if(open && !$("#f-title").value) $("#f-title").value = $("#quick").value.trim();
+  });
+  $("#adv-cancel").addEventListener("click", () => {
+    $("#advanced").hidden = true; $("#more-toggle").setAttribute("aria-expanded", "false");
+  });
+  $("#adv-add").addEventListener("click", () => {
+    const item = addTask({ title:$("#f-title").value.trim(), due:$("#f-due").value,
+      priority:$("#f-priority").value, category:$("#f-cat").value.trim(), notes:$("#f-notes").value.trim() });
+    if(item){
+      $("#f-title").value = ""; $("#f-due").value = ""; $("#f-priority").value = "normal";
+      $("#f-cat").value = ""; $("#f-notes").value = "";
+    }
+  });
+
+  $("#list").addEventListener("change", e => {
+    if(!e.target.classList.contains("cb")) return;
+    toggle(e.target.closest(".row").dataset.id, e.target.checked);
+  });
+  $("#list").addEventListener("keydown", e => {
+    const ed = e.target.closest ? e.target.closest(".editor") : null;
+    if(!ed) return;
+    if(e.key === "Enter" && e.target.tagName !== "TEXTAREA"){ e.preventDefault(); saveEdit(ed); }
+    else if(e.key === "Escape"){ e.preventDefault(); editing = null; render(); }
+  });
+  function saveEdit(ed){
+    const id = ed.dataset.id, title = ed.querySelector(".e-title").value.trim();
+    if(!title){ toast("Give the task a title."); return; }
+    const s = store();
+    s.items.forEach(t => {
+      if(t.id !== id) return;
+      t.title = title;
+      t.due = ed.querySelector(".e-due").value;
+      t.priority = ed.querySelector(".e-prio").value;
+      t.category = ed.querySelector(".e-cat").value.trim();
+      t.notes = ed.querySelector(".e-notes").value.trim();
+    });
+    editing = null; save(s); render();
+  }
+  $("#list").addEventListener("click", e => {
+    const act = e.target.closest("[data-act]");
+    if(!act) return;
+    if(act.dataset.act === "save"){ saveEdit(act.closest(".editor")); return; }
+    if(act.dataset.act === "cancel"){ editing = null; render(); return; }
+    if(act.dataset.act === "edit"){
+      editing = act.closest(".row").dataset.id; render();
+      const el = document.querySelector('.editor[data-id="' + editing + '"] .e-title');
+      if(el){ el.focus(); el.select(); }
+      return;
+    }
+    if(act.dataset.act === "menu"){
+      const id = act.closest(".row").dataset.id;
+      const t = items().find(x => x.id === id);
+      openPop(act, [
+        { label:"Edit", run: () => { editing = id; render(); } },
+        { label:"Schedule in plan", meta:"today", run: () => scheduleInPlan(id, "today") },
+        { label:"Schedule tomorrow", meta:"plan", run: () => scheduleInPlan(id, "tomorrow") },
+        { label:"Add to Calendar", meta: t && t.due ? t.due : "today", run: () => toCalendar(id) },
+        { label: t && t.done ? "Mark as open" : "Mark as done", run: () => toggle(id, !(t && t.done)) },
+        { label:"Delete", danger:true, run: () => remove(id) }
+      ]);
+    }
+  });
+
+  $$(".filters button").forEach(b => b.addEventListener("click", () => {
+    $$(".filters button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    filter = b.dataset.filter; render();
+  }));
+  $("#search").addEventListener("input", e => { search = e.target.value.toLowerCase().trim(); render(); });
+  $("#sort").addEventListener("change", e => { sortBy = e.target.value; render(); });
+
+  $("#menu-btn").addEventListener("click", function(){
+    openPop(this, [
+      { label:"Clear completed", run: () => {
+        const s = store(), before = s.items.length;
+        s.items = s.items.filter(t => !t.done); save(s); render();
+        toast("Removed " + (before - s.items.length) + " completed task(s)."); } },
+      { label:"Send open tasks to plan", meta:"today", run: () => {
+        const open = items().filter(t => !t.done && (!t.due || t.due <= todayStr()));
+        if(!open.length){ toast("No open tasks for today."); return; }
+        const blocks = MT.planBlocksFor(todayStr());
+        let start = blocks.length ? MT.toMin(blocks[blocks.length - 1].till) : 9 * 60;
+        open.forEach(t => { addBlock({ date:todayStr(), name:t.title, from:MT.minsToHm(start),
+          till:MT.minsToHm(start + 30), link:{ todo:t.id } }); start += 30; });
+        toast(open.length + " task(s) scheduled in your plan."); } },
+      { label:"Load an example list", run: loadExample },
+      { label:"Export JSON", run: exportJson }
+    ]);
+  });
+
+  const EXAMPLE = [
+    ["Reply to pending emails", 0, "high", "Work"],
+    ["30 minute walk", 0, "normal", "Health"],
+    ["Pay electricity bill", 2, "high", "Home"],
+    ["Read 20 pages", 1, "low", "Personal"],
+    ["Review monthly budget", 3, "normal", "Finance"]
+  ];
+  function loadExample(){
+    const s = store();
+    if(s.items.length && !confirm("Replace your current list with the example?")) return;
+    s.items = EXAMPLE.map(([title, off, priority, category]) => ({
+      id: uid(), title, due: addDays(todayStr(), off), priority, category, notes: "",
+      done: false, created: todayStr(), link: null }));
+    save(s); render(); toast("Example list loaded.");
+  }
+  function exportJson(){
+    const blob = new Blob([JSON.stringify({ items:items() }, null, 2)], { type:"application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "todo-" + todayStr() + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("Downloaded your task backup.");
+  }
+  $("#example-btn").addEventListener("click", loadExample);
+
+  document.addEventListener("mt:refresh", render);
+  MT.boot("todo");
+  render();
+})();
+</script>
+<script src="/assets/js/tools-registry.js" defer></script>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/header.js" defer></script>
+<script src="/assets/js/footer.js" defer></script>
 </body>
 </html>
