@@ -20,9 +20,9 @@
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
 
-      return VALID_THEMES.includes(saved) ? saved : "system";
+      return VALID_THEMES.includes(saved) ? saved : "light";
     } catch {
-      return "system";
+      return "light";
     }
   }
 
