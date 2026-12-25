@@ -151,10 +151,10 @@
       "popularity": 85
     },
     {
-      "id": "Plan-my-day",
+      "id": "plan-my-day",
       "name": "Plan My Day",
       "category": "time-tools",
-      "url": "/tools/Plan-my-day/",
+      "url": "/tools/plan-my-day/",
       "description": "Plan Your Day, Make it productive.",
       "keywords": [
         "day",
@@ -3751,6 +3751,51 @@
       "icon": "✦",
       "new": true,
       "popularity": 54
+    },
+    {
+      "id": "animated-calendar-maker",
+      "name": "Animated Calendar Maker",
+      "category": "match-cut",
+      "url": "/tools/animated-calendar-maker/",
+      "description": "Create a custom animated calendar video in your browser. Choose the month, colors, reveal speed, and output ratio before exporting. Your settings stay on your device.",
+      "keywords": [
+        "animated",
+        "calendar",
+        "maker"
+      ],
+      "icon": "\u2728",
+      "featured": false,
+      "popularity": 50
+    },
+    {
+      "id": "fake-social-post-maker",
+      "name": "Fake Social Post Maker",
+      "category": "everyday-utilities",
+      "url": "/tools/fake-social-post-maker/",
+      "description": "Create a clearly labeled fictional social post mockup for a presentation or design concept. Customize the text and style, then download a PNG locally.",
+      "keywords": [
+        "fake",
+        "social",
+        "post",
+        "maker"
+      ],
+      "icon": "\u2728",
+      "featured": false,
+      "popularity": 50
+    },
+    {
+      "id": "stamp-generator",
+      "name": "Stamp Generator",
+      "category": "everyday-utilities",
+      "url": "/tools/stamp-generator/",
+      "description": "Design a custom circular or rectangular stamp with editable text, border, and ink color. Preview and export a crisp SVG or PNG locally.",
+      "keywords": [
+        "stamp",
+        "generator"
+      ],
+      "icon": "\u2728",
+      "featured": false,
+      "popularity": 50
     }
   ]
 }

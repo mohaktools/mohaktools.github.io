@@ -11,7 +11,7 @@ function getHtmlFiles(dir, fileList = []) {
     const filePath = path.join(dir, file);
     if (fs.statSync(filePath).isDirectory()) {
       getHtmlFiles(filePath, fileList);
-    } else if (file.endsWith('.html') && file !== '404.html') {
+    } else if (file.endsWith('.html') && file !== '404.html' && !fs.readFileSync(filePath, 'utf8').includes('http-equiv="refresh"')) {
       let route = filePath.replace(/\\/g, '/').replace(/index\.html$/, '');
       if (!route.startsWith('/')) route = '/' + route;
       fileList.push(route);
@@ -24,7 +24,7 @@ const routes = getHtmlFiles(PUBLIC_DIR);
 const today = new Date().toISOString().split('T')[0];
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes
   .map(
     (route) => `  <url>

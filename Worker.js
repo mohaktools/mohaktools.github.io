@@ -37,8 +37,7 @@ const ALLOWED_LENGTHS = new Set(["short", "standard", "detailed"]);
 const ALLOWED_QUESTION_TYPES = new Set(["mixed", "multiple_choice", "short_answer"]);
 const DEFAULT_ORIGINS = [
   "https://mohaktools.com",
-  "https://www.mohaktools.com",
-  "http://127.0.0.1:5500"
+  "https://www.mohaktools.com"
 ];
 
 function allowedOrigins(env) {

@@ -3,7 +3,7 @@
 <head>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="3998a0d3-18fd-4b06-855d-4cd0f15ebed7"></script>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff">
-  <title>Make a Paragraph Small | MohakTools</title>
+  <title>Make a Paragraph Small</title>
   <meta name="description" content="Shorten a long paragraph with AI while keeping its main meaning and important details. Free paragraph shortener from MohakTools.">
   <meta name="robots" content="index, follow"><link rel="canonical" href="https://mohaktools.com/tools/make-a-paragraph-small/">
   <meta property="og:title" content="Make a Paragraph Small | MohakTools"><meta property="og:description" content="Shorten a long paragraph with AI while keeping its main meaning."><meta property="og:url" content="https://mohaktools.com/tools/make-a-paragraph-small/"><meta property="og:type" content="website">
@@ -21,7 +21,7 @@
   <section class="card" aria-label="Paragraph shortener">
     <div class="field"><label for="source">Your paragraph</label><textarea id="source" maxlength="5000" placeholder="Paste a paragraph of at least 20 characters…"></textarea><p class="help"><span id="count">0</span> / 5,000 characters. Avoid sharing private information.</p></div>
     <div class="field"><label for="length">How short should it be?</label><select id="length"><option value="shorter">A little shorter</option><option value="half">About half as long</option><option value="brief">As brief as possible</option></select></div>
-    <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired"></div>
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAGB-vNFSSZmm2a_I" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired"></div>
     <div class="actions"><button class="button primary" id="shorten" type="button">Shorten paragraph</button><button class="button" id="copy" type="button">Copy result</button></div><p class="status" id="status" role="status" aria-live="polite"></p>
     <div class="field"><label for="result">Shortened paragraph</label><textarea class="output" id="result" placeholder="Your shorter paragraph will appear here." readonly></textarea></div>
   </section>
@@ -31,7 +31,7 @@
 </main><div id="site-footer"></div>
 <script>
 (() => {"use strict";
-  const WORKER_URL="https://email-writer.mohakchoubey.workers.dev/", SITE_KEY="";
+  const WORKER_URL="https://email-writer.mohakchoubey.workers.dev/", SITE_KEY="0x4AAAAAAGB-vNFSSZmm2a_I";
   const source=document.getElementById("source"), result=document.getElementById("result"), status=document.getElementById("status"), button=document.getElementById("shorten");
   window.onTurnstileSuccess=token=>{window.mohakTurnstileToken=token}; window.onTurnstileExpired=()=>{window.mohakTurnstileToken=""};
   source.addEventListener("input",()=>document.getElementById("count").textContent=source.value.length);
