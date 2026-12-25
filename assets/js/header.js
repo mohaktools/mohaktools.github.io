@@ -346,6 +346,51 @@
         line-height: 1;
       }
 
+      .mt-avatar {
+        display: none;
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border: 1px solid var(--color-border);
+        border-radius: 50%;
+        background: var(--color-primary);
+        color: var(--color-primary-text);
+        font-size: 14px;
+        font-weight: 800;
+        line-height: 1;
+        text-decoration: none;
+        transition:
+          border-color 180ms ease,
+          transform 180ms ease;
+      }
+      .mt-avatar.is-on {
+        display: inline-flex;
+      }
+      .mt-avatar:hover {
+        border-color: var(--color-primary);
+        text-decoration: none;
+        transform: scale(1.04);
+      }
+      .mt-avatar:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
+      }
+      .mt-avatar img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .mt-avatar-initial {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 100%;
+      }
+
       .mt-icon-button:focus-visible,
       .mt-brand:focus-visible,
       .mt-nav a:focus-visible,
@@ -544,6 +589,19 @@
             <span class="mt-settings-label">Settings</span>
           </a>
 
+          <a
+            class="mt-avatar"
+            id="mt-header-avatar"
+            href="/settings/"
+            data-open-settings
+            aria-label="Your account"
+            title="Your account"
+            hidden
+          >
+            <img class="mt-avatar-img" alt="" referrerpolicy="no-referrer" hidden />
+            <span class="mt-avatar-initial" aria-hidden="true"></span>
+          </a>
+
           <button
             class="mt-icon-button mt-mobile-menu"
             type="button"
@@ -574,6 +632,62 @@
   const statusBox = mount.querySelector("#mt-header-search-status");
   const logoImage = mount.querySelector(".mt-brand img");
   const logoFallback = mount.querySelector(".mt-brand-mark");
+
+  const avatarLink = mount.querySelector("#mt-header-avatar");
+  const avatarImg = mount.querySelector(".mt-avatar-img");
+  const avatarInitial = mount.querySelector(".mt-avatar-initial");
+
+  /* ------------------------------------------------------------------
+     Account avatar — the signed-in user's Google photo, or their initial
+     sign-in.js announces the session with "mohaktools:account-state"
+  ------------------------------------------------------------------ */
+
+  function showAvatar(user) {
+    if (!avatarLink) return;
+
+    if (!user) {
+      avatarLink.hidden = true;
+      avatarLink.classList.remove("is-on");
+      avatarImg.hidden = true;
+      avatarImg.removeAttribute("src");
+      avatarInitial.textContent = "";
+      return;
+    }
+
+    const name = String(user.displayName || user.email || "").trim();
+    const initial = (name.charAt(0) || "?").toUpperCase();
+
+    avatarLink.hidden = false;
+    avatarLink.classList.add("is-on");
+    avatarLink.title = name || "Your account";
+    avatarLink.setAttribute("aria-label", name ? "Account: " + name : "Your account");
+    avatarInitial.textContent = initial;
+
+    if (user.photoURL) {
+      avatarImg.onload = () => {
+        avatarImg.hidden = false;
+        avatarInitial.hidden = true;
+      };
+      avatarImg.onerror = () => {
+        avatarImg.hidden = true;
+        avatarInitial.hidden = false;
+      };
+      avatarImg.alt = "";
+      avatarImg.src = user.photoURL;
+    } else {
+      avatarImg.hidden = true;
+      avatarInitial.hidden = false;
+    }
+  }
+
+  document.addEventListener("mohaktools:account-state", event => {
+    showAvatar(event.detail && event.detail.user);
+  });
+
+  /* sign-in.js may already have resolved the session before this ran */
+  if (window.MohakAccount && window.MohakAccount.user) {
+    showAvatar(window.MohakAccount.user);
+  }
 
   /* ------------------------------------------------------------------
      Logo fallback
@@ -898,7 +1012,8 @@
 
   function openSettingsFromHeader(event) {
     const trigger =
-      event.target.closest && event.target.closest("#mt-header-settings");
+      event.target.closest &&
+      event.target.closest("#mt-header-settings, #mt-header-avatar");
     if (
       !trigger ||
       event.defaultPrevented ||

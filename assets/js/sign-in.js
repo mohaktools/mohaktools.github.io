@@ -67,6 +67,14 @@
       button.disabled = true;
       status.hidden = false;
       status.textContent = "Connecting to Google…";
+      // Remember where the sign-in started, so we can come back to it.
+      try {
+        sessionStorage.setItem("mt-auth-return", JSON.stringify({
+          path: window.location.pathname + window.location.search + window.location.hash,
+          at: Date.now()
+        }));
+      } catch (_) {}
+
       // A top-level navigation lets the Worker set its OAuth state cookie
       // before Google redirects back to the Worker callback.
       window.location.assign(`${WORKER_URL}/auth/google`);
@@ -120,10 +128,34 @@
     });
   }
 
+  /* Back from Google: the Worker sends us to the homepage, so bounce to the
+     page the sign-in started on. The saved path expires after 10 minutes and
+     is only used for a same-origin path. */
+  function returnToSignInPage() {
+    let saved = null;
+    try {
+      const raw = sessionStorage.getItem("mt-auth-return");
+      if (raw) {
+        sessionStorage.removeItem("mt-auth-return");
+        saved = JSON.parse(raw);
+      }
+    } catch (_) { return; }
+
+    if (!user || !saved || typeof saved.path !== "string") return;
+    if (Date.now() - Number(saved.at || 0) > 10 * 60 * 1000) return;
+    if (!saved.path.startsWith("/") || saved.path.startsWith("//")) return;
+
+    const here = window.location.pathname + window.location.search + window.location.hash;
+    if (saved.path === here) return;
+
+    window.location.replace(saved.path);
+  }
+
   async function init() {
     addStyles();
     try { const result = await api("/auth/session"); user = result.user || null; }
     catch (_) { user = null; }
+    if (user) returnToSignInPage();
     render();
     document.dispatchEvent(new CustomEvent("mohaktools:account-state", { detail: { signedIn: Boolean(user), user } }));
   }
