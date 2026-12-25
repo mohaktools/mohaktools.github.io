@@ -3357,23 +3357,7 @@
       "popularity": 52,
       "new": true
     },
-    {
-      "id": "list-maker",
-      "name": "List Maker",
-      "description": "Create, rename and reorder custom lists, tick off items, and sync them when you sign in.",
-      "category": "time-tools",
-      "url": "/tools/list-maker/",
-      "keywords": [
-        "list maker",
-        "custom list",
-        "online checklist",
-        "grocery list",
-        "packing list"
-      ],
-      "icon": "☑",
-      "featured": true,
-      "popularity": 80
-    },
+   
     {
       "id": "newspaper-headline-reveal",
       "name": "Newspaper Headline Reveal",

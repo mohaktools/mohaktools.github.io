@@ -164,15 +164,22 @@
         align-items: center;
         gap: 8px;
         height: 40px;
+        margin: 0;
         padding: 0 13px;
         border: 1px solid var(--color-border);
         border-radius: 999px;
         background: var(--color-surface);
-        transition: border-color 180ms ease;
+        outline: none;
+        transition: border-color 180ms ease, box-shadow 180ms ease;
       }
       .mt-search-form:focus-within {
         border-color: var(--color-primary);
-        box-shadow: 0 0 0 3px var(--color-surface-secondary);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 20%, transparent);
+      }
+      @supports not (color: color-mix(in srgb, red, blue)) {
+        .mt-search-form:focus-within {
+          box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
       }
       .mt-search-icon {
         flex-shrink: 0;
@@ -185,13 +192,22 @@
         min-width: 0;
         height: 100%;
         border: 0;
+        border-radius: inherit;
         background: transparent;
         color: var(--color-text);
         font: inherit;
         font-size: 0.92rem;
         outline: none;
+        box-shadow: none;
         -webkit-appearance: none;
         appearance: none;
+      }
+      /* the pill carries the focus ring, never the input inside it */
+      .mt-search-input:focus,
+      .mt-search-input:focus-visible {
+        outline: none;
+        box-shadow: none;
+        border-color: transparent;
       }
       .mt-search-input::placeholder {
         color: var(--color-text-secondary);
