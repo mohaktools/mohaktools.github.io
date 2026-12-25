@@ -161,7 +161,7 @@ document.getElementById("calc").onclick=()=>{
     return`<div style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--color-border);border-radius:var(--radius-md,10px);background:var(--color-surface-secondary)">
 <span style="min-width:100px;font-size:12px;color:var(--color-text-secondary)">${name}</span>
 <span style="flex:1;font-size:16px;color:var(--color-text)">${transformed}</span>
-<button onclick="navigator.clipboard.writeText('${transformed.replace(/'/g,"\\'")}').then(()=>document.getElementById('mt-status').textContent='Copied!')" style="border:none;background:var(--color-primary);color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:12px">Copy</button></div>`;
+<button onclick="navigator.clipboard.writeText('${transformed.replace(/'/g,"\\'")}').then(()=>document.getElementById('mt-status').textContent='Copied!')" style="border:none;background:var(--color-primary);color:var(--color-primary-text);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:12px">Copy</button></div>`;
   }).join("");
   document.getElementById("mt-status").textContent="";
 };

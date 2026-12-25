@@ -164,7 +164,7 @@ document.getElementById("calc").onclick=async()=>{
   out.innerHTML=rows.map(([name,val])=>`<div style="border:1px solid var(--color-border);border-radius:10px;padding:10px 12px;background:var(--color-surface-secondary)">
 <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:4px">${name}</div>
 <div style="font-family:monospace;font-size:11px;word-break:break-all;color:var(--color-text)">${val}</div>
-<button onclick="navigator.clipboard.writeText('${val}').then(()=>document.getElementById('mt-status').textContent='Copied!')" style="border:none;background:var(--color-primary);color:#fff;border-radius:6px;padding:2px 8px;cursor:pointer;font-size:11px;margin-top:6px">Copy</button>
+<button onclick="navigator.clipboard.writeText('${val}').then(()=>document.getElementById('mt-status').textContent='Copied!')" style="border:none;background:var(--color-primary);color:var(--color-primary-text);border-radius:6px;padding:2px 8px;cursor:pointer;font-size:11px;margin-top:6px">Copy</button>
 </div>`).join("");
   document.getElementById("mt-status").textContent="";
 };

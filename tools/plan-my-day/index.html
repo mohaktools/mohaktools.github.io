@@ -74,7 +74,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   background:var(--color-surface,var(--mt-surface));color:var(--color-text,var(--mt-text));
   font-weight:600;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
 .btn:hover{background:var(--color-surface-secondary,var(--mt-surface-2))}
-.btn-primary{background:var(--color-primary,var(--mt-primary));border-color:transparent;color:#fff;font-weight:700}
+.btn-primary{background:var(--color-primary,var(--mt-primary));border-color:transparent;color:var(--color-primary-text);font-weight:700}
 .btn-primary:hover{filter:brightness(.96);background:var(--color-primary,var(--mt-primary))}
 .btn-danger{color:var(--color-danger,var(--mt-danger))}
 .btn-sm{height:34px;padding:0 11px;font-size:12.5px;border-radius:9px}
@@ -136,7 +136,7 @@ dialog::backdrop{background:rgba(10,12,16,.45)}
 .note{font-size:12px;color:var(--color-text-secondary,var(--mt-muted));margin:0}
 .acct{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;
   background:var(--color-surface-secondary,var(--mt-surface-2));font-size:12.5px}
-.avatar{width:30px;height:30px;border-radius:50%;background:var(--color-primary,var(--mt-primary));color:#fff;
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--color-primary,var(--mt-primary));color:var(--color-primary-text);
   display:grid;place-items:center;font-weight:800;font-size:13px;flex:0 0 auto}
 
 /* ---------- toast ---------- */
@@ -229,7 +229,7 @@ dialog::backdrop{background:rgba(10,12,16,.45)}
 .chip{min-width:36px;height:30px;padding:0 7px;border-radius:8px;border:1px solid var(--color-border,var(--mt-border));
   background:var(--color-surface,var(--mt-surface));color:var(--color-text-secondary,var(--mt-muted));
   font-size:12px;font-weight:700;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--color-primary,var(--mt-primary));border-color:transparent;color:#fff}
+.chip[aria-pressed="true"]{background:var(--color-primary,var(--mt-primary));border-color:transparent;color:var(--color-primary-text)}
 .daycard{padding:6px 0 0;overflow:hidden}
 .dayhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px 6px}
 .dayhead h2{margin:0;font-size:15px}

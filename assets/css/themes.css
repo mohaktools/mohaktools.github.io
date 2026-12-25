@@ -190,3 +190,5 @@ html[data-theme="dark"] {
   --color-card-shadow: rgb(0 0 0 / 48%);
   --color-overlay: rgb(0 0 0 / 72%);
 }
+/* dark-button-fix */
+html[data-theme="dark"] :is(.primary-link,.feedback-submit,#ar-calculate){color:var(--color-primary-text)!important}
