@@ -18,22 +18,99 @@
   <meta name="twitter:description" content="Turn any words into a glowing neon sign with a flicker-on reveal. Free neon text maker for titles, thumbnails and short videos.">
   <link rel="stylesheet" href="/assets/css/global.css">
   <link rel="stylesheet" href="/assets/css/themes.css">
-  <link rel="stylesheet" href="/assets/css/tool-page.css">
   <script src="/assets/js/theme.js" defer></script>
   <script src="/assets/js/tools-registry.js" defer></script>
   <script src="/assets/js/header.js" defer></script>
   <script src="/assets/js/footer.js" defer></script>
-  <link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261116" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116" />
-  <link rel="shortcut icon" href="/favicon.ico?v=20261116" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261116" />
   <meta name="apple-mobile-web-app-title" content="MohakTools" />
   <link rel="manifest" href="/site.webmanifest?v=20261116" />
+
+<link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261225" sizes="96x96">
+<link rel="shortcut icon" href="/favicon.ico?v=20261225">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261225">
+<link href="https://fonts.googleapis.com/css2?family=Caveat&family=Kalam&family=Dancing+Script&family=Homemade+Apple&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>.mc{width:min(1080px,calc(100% - 32px));margin:auto;padding:24px 0 56px;color:var(--color-text)}.mc h1{margin:8px 0;font-size:clamp(1.6rem,4vw,2.3rem)}.mc nav{font-size:14px}.mc a{color:inherit}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:20px;margin:20px 0;align-items:start}.panel{background:var(--color-surface);border:1px solid var(--color-border);border-radius:16px;padding:16px;min-width:0}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}label{display:grid;gap:5px;font-size:13px;font-weight:600}.full{grid-column:1/-1}.stage{order:-1}details.g{grid-column:1/-1;border-top:1px solid var(--color-border);padding-top:10px}details.g>summary{cursor:pointer;font-weight:700;min-height:32px}details.g>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;padding:8px 0}
+.mc input,.mc select,.mc textarea{width:100%;min-width:0;box-sizing:border-box;min-height:42px;padding:8px;font:inherit;color:var(--color-text);background:var(--color-input-bg);border:1px solid var(--color-input-border);border-radius:8px}.mc input[type=range]{padding:0;border:0}
+.mc button{min-height:44px;border-radius:8px;border:1px solid var(--color-border);font:600 14px inherit;cursor:pointer;background:var(--color-surface-secondary);color:var(--color-text)}.mc button.main{background:var(--color-primary);color:var(--color-primary-text)}
+.stage{position:sticky;top:80px;display:grid;gap:10px;justify-items:center}canvas{display:block;max-width:100%;max-height:68vh;border-radius:10px}.info p,.info details{line-height:1.7;margin:0 0 10px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.stage{position:static;order:-1}canvas{max-height:56vh}}
+.mc{max-width:1160px;padding-top:14px}.mc h1{font-size:clamp(1.4rem,3vw,1.9rem)}.grid{grid-template-columns:minmax(0,1fr) minmax(0,400px);margin-top:12px}
+.stage{top:76px;background:var(--color-surface-secondary);border:1px solid var(--color-border);border-radius:16px;padding:14px;box-sizing:border-box}
+canvas{max-height:max(280px,calc(100vh - 310px));box-shadow:0 8px 28px #0003}#bar{accent-color:var(--color-primary);min-height:24px!important}
+.acts{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;width:100%}.acts button.main{grid-column:auto}
+#controls details.g:first-of-type{border-top:0;padding-top:0}
+@media(min-width:761px){.grid>.panel{max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.stage{position:static;padding:10px}canvas{max-height:52vh}fieldset,details.g>div{gap:10px}}</style>
 </head>
 <body data-tool="neon-sign-text-reveal">
-  <div id="site-header"></div>
-  <main class="tool-wrap"><div id="tool-app"><p>Loading tool…</p></div></main>
-  <div id="site-footer"></div>
-  <script src="/assets/js/catalog-tools.js" defer></script>
+<div id="site-header"></div>
+<main class="mc">
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#match-cut">Match Cut</a> / Neon Sign Text Reveal</nav>
+<h1>Neon Sign Text Reveal</h1>
+<div class="grid">
+<section class="panel"><fieldset id="controls">
+<details class="g" open><summary>Content</summary><div><label class="full">Text<textarea id="t" rows="3" maxlength="240">OPEN LATE</textarea></label><label class="full">Bottom line (optional)<input id="s" maxlength="60"></label><label class="full">Background image (optional)<input id="img" type="file" accept="image/*"></label></div></details>
+
+<details class="g"><summary>Text and colours</summary><div><label>Text colour<input id="c" type="color" value="#ffffff"></label><label>Background<input id="b" type="color" value="#0b0714"></label><label>Accent<input id="a" type="color" value="#ff3df2"></label><label>Font<select id="f"><option value="system-ui,sans-serif">Clean</option><option value="Georgia,serif">Serif</option><option value="'Courier New',monospace">Typewriter</option><option value="Impact,sans-serif">Poster</option></select></label><label>Text size<input id="z" type="range" min="40" max="160" value="100"></label><label>Position<select id="pos"><option value=".3">Top</option><option value=".5" selected>Middle</option><option value=".68">Bottom</option></select></label></div></details>
+<details class="g"><summary>Motion and sound</summary><div><label>Animation seconds<select id="d"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></label><label>Hold at end<select id="hold"><option value="0">None</option><option value="1" selected>1 second</option><option value="2">2 seconds</option><option value="3">3 seconds</option></select></label><label class="full"><span><input id="snd" type="checkbox" checked style="width:auto;min-height:0"> Sound effects</span></label><label class="full">Volume<input id="vol" type="range" min="0" max="1" step="0.05" value="0.6"></label></div></details>
+<details class="g"><summary>Export</summary><div><label>Size<select id="r"><option value="9:16" selected>9:16</option><option value="16:9">16:9</option><option value="1:1">1:1</option><option value="4:5">4:5</option></select></label><label>Quality<select id="q"><option value="1" selected>Standard</option><option value="1.5">High</option></select></label><label>Frame rate<select id="fps"><option value="30" selected>30 fps</option><option value="60">60 fps</option></select></label><label><span><input id="grain" type="checkbox" style="width:auto;min-height:0"> Film grain</span></label></div></details>
+</fieldset><p id="msg" role="status"></p></section>
+<div class="stage"><canvas id="cv" width="720" height="1280" aria-label="Animation preview"></canvas><input id="bar" type="range" min="0" max="1" step="0.001" value="1" aria-label="Timeline"><div class="acts"><button type="button" id="play">Play preview</button><button type="button" id="png">Save PNG</button><button type="button" id="rec" class="main full">Record video</button></div></div>
+</div>
+<section class="panel info"><h2>About this tool</h2><p>Turn a short phrase into a neon-style animation with a configurable glow color and reveal speed. The canvas preview can be recorded locally for use in intros and posts.</p><h2>Common questions</h2><details><summary>Can I change the neon color?</summary><p>Yes. Pick any color from the color control.</p></details><details><summary>Does it require a graphics library?</summary><p>No. It uses the browser canvas and recording APIs.</p></details><details><summary>Why is the first frame dark?</summary><p>The animation begins with the sign off and gradually brings the glow up.</p></details></section>
+</main>
+<div id="site-footer"></div>
+<script>
+window.FX={k:"neon-sign-text-reveal",cue:["whoosh", 1, 0, 0],draw({x,clamp,ease,rnd,font,fit,text,typed,box,cover,wrap,paper},{p,t,W,H,o,f,imgs}){
+const on=p>.4||rnd(Math.floor(t*16))<p*2;x.globalAlpha=on?1:.15;x.shadowColor=o.accent;x.shadowBlur=on?45:0;x.strokeStyle=o.accent;x.lineWidth=8;x.textAlign='center';x.textBaseline='middle';f.L.forEach((l,i)=>x.strokeText(l,W/2,f.y+i*f.lh));text(f)
+}};
+(()=>{"use strict";
+const $=i=>document.getElementById(i),cv=$("cv"),x=cv.getContext("2d"),F=window.FX,K=F.k;
+let Q=1,cue=0,ac,out,dest;
+const SIZES={"9:16":[720,1280],"16:9":[1280,720],"1:1":[1080,1080],"4:5":[864,1080]};
+let W,H,o={},imgs=[],start=0,raf=0,rec=null;
+const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>1-Math.pow(1-clamp(v),3),rnd=i=>{const s=Math.sin(i*127.1)*43758.5;return s-Math.floor(s)};
+function font(s){x.font=`800 ${s}px ${o.font}`}
+function wrap(t,max){const out=[];for(const para of t.split("\n")){let l="";for(const w of para.split(/\s+/)){const n=l?l+" "+w:w;if(l&&x.measureText(n).width>max){out.push(l);l=w}else l=n}out.push(l)}return out}
+function fit(t,mw=W*.84,mh=H*.55){let s=Math.round(Math.min(W,H)*.15*o.size),L;for(;s>12;s-=2){font(s);L=wrap(t,mw);if(L.length*s*1.2<=mh&&L.every(l=>x.measureText(l).width<=mw))break}font(s);return{s,L,lh:s*1.2,y:H*o.pos-(L.length-1)*s*.6}}
+function text(f,c=o.color,dx=0,dy=0){x.fillStyle=c;x.textAlign="center";x.textBaseline="middle";f.L.forEach((l,i)=>x.fillText(l,W/2+dx,f.y+i*f.lh+dy))}
+function typed(f,n,c=o.color,cursor=true){x.textAlign="left";x.textBaseline="middle";x.fillStyle=c;let left=n,cx=0,cy=f.y;for(let i=0;i<f.L.length;i++){const l=f.L[i],part=l.slice(0,Math.max(0,left)),sx=W/2-x.measureText(l).width/2;x.fillText(part,sx,f.y+i*f.lh);if(left>=0){cx=sx+x.measureText(part).width;cy=f.y+i*f.lh}left-=l.length+1}if(cursor){x.fillStyle=o.accent;x.fillRect(cx+4,cy-f.s/2,Math.max(3,f.s*.08),f.s)}}
+function box(X,Y,w,h,c,r=0){x.fillStyle=c;x.beginPath();x.roundRect(X,Y,w,h,r);x.fill()}
+function cover(im,X,Y,w,h){const k=Math.max(w/im.width,h/im.height),sw=w/k,sh=h/k;x.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,X,Y,w,h)}
+function paper(k,c){box(0,0,W,H,c);const g=Math.round(W/22);x.lineWidth=2;
+if(k==="ruled"||k==="grid"){x.strokeStyle="#5b7fb544";for(let y=g*3;y<H;y+=g){x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}}
+if(k==="grid")for(let X=g;X<W;X+=g){x.beginPath();x.moveTo(X,0);x.lineTo(X,H);x.stroke()}
+if(k==="ruled"){box(g*2,0,3,H,"#d9534f99");for(let i=1;i<4;i++){x.fillStyle="#0003";x.beginPath();x.arc(g,H*i/4,g*.3,0,7);x.fill()}}
+if(k==="wood")for(let i=0;i<90;i++)box(0,rnd(i)*H,W,1+rnd(i+1)*5,i%2?"#3a1f0c33":"#fff1");
+if(k!=="plain"){for(let i=0;i<2600;i++)box(rnd(i)*W,rnd(i+.5)*H,2+rnd(i+2)*(k==="cork"?7:1),2,i%3?"#0000001c":"#ffffff55");const v=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.hypot(W,H)*.6);v.addColorStop(0,"#0000");v.addColorStop(1,"#4a2e1033");box(0,0,W,H,v)}}
+function sound(type){if(!$("snd").checked)return;if(!ac){ac=new AudioContext;out=ac.createGain();out.connect(ac.destination);dest=ac.createMediaStreamDestination();out.connect(dest)}ac.resume();out.gain.value=+$("vol").value;
+const t=ac.currentTime,g=ac.createGain(),len={click:.04,shutter:.14,thud:.28,whoosh:.5,pop:.12,ding:.6,scratch:.12}[type];g.gain.setValueAtTime(.8,t);g.gain.exponentialRampToValueAtTime(.001,t+len);g.connect(out);
+if(type==="thud"||type==="pop"||type==="ding"){const s=ac.createOscillator();s.frequency.setValueAtTime({thud:140,pop:600,ding:1320}[type],t);if(type!=="ding")s.frequency.exponentialRampToValueAtTime(40,t+len);s.connect(g);s.start(t);s.stop(t+len)}
+else{const n=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=n;f.type="bandpass";f.frequency.value={click:2500,shutter:4000,whoosh:600,scratch:1800}[type];s.connect(f);f.connect(g);s.start(t)}}
+const A={paper,x,clamp,ease,rnd,font,fit,text,typed,box,cover,wrap};
+function read(){o={text:$("t").value.trim()||" ",sub:$("s").value.trim(),color:$("c").value,bg:$("b").value,accent:$("a").value,dur:+$("d").value,font:$("f").value,month:$("m")?.value,size:$("z").value/100,pos:+$("pos").value,hold:+$("hold").value,fx:{}};document.querySelectorAll("[data-x]").forEach(e=>o.fx[e.dataset.x]=e.value);Q=+$("q").value;window.Q=Q;[W,H]=SIZES[$("r").value];if(cv.width!==W*Q||cv.height!==H*Q){cv.width=W*Q;cv.height=H*Q}}
+function draw(p){x.save();x.setTransform(Q,0,0,Q,0,0);x.fillStyle=o.bg;x.fillRect(0,0,W,H);if(imgs.length&&K!=="polaroid-photo-drop"){cover(imgs[0],0,0,W,H);x.fillStyle=o.bg+"88";x.fillRect(0,0,W,H)}
+const f=fit(o.text);x.save();F.draw(A,{p,t:p*o.dur,W,H,o,f,imgs});x.restore();
+if(o.sub){x.globalAlpha=ease(p*3);const g=fit(o.sub,W*.8,H*.1),s=Math.min(g.s,W*.045);font(s);x.fillStyle=o.color;x.textAlign="center";x.fillText(o.sub,W/2,H*.9,W*.84)}if($("grain").checked)for(let i=0;i<1800;i++)box(rnd(i+p*99)*W,rnd(i*3+p*77)*H,2,2,i%2?"#ffffff22":"#00000022");x.restore()}
+function stop(){cancelAnimationFrame(raf)}
+function play(done){stop();read();start=performance.now();cue=0;const[type,n,a,b]=F.cue,N=n||Math.min(60,o.text.replace(/\s/g,"").length),step=n=>{const e=(n-start)/1000,p=clamp(e/o.dur);draw(p);$("bar").value=p;const c=p<a?0:Math.min(N,1+Math.floor((p-a)/((b-a)||1)*(N-1)));if(c>cue){cue=c;sound(type)}if(e<o.dur+(done?o.hold:0))raf=requestAnimationFrame(step);else done&&done()};raf=requestAnimationFrame(step)}
+function still(){if(rec)return;stop();read();draw(1);$("bar").value=1}
+function save(blob,ext){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=K+"."+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const say=m=>$("msg").textContent=m;
+$("play").onclick=()=>{if(!rec)play()};
+$("png").onclick=()=>{if(rec)return;still();cv.toBlob(b=>save(b,"png"))};
+$("rec").onclick=()=>{if(rec)return;if(!window.MediaRecorder||!cv.captureStream)return say("This browser can’t record video. Try Chrome, Edge or Safari, or save a PNG.");
+const type=["video/mp4;codecs=avc1.42E01F","video/mp4","video/webm;codecs=vp9","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));
+const parts=[];read();const stream=cv.captureStream(+$("fps").value);if($("snd").checked){sound("click");dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:8e6*Q});rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
+rec.onstop=()=>{const ext=type.includes("mp4")?"mp4":"webm";save(new Blob(parts,{type}),ext);rec=null;$("controls").disabled=false;say(`Video saved as ${ext.toUpperCase()}.`)};
+$("controls").disabled=true;say("Recording. Keep this tab open.");read();draw(0);rec.start();play(()=>rec.stop())};
+$("bar").oninput=e=>{if(rec)return;stop();read();draw(+e.target.value)};
+$("controls").addEventListener("input",e=>{if(e.target.type!=="file")still()});
+$("img").onchange=async e=>{try{imgs=await Promise.all([...e.target.files].slice(0,8).map(f=>createImageBitmap(f)));say("")}catch{say("That file isn’t a readable image.");imgs=[]}still()};
+still();["Caveat","Kalam","Dancing Script","Homemade Apple","Oswald"].forEach(f=>document.fonts.load(`40px "${f}"`).then(still,()=>{}));
+})();
+</script>
 </body>
 </html>

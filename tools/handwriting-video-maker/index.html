@@ -11,14 +11,13 @@
 <link rel="canonical" href="https://mohaktools.com/tools/handwriting-video-maker/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MohakTools">
-<meta property="og:title" content="Watch Your Words Write Themselves | MohakTools">
+<meta property="og:title" content="Watch Your Words Write Themselves">
 <meta property="og:description" content="A pen writes your words on screen, letter by letter. Download a handwriting video in seconds.">
 <meta property="og:url" content="https://mohaktools.com/tools/handwriting-video-maker/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Watch Your Words Write Themselves | MohakTools">
+<meta name="twitter:title" content="Watch Your Words Write Themselves">
 <meta name="twitter:description" content="A pen writes your words on screen, letter by letter. Download a handwriting video in seconds.">
 <meta name="theme-color" content="#1d4ed8">
-<link rel="icon" type="image/svg+xml" href="/tools/handwriting-video-maker/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
@@ -26,252 +25,96 @@
 <script src="/assets/js/tools-registry.js" defer></script>
 <link rel="stylesheet" href="/assets/css/global.css">
 <link rel="stylesheet" href="/assets/css/themes.css">
-<link rel="stylesheet" href="/assets/css/tool-page.css">
-<style>
-.mt-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-.mt-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mt-panel{background:var(--color-surface,#fff);border:1px solid var(--color-border,#e2e8f0);border-radius:var(--radius-lg,16px);padding:20px;margin-bottom:16px}
-.mt-panel h2{font-size:18px;font-weight:700;margin:0 0 14px;color:var(--color-text,#0f172a)}
-.mt-field{margin-bottom:12px}
-.mt-field label{display:block;font-size:13px;font-weight:600;color:var(--color-text-secondary,#64748b);margin-bottom:6px}
-.mt-field input,.mt-field select,.mt-field textarea{width:100%;padding:10px 12px;border:1px solid var(--color-border,#e2e8f0);border-radius:var(--radius-md,10px);background:var(--color-surface,#fff);color:var(--color-text,#0f172a);font:inherit;font-size:14px;box-sizing:border-box}
-.mt-field textarea{min-height:110px;resize:vertical}
-.mt-field input[type=color]{height:42px;padding:4px}
-.mt-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.mt-btn{padding:11px 18px;border-radius:var(--radius-md,10px);border:1px solid var(--color-border,#e2e8f0);background:var(--color-surface-secondary,#f1f5f9);color:var(--color-text,#0f172a);font:600 14px system-ui,sans-serif;cursor:pointer}
-.mt-btn-primary{background:var(--color-primary,#2563eb);color:var(--color-primary-text,#fff);border-color:transparent}
-.mt-btn:disabled{opacity:.5;cursor:not-allowed}
-.mt-bar{height:6px;border-radius:6px;background:var(--color-surface-secondary,#e2e8f0);overflow:hidden;margin-top:12px}
-.mt-bar span{display:block;height:100%;width:0;background:var(--color-primary,#2563eb)}
-.mt-status{min-height:20px;font-size:13px;color:var(--color-text-secondary,#64748b);margin-top:10px}
-.mt-canvas{display:block;margin:0 auto;max-width:100%;max-height:70vh;width:auto;height:auto;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
-.mt-prose p{font-size:15px;line-height:1.75;color:var(--color-text-secondary,#475569);margin:0 0 12px}
-.mt-faq{padding:14px 0;border-top:1px solid var(--color-border,#e2e8f0)}
-.mt-faq h3{font-size:15px;margin:0 0 6px;color:var(--color-text,#0f172a)}
-.mt-faq p{margin:0;font-size:14px;line-height:1.7;color:var(--color-text-secondary,#64748b)}
-.mt-crumbs{font-size:13px;color:var(--color-text-secondary,#64748b);margin-bottom:16px}
-.mt-crumbs a{color:var(--color-primary,#2563eb);text-decoration:none}
-.mt-chip{display:inline-block;padding:8px 14px;margin:0 8px 8px 0;border-radius:999px;border:1px solid var(--color-border,#e2e8f0);color:var(--color-primary,#2563eb);text-decoration:none;font-size:14px}
-@media(max-width:760px){.mt-grid,.mt-row{grid-template-columns:1fr}.mt-panel{padding:16px}}
-</style>
-</head>
-<body>
-<div id="site-header"></div>
 
-<main style="max-width:1120px;margin:0 auto;padding:24px 18px 56px">
-  <nav class="mt-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/?category=match-cut">Match Cut</a> / <span>Handwriting Video Maker</span></nav>
-
-  <header style="margin-bottom:22px">
-    <h1 style="font-size:clamp(24px,4vw,34px);font-weight:800;margin:0 0 8px;color:var(--color-text,#0f172a)">Watch Your Words Write Themselves</h1>
-    <p style="margin:0;color:var(--color-text-secondary,#64748b);font-size:15px;line-height:1.6;max-width:680px">Type a line, pick the length and frame rate, and download a handwriting video with a pen that writes every letter, ready for Reels, Shorts and TikTok.</p>
-  </header>
-
-  <div class="mt-grid">
-    <section class="mt-panel" aria-labelledby="ctl">
-      <h2 id="ctl">Make your video</h2>
-      <div class="mt-field">
-        <label for="hw-text">Your text (up to 160 characters, press Enter for a new line)</label>
-        <textarea id="hw-text" maxlength="160">Never give up on your dreams</textarea>
-      </div>
-      <div class="mt-row">
-        <div class="mt-field"><label for="hw-ratio">Frame</label>
-          <select id="hw-ratio"><option value="9:16">9:16 · Reels, Shorts, TikTok</option><option value="1:1">1:1 · Square post</option><option value="16:9">16:9 · YouTube</option></select></div>
-        <div class="mt-field"><label for="hw-fps">Frame rate</label>
-          <select id="hw-fps"><option value="24">24 fps · film</option><option value="30" selected>30 fps · social</option><option value="60">60 fps · smooth</option></select></div>
-        <div class="mt-field"><label for="hw-dur">Length (seconds)</label>
-          <input id="hw-dur" type="number" min="3" max="20" step="0.5" value="6"></div>
-        <div class="mt-field"><label for="hw-paper">Paper</label>
-          <select id="hw-paper"><option value="notebook">Ruled notebook</option><option value="white">Plain white</option><option value="chalk">Chalkboard</option></select></div>
-      </div>
-      <div class="mt-field"><label for="hw-ink">Ink colour</label><input id="hw-ink" type="color" value="#1d4ed8"></div>
-      <div class="mt-btns">
-        <button class="mt-btn" id="hw-play" type="button">Preview</button>
-        <button class="mt-btn mt-btn-primary" id="hw-rec" type="button">Record video</button>
-        <button class="mt-btn" id="hw-dl" type="button" disabled>Download</button>
-      </div>
-      <div class="mt-bar"><span id="hw-bar"></span></div>
-      <p class="mt-status" id="hw-status" role="status" aria-live="polite">Preview first, then record when it looks right.</p>
-    </section>
-
-    <section class="mt-panel" aria-labelledby="pv">
-      <h2 id="pv">Preview</h2>
-      <canvas id="hw-canvas" class="mt-canvas" width="720" height="1280" aria-label="Handwriting video preview"></canvas>
-    </section>
-  </div>
-
-  <section class="mt-panel">
-    <h2>About the Handwriting Video Maker</h2>
-    <div class="mt-prose">
-      <p>This tool turns any short line into a handwriting animation. A pen moves along the text and writes each letter in order, then the finished line holds for a moment so viewers can read it. It is built for quotes, captions, hooks and motivational lines.</p>
-      <p>The video is drawn and recorded in your browser. Nothing is uploaded, there is no watermark and no account. Choose the 9:16 frame for vertical platforms, 1:1 for square posts or 16:9 for YouTube.</p>
-    </div>
-  </section>
-
-  <section class="mt-panel">
-    <h2>Common questions</h2>
-    <div class="mt-faq"><h3>Is the Handwriting Video Maker free?</h3><p>Yes. Type your text, preview it and download the video at no cost. Nothing is uploaded.</p></div>
-    <div class="mt-faq"><h3>Which video format do I get?</h3><p>MP4 when your browser can record it, which includes Safari and recent Chrome. Otherwise you get WebM.</p></div>
-    <div class="mt-faq"><h3>Why does a 6 second video take 6 seconds to record?</h3><p>The video is recorded in real time from the page. Keep the tab open and visible until the download appears.</p></div>
-    <div class="mt-faq"><h3>Can I use it for Reels, Shorts and TikTok?</h3><p>Yes. Choose the 9:16 frame, which fits vertical short-form platforms.</p></div>
-  </section>
-
-  <section style="margin-top:24px">
-    <h2 style="font-size:14px;font-weight:700;color:var(--color-text-secondary,#64748b);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">Related tools in Match Cut</h2>
-    <a class="mt-chip" href="/tools/sticky-note-board/">Sticky Note Board</a>
-    <a class="mt-chip" href="/tools/magnifier-search-reveal/">Magnifier Search Reveal</a>
-    <a class="mt-chip" href="/tools/text-to-handwriting/">Text to Handwriting</a>
-  </section>
-</main>
-
-<div id="site-footer"></div>
-
+<link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261225" sizes="96x96">
+<link rel="shortcut icon" href="/favicon.ico?v=20261225">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261225">
+<link href="https://fonts.googleapis.com/css2?family=Caveat&family=Kalam&family=Dancing+Script&family=Homemade+Apple&family=Oswald:wght@700&display=swap" rel="stylesheet">
 <script src="/assets/js/theme.js" defer></script>
 <script src="/assets/js/header.js" defer></script>
 <script src="/assets/js/footer.js" defer></script>
+<style>.mc{width:min(1080px,calc(100% - 32px));margin:auto;padding:24px 0 56px;color:var(--color-text)}.mc h1{margin:8px 0;font-size:clamp(1.6rem,4vw,2.3rem)}.mc nav{font-size:14px}.mc a{color:inherit}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:20px;margin:20px 0;align-items:start}.panel{background:var(--color-surface);border:1px solid var(--color-border);border-radius:16px;padding:16px;min-width:0}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}label{display:grid;gap:5px;font-size:13px;font-weight:600}.full{grid-column:1/-1}.stage{order:-1}details.g{grid-column:1/-1;border-top:1px solid var(--color-border);padding-top:10px}details.g>summary{cursor:pointer;font-weight:700;min-height:32px}details.g>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;padding:8px 0}
+.mc input,.mc select,.mc textarea{width:100%;min-width:0;box-sizing:border-box;min-height:42px;padding:8px;font:inherit;color:var(--color-text);background:var(--color-input-bg);border:1px solid var(--color-input-border);border-radius:8px}.mc input[type=range]{padding:0;border:0}
+.mc button{min-height:44px;border-radius:8px;border:1px solid var(--color-border);font:600 14px inherit;cursor:pointer;background:var(--color-surface-secondary);color:var(--color-text)}.mc button.main{background:var(--color-primary);color:var(--color-primary-text)}
+.stage{position:sticky;top:80px;display:grid;gap:10px;justify-items:center}canvas{display:block;max-width:100%;max-height:68vh;border-radius:10px}.info p,.info details{line-height:1.7;margin:0 0 10px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.stage{position:static;order:-1}canvas{max-height:56vh}}
+.mc{max-width:1160px;padding-top:14px}.mc h1{font-size:clamp(1.4rem,3vw,1.9rem)}.grid{grid-template-columns:minmax(0,1fr) minmax(0,400px);margin-top:12px}
+.stage{top:76px;background:var(--color-surface-secondary);border:1px solid var(--color-border);border-radius:16px;padding:14px;box-sizing:border-box}
+canvas{max-height:max(280px,calc(100vh - 310px));box-shadow:0 8px 28px #0003}#bar{accent-color:var(--color-primary);min-height:24px!important}
+.acts{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;width:100%}.acts button.main{grid-column:auto}
+#controls details.g:first-of-type{border-top:0;padding-top:0}
+@media(min-width:761px){.grid>.panel{max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.stage{position:static;padding:10px}canvas{max-height:52vh}fieldset,details.g>div{gap:10px}}</style>
+</head>
+<body data-tool="handwriting-video-maker">
+<div id="site-header"></div>
+<main class="mc">
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#match-cut">Match Cut</a> / Handwriting Video Maker</nav>
+<h1>Handwriting Video Maker</h1>
+<div class="grid">
+<section class="panel"><fieldset id="controls">
+<details class="g" open><summary>Content</summary><div><label class="full">Text<textarea id="t" rows="3" maxlength="240">Dear future me,
+keep going.</textarea></label><label class="full">Bottom line (optional)<input id="s" maxlength="60"></label><label class="full">Background image (optional)<input id="img" type="file" accept="image/*"></label></div></details>
+<details class="g" open><summary>Style</summary><div><label>Paper<select data-x="paper"><option value="ruled" selected>ruled</option><option value="grid">grid</option><option value="aged">aged</option><option value="plain">plain</option></select></label><label>Handwriting<select data-x="hand"><option value="Caveat" selected>Caveat</option><option value="Kalam">Kalam</option><option value="Dancing Script">Dancing Script</option><option value="Homemade Apple">Homemade Apple</option></select></label><label>Pen<select data-x="pen"><option value="Show" selected>Show</option><option value="Hide">Hide</option></select></label></div></details>
+<details class="g"><summary>Text and colours</summary><div><label>Text colour<input id="c" type="color" value="#1d2a5b"></label><label>Background<input id="b" type="color" value="#fbf7ec"></label><label>Accent<input id="a" type="color" value="#d9534f"></label><label>Font<select id="f"><option value="system-ui,sans-serif">Clean</option><option value="Georgia,serif">Serif</option><option value="'Courier New',monospace">Typewriter</option><option value="Impact,sans-serif">Poster</option></select></label><label>Text size<input id="z" type="range" min="40" max="160" value="70"></label><label>Position<select id="pos"><option value=".3">Top</option><option value=".5" selected>Middle</option><option value=".68">Bottom</option></select></label></div></details>
+<details class="g"><summary>Motion and sound</summary><div><label>Animation seconds<select id="d"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6" selected>6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></label><label>Hold at end<select id="hold"><option value="0">None</option><option value="1" selected>1 second</option><option value="2">2 seconds</option><option value="3">3 seconds</option></select></label><label class="full"><span><input id="snd" type="checkbox" checked style="width:auto;min-height:0"> Sound effects</span></label><label class="full">Volume<input id="vol" type="range" min="0" max="1" step="0.05" value="0.6"></label></div></details>
+<details class="g"><summary>Export</summary><div><label>Size<select id="r"><option value="9:16" selected>9:16</option><option value="16:9">16:9</option><option value="1:1">1:1</option><option value="4:5">4:5</option></select></label><label>Quality<select id="q"><option value="1" selected>Standard</option><option value="1.5">High</option></select></label><label>Frame rate<select id="fps"><option value="30" selected>30 fps</option><option value="60">60 fps</option></select></label><label><span><input id="grain" type="checkbox" style="width:auto;min-height:0"> Film grain</span></label></div></details>
+</fieldset><p id="msg" role="status"></p></section>
+<div class="stage"><canvas id="cv" width="720" height="1280" aria-label="Animation preview"></canvas><input id="bar" type="range" min="0" max="1" step="0.001" value="1" aria-label="Timeline"><div class="acts"><button type="button" id="play">Play preview</button><button type="button" id="png">Save PNG</button><button type="button" id="rec" class="main full">Record video</button></div></div>
+</div>
+<section class="panel info"><h2>About this tool</h2><p>This tool turns any short line into a handwriting animation. A pen moves along the text and writes each letter in order, then the finished line holds for a moment so viewers can read it. It is built for quotes, captions, hooks and motivational lines. The video is drawn and recorded in your browser. Nothing is uploaded, there is no watermark and no account. Choose the 9:16 frame for vertical platforms, 1:1 for square posts or 16:9 for YouTube.</p><h2>Common questions</h2><details><summary>Is the Handwriting Video Maker free?</summary><p>Yes. Type your text, preview it and download the video at no cost. Nothing is uploaded.</p></details><details><summary>Which video format do I get?</summary><p>MP4 when your browser can record it, which includes Safari and recent Chrome. Otherwise you get WebM.</p></details><details><summary>Why does a 6 second video take 6 seconds to record?</summary><p>The video is recorded in real time from the page. Keep the tab open and visible until the download appears.</p></details><details><summary>Can I use it for Reels, Shorts and TikTok?</summary><p>Yes. Choose the 9:16 frame, which fits vertical short-form platforms.</p></details></section>
+</main>
+<div id="site-footer"></div>
 <script>
-(() => {
-  const $ = s => document.querySelector(s);
-  const cv = $('#hw-canvas'), ctx = cv.getContext('2d');
-  const ui = { text: $('#hw-text'), ratio: $('#hw-ratio'), fps: $('#hw-fps'), dur: $('#hw-dur'), paper: $('#hw-paper'), ink: $('#hw-ink'), play: $('#hw-play'), rec: $('#hw-rec'), dl: $('#hw-dl'), bar: $('#hw-bar'), status: $('#hw-status') };
-  const SIZES = { '9:16': [720, 1280], '1:1': [720, 720], '16:9': [1280, 720] };
-  const PAPERS = { notebook: '#fbf8ef', white: '#ffffff', chalk: '#1f2a37' };
-  const FONT = '"Caveat","Segoe Print","Comic Sans MS",cursive';
-  const HOLD = 1, TYPES = ['video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
-  const canRecord = !!(window.MediaRecorder && cv.captureStream);
-  let L = null, busy = false, raf = 0, dlUrl = '';
-
-  const setStatus = m => { ui.status.textContent = m; };
-  const setFont = fs => { ctx.font = `600 ${fs}px ${FONT}`; };
-  const dur = () => Math.min(20, Math.max(3, +ui.dur.value || 6));
-
-  function wrap(text, maxW) {
-    const out = [];
-    for (const para of text.split('\n')) {
-      let line = '';
-      for (const w of para.split(/\s+/).filter(Boolean)) {
-        const test = line ? line + ' ' + w : w;
-        if (line && ctx.measureText(test).width > maxW) { out.push(line); line = w; }
-        else line = test;
-      }
-      out.push(line);
-    }
-    return out;
-  }
-
-  function layout() {
-    const W = cv.width, H = cv.height, text = ui.text.value.trim() || 'Your words here';
-    let fs = Math.floor(H * 0.16), lines;
-    for (;;) {
-      setFont(fs);
-      lines = wrap(text, W * 0.84);
-      if (lines.length * fs * 1.25 <= H * 0.8 || fs <= 24) break;
-      fs -= 2;
-    }
-    return { fs, lines, lh: fs * 1.25 };
-  }
-
-  function drawPaper() {
-    const W = cv.width, H = cv.height, p = ui.paper.value;
-    ctx.fillStyle = PAPERS[p]; ctx.fillRect(0, 0, W, H);
-    if (p === 'notebook') {
-      ctx.strokeStyle = '#b6d4ea'; ctx.lineWidth = 2;
-      for (let y = H * 0.1; y < H; y += L.lh) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-      ctx.strokeStyle = '#f2a7a7'; ctx.beginPath(); ctx.moveTo(W * 0.12, 0); ctx.lineTo(W * 0.12, H); ctx.stroke();
-    }
-  }
-
-  function drawPen(x, y) {
-    ctx.save(); ctx.translate(x + 2, y); ctx.rotate(-0.8);
-    ctx.fillStyle = '#334155'; ctx.fillRect(10, -7, 70, 14);
-    ctx.fillStyle = ui.ink.value; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(10, -7); ctx.lineTo(10, 7); ctx.closePath(); ctx.fill();
-    ctx.restore();
-  }
-
-  // t = seconds into the video
-  function frame(t) {
-    const W = cv.width, H = cv.height;
-    const p = Math.min(1, t / Math.max(0.5, dur() - HOLD));
-    drawPaper();
-    const total = L.lines.reduce((a, l) => a + [...l].length, 0);
-    const count = Math.round(p * total), top = (H - L.lines.length * L.lh) / 2;
-    setFont(L.fs); ctx.fillStyle = ui.ink.value; ctx.textBaseline = 'alphabetic';
-    let used = 0, pen = null;
-    L.lines.forEach((line, i) => {
-      const chars = [...line], y = top + i * L.lh + L.fs * 0.9;
-      const x = (W - ctx.measureText(line).width) / 2;
-      const n = Math.max(0, Math.min(chars.length, count - used));
-      if (n > 0) {
-        const part = chars.slice(0, n).join('');
-        ctx.fillText(part, x, y);
-        pen = { x: x + ctx.measureText(part).width, y };
-      }
-      used += chars.length;
-    });
-    if (pen && p < 1) drawPen(pen.x, pen.y);
-  }
-
-  function setButtons() {
-    ui.play.disabled = busy;
-    ui.rec.disabled = busy || !canRecord;
-    ui.dl.disabled = busy || !dlUrl;
-  }
-
-  function run(done) {
-    const fps = +ui.fps.value, D = dur(), end = Math.round(D * fps), t0 = performance.now();
-    let last = -1;
-    busy = true; setButtons();
-    const step = () => {
-      const t = (performance.now() - t0) / 1000, idx = Math.min(end, Math.floor(t * fps));
-      if (idx !== last) { last = idx; frame(Math.min(D, idx / fps)); }
-      ui.bar.style.width = Math.min(100, t / D * 100) + '%';
-      if (idx < end) raf = requestAnimationFrame(step);
-      else { busy = false; ui.bar.style.width = '100%'; setButtons(); if (done) done(); }
-    };
-    raf = requestAnimationFrame(step);
-  }
-
-  function record() {
-    const type = canRecord && TYPES.find(t => MediaRecorder.isTypeSupported(t));
-    if (!type) { setStatus('This browser cannot record video. Try Chrome, Edge, Safari or Firefox.'); return; }
-    const chunks = [];
-    const rec = new MediaRecorder(cv.captureStream(+ui.fps.value), { mimeType: type, videoBitsPerSecond: 8000000 });
-    rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-    rec.onstop = () => {
-      if (dlUrl) URL.revokeObjectURL(dlUrl);
-      const ext = type.startsWith('video/mp4') ? 'mp4' : 'webm';
-      dlUrl = URL.createObjectURL(new Blob(chunks, { type: type.split(';')[0] }));
-      ui.dl.dataset.name = 'handwriting-video.' + ext;
-      setStatus('Done. Download your video.');
-      setButtons();
-    };
-    rec.start();
-    setStatus('Recording in real time. Keep this tab open…');
-    run(() => setTimeout(() => rec.stop(), 250));
-  }
-
-  function refresh() {
-    const [w, h] = SIZES[ui.ratio.value];
-    cv.width = w; cv.height = h;
-    L = layout();
-    if (!busy) frame(Infinity);
-  }
-
-  ui.play.onclick = () => { setStatus('Previewing…'); run(() => setStatus('Preview finished. Record when you are happy with it.')); };
-  ui.rec.onclick = record;
-  ui.dl.onclick = () => {
-    const a = document.createElement('a');
-    a.href = dlUrl; a.download = ui.dl.dataset.name;
-    document.body.appendChild(a); a.click(); a.remove();
-  };
-  [ui.text, ui.ratio, ui.paper, ui.ink].forEach(el => {
-    el.addEventListener('input', refresh);
-    el.addEventListener('change', refresh);
-  });
-
-  if (!canRecord) setStatus('Recording is not supported in this browser. Preview still works.');
-  refresh();
-  if (document.fonts) document.fonts.load('600 40px "Caveat"').catch(() => {}).then(refresh);
-  setButtons();
+window.FX={k:"handwriting-video-maker",cue:["scratch", 0, 0, 0.9],draw({x,clamp,ease,rnd,font,fit,text,typed,box,cover,wrap,paper},{p,t,W,H,o,f,imgs}){
+paper(o.fx.paper,o.bg);const s=f.s*(o.fx.hand==='Caveat'?.95:.75);x.font=`${s}px '${o.fx.hand}',cursive`;x.textBaseline='middle';const L=wrap(o.text,W*.74),lh=s*1.4,n=p*1.1*L.length;L.forEach((l,i)=>{const k=clamp(n-i),w=Math.min(x.measureText(l).width,W*.76),X=W*.14,y=H*o.pos+(i-(L.length-1)/2)*lh;x.save();x.beginPath();x.rect(X-10,y-s,w*k+10,s*2);x.clip();x.fillStyle=o.color;x.fillText(l,X,y,W*.76);x.restore();if(o.fx.pen==='Show'&&k>0&&k<1){x.save();x.translate(X+w*k,y+s*.2);x.rotate(.7);box(-7,-150,14,130,o.accent,6);x.beginPath();x.moveTo(-7,-20);x.lineTo(0,0);x.lineTo(7,-20);x.fillStyle='#222';x.fill();x.restore()}})
+}};
+(()=>{"use strict";
+const $=i=>document.getElementById(i),cv=$("cv"),x=cv.getContext("2d"),F=window.FX,K=F.k;
+let Q=1,cue=0,ac,out,dest;
+const SIZES={"9:16":[720,1280],"16:9":[1280,720],"1:1":[1080,1080],"4:5":[864,1080]};
+let W,H,o={},imgs=[],start=0,raf=0,rec=null;
+const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>1-Math.pow(1-clamp(v),3),rnd=i=>{const s=Math.sin(i*127.1)*43758.5;return s-Math.floor(s)};
+function font(s){x.font=`800 ${s}px ${o.font}`}
+function wrap(t,max){const out=[];for(const para of t.split("\n")){let l="";for(const w of para.split(/\s+/)){const n=l?l+" "+w:w;if(l&&x.measureText(n).width>max){out.push(l);l=w}else l=n}out.push(l)}return out}
+function fit(t,mw=W*.84,mh=H*.55){let s=Math.round(Math.min(W,H)*.15*o.size),L;for(;s>12;s-=2){font(s);L=wrap(t,mw);if(L.length*s*1.2<=mh&&L.every(l=>x.measureText(l).width<=mw))break}font(s);return{s,L,lh:s*1.2,y:H*o.pos-(L.length-1)*s*.6}}
+function text(f,c=o.color,dx=0,dy=0){x.fillStyle=c;x.textAlign="center";x.textBaseline="middle";f.L.forEach((l,i)=>x.fillText(l,W/2+dx,f.y+i*f.lh+dy))}
+function typed(f,n,c=o.color,cursor=true){x.textAlign="left";x.textBaseline="middle";x.fillStyle=c;let left=n,cx=0,cy=f.y;for(let i=0;i<f.L.length;i++){const l=f.L[i],part=l.slice(0,Math.max(0,left)),sx=W/2-x.measureText(l).width/2;x.fillText(part,sx,f.y+i*f.lh);if(left>=0){cx=sx+x.measureText(part).width;cy=f.y+i*f.lh}left-=l.length+1}if(cursor){x.fillStyle=o.accent;x.fillRect(cx+4,cy-f.s/2,Math.max(3,f.s*.08),f.s)}}
+function box(X,Y,w,h,c,r=0){x.fillStyle=c;x.beginPath();x.roundRect(X,Y,w,h,r);x.fill()}
+function cover(im,X,Y,w,h){const k=Math.max(w/im.width,h/im.height),sw=w/k,sh=h/k;x.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,X,Y,w,h)}
+function paper(k,c){box(0,0,W,H,c);const g=Math.round(W/22);x.lineWidth=2;
+if(k==="ruled"||k==="grid"){x.strokeStyle="#5b7fb544";for(let y=g*3;y<H;y+=g){x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}}
+if(k==="grid")for(let X=g;X<W;X+=g){x.beginPath();x.moveTo(X,0);x.lineTo(X,H);x.stroke()}
+if(k==="ruled"){box(g*2,0,3,H,"#d9534f99");for(let i=1;i<4;i++){x.fillStyle="#0003";x.beginPath();x.arc(g,H*i/4,g*.3,0,7);x.fill()}}
+if(k==="wood")for(let i=0;i<90;i++)box(0,rnd(i)*H,W,1+rnd(i+1)*5,i%2?"#3a1f0c33":"#fff1");
+if(k!=="plain"){for(let i=0;i<2600;i++)box(rnd(i)*W,rnd(i+.5)*H,2+rnd(i+2)*(k==="cork"?7:1),2,i%3?"#0000001c":"#ffffff55");const v=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.hypot(W,H)*.6);v.addColorStop(0,"#0000");v.addColorStop(1,"#4a2e1033");box(0,0,W,H,v)}}
+function sound(type){if(!$("snd").checked)return;if(!ac){ac=new AudioContext;out=ac.createGain();out.connect(ac.destination);dest=ac.createMediaStreamDestination();out.connect(dest)}ac.resume();out.gain.value=+$("vol").value;
+const t=ac.currentTime,g=ac.createGain(),len={click:.04,shutter:.14,thud:.28,whoosh:.5,pop:.12,ding:.6,scratch:.12}[type];g.gain.setValueAtTime(.8,t);g.gain.exponentialRampToValueAtTime(.001,t+len);g.connect(out);
+if(type==="thud"||type==="pop"||type==="ding"){const s=ac.createOscillator();s.frequency.setValueAtTime({thud:140,pop:600,ding:1320}[type],t);if(type!=="ding")s.frequency.exponentialRampToValueAtTime(40,t+len);s.connect(g);s.start(t);s.stop(t+len)}
+else{const n=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=n;f.type="bandpass";f.frequency.value={click:2500,shutter:4000,whoosh:600,scratch:1800}[type];s.connect(f);f.connect(g);s.start(t)}}
+const A={paper,x,clamp,ease,rnd,font,fit,text,typed,box,cover,wrap};
+function read(){o={text:$("t").value.trim()||" ",sub:$("s").value.trim(),color:$("c").value,bg:$("b").value,accent:$("a").value,dur:+$("d").value,font:$("f").value,month:$("m")?.value,size:$("z").value/100,pos:+$("pos").value,hold:+$("hold").value,fx:{}};document.querySelectorAll("[data-x]").forEach(e=>o.fx[e.dataset.x]=e.value);Q=+$("q").value;window.Q=Q;[W,H]=SIZES[$("r").value];if(cv.width!==W*Q||cv.height!==H*Q){cv.width=W*Q;cv.height=H*Q}}
+function draw(p){x.save();x.setTransform(Q,0,0,Q,0,0);x.fillStyle=o.bg;x.fillRect(0,0,W,H);if(imgs.length&&K!=="polaroid-photo-drop"){cover(imgs[0],0,0,W,H);x.fillStyle=o.bg+"88";x.fillRect(0,0,W,H)}
+const f=fit(o.text);x.save();F.draw(A,{p,t:p*o.dur,W,H,o,f,imgs});x.restore();
+if(o.sub){x.globalAlpha=ease(p*3);const g=fit(o.sub,W*.8,H*.1),s=Math.min(g.s,W*.045);font(s);x.fillStyle=o.color;x.textAlign="center";x.fillText(o.sub,W/2,H*.9,W*.84)}if($("grain").checked)for(let i=0;i<1800;i++)box(rnd(i+p*99)*W,rnd(i*3+p*77)*H,2,2,i%2?"#ffffff22":"#00000022");x.restore()}
+function stop(){cancelAnimationFrame(raf)}
+function play(done){stop();read();start=performance.now();cue=0;const[type,n,a,b]=F.cue,N=n||Math.min(60,o.text.replace(/\s/g,"").length),step=n=>{const e=(n-start)/1000,p=clamp(e/o.dur);draw(p);$("bar").value=p;const c=p<a?0:Math.min(N,1+Math.floor((p-a)/((b-a)||1)*(N-1)));if(c>cue){cue=c;sound(type)}if(e<o.dur+(done?o.hold:0))raf=requestAnimationFrame(step);else done&&done()};raf=requestAnimationFrame(step)}
+function still(){if(rec)return;stop();read();draw(1);$("bar").value=1}
+function save(blob,ext){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=K+"."+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const say=m=>$("msg").textContent=m;
+$("play").onclick=()=>{if(!rec)play()};
+$("png").onclick=()=>{if(rec)return;still();cv.toBlob(b=>save(b,"png"))};
+$("rec").onclick=()=>{if(rec)return;if(!window.MediaRecorder||!cv.captureStream)return say("This browser can’t record video. Try Chrome, Edge or Safari, or save a PNG.");
+const type=["video/mp4;codecs=avc1.42E01F","video/mp4","video/webm;codecs=vp9","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));
+const parts=[];read();const stream=cv.captureStream(+$("fps").value);if($("snd").checked){sound("click");dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:8e6*Q});rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
+rec.onstop=()=>{const ext=type.includes("mp4")?"mp4":"webm";save(new Blob(parts,{type}),ext);rec=null;$("controls").disabled=false;say(`Video saved as ${ext.toUpperCase()}.`)};
+$("controls").disabled=true;say("Recording. Keep this tab open.");read();draw(0);rec.start();play(()=>rec.stop())};
+$("bar").oninput=e=>{if(rec)return;stop();read();draw(+e.target.value)};
+$("controls").addEventListener("input",e=>{if(e.target.type!=="file")still()});
+$("img").onchange=async e=>{try{imgs=await Promise.all([...e.target.files].slice(0,8).map(f=>createImageBitmap(f)));say("")}catch{say("That file isn’t a readable image.");imgs=[]}still()};
+still();["Caveat","Kalam","Dancing Script","Homemade Apple","Oswald"].forEach(f=>document.fonts.load(`40px "${f}"`).then(still,()=>{}));
 })();
 </script>
 </body>

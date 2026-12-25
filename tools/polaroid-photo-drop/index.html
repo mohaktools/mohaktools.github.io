@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="3998a0d3-18fd-4b06-855d-4cd0f15ebed7"></script>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261116" />
   <meta name="apple-mobile-web-app-title" content="MohakTools" />
   <link rel="manifest" href="/site.webmanifest?v=20261116" />
   <meta charset="UTF-8">
@@ -18,7 +17,6 @@
   <link rel="canonical" href="https://mohaktools.com/tools/polaroid-photo-drop/">
   <link rel="stylesheet" href="/assets/css/global.css">
   <link rel="stylesheet" href="/assets/css/themes.css">
-  <link rel="stylesheet" href="/assets/css/tool-page.css">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MohakTools">
@@ -26,7 +24,7 @@
   <meta property="og:description" content="Drop your photos onto a table one by one with captions, then download a video ready for Reels or Shorts.">
   <meta property="og:url" content="https://mohaktools.com/tools/polaroid-photo-drop/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Polaroid Photo Drop - Animated Text and Video Maker | MohakTools">
+  <meta name="twitter:title" content="Polaroid Photo Drop - Animated Text and Video Maker">
   <meta name="twitter:description" content="Drop polaroid photos onto a table with captions and preview the video in your browser.">
 
   <script type="application/ld+json">
@@ -39,570 +37,96 @@
   ]}
   </script>
 
-  <style>
-    /* template layout */
-.visually-hidden { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
-.time-tool-page { width:min(1060px,calc(100% - 32px)); margin:0 auto; padding:24px 0 56px; color:var(--color-text,#0f172a); box-sizing:border-box; }
-.time-tool-page *, .time-tool-page *::before, .time-tool-page *::after { box-sizing:border-box; }
-.time-breadcrumb { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin:0 0 20px; color:var(--color-text-secondary,#475569); font-size:13px; line-height:1.6; }
-.time-breadcrumb a { color:var(--color-primary,#2563eb); text-decoration:none; }
-.time-breadcrumb a:hover { color:var(--color-primary-hover,#1d4ed8); text-decoration:underline; text-underline-offset:3px; }
-.time-intro { margin-bottom:24px; }
-.time-intro h1 { margin:0 0 10px; color:var(--color-text,#0f172a); font-size:clamp(27px,4vw,36px); line-height:1.25; letter-spacing:-.6px; overflow-wrap:anywhere; }
-.time-intro p { max-width:780px; margin:0; color:var(--color-text-secondary,#475569); font-size:15px; line-height:1.8; }
-@media(max-width:800px) {
-.time-tool-page { width:min(640px,calc(100% - 28px)); padding-top:22px; padding-bottom:44px; }
-.time-intro { margin-bottom:20px; }
-}
-@media(max-width:560px) {
-.time-tool-page { width:calc(100% - 22px); padding-top:18px; padding-bottom:36px; }
-.time-breadcrumb { margin-bottom:16px; font-size:12px; }
-.time-intro h1 { font-size:clamp(25px,7vw,31px); letter-spacing:-.4px; }
-.time-intro p { font-size:14px; line-height:1.7; }
-}
-
-    /* ---- Polaroid Photo Drop: one stylesheet, mobile first ---- */
-
-    .mc-card { background: var(--color-surface, #fff); border: 1px solid var(--color-border); border-radius: 18px; padding: 22px; margin: 16px 0; box-sizing: border-box; overflow: hidden; }
-    .mc-card > h2.visually-hidden { position: static; width: auto; height: auto; clip: auto; overflow: visible; margin: 0 0 16px; font-size: 1.2rem; font-weight: 700; }
-
-    .mc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
-    .mc-grid > div { min-width: 0; }
-    .mc-grid > div:nth-child(2) { order: -1; }
-    @media (min-width: 761px) {
-      .mc-grid { grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); align-items: start; }
-      .mc-grid > div:nth-child(2) { order: 0; }
-    }
-
-    .mc-stage { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: 14px; border: 1px solid var(--color-border); background: #111; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
-    @media (min-width: 761px) { .mc-stage { max-width: 340px; } }
-
-    .mc-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
-    .mc-btn { height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--color-border); background: transparent; color: inherit; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
-    .mc-btn.pri { background: #2563eb; border-color: #2563eb; color: #fff; }
-    .mc-btn:disabled { opacity: .5; cursor: not-allowed; }
-    .mc-btn:focus-visible, .mc-mini:focus-visible, .mc-options :is(input, select):focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
-
-    .mc-progress { height: 8px; background: var(--color-border); border-radius: 99px; margin-top: 12px; overflow: hidden; }
-    .mc-progress span { display: block; height: 100%; width: 0; background: #2563eb; transition: width .15s linear; }
-    .mc-msg { min-height: 1.4em; margin: 10px 0 0; font-size: 13px; color: var(--color-text-secondary); }
-    .mc-msg.bad { color: #dc2626; }
-
-    .mc-drop { border: 2px dashed var(--color-border); border-radius: 14px; padding: 26px 16px; min-height: 120px; display: flex; align-items: center; justify-content: center; text-align: center; cursor: pointer; color: var(--color-text-secondary); transition: border-color .25s ease, background .25s ease; }
-    .mc-drop:hover, .mc-drop:focus-visible, .mc-drop.over { border-color: #2563eb; background: rgba(37,99,235,.06); outline: none; }
-    .mc-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; max-height: 55vh; overflow: auto; }
-    .mc-item { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
-    .mc-item img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; }
-    .mc-item input { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 16px; }
-    .mc-item small { color: var(--color-text-secondary); font-size: 12px; }
-    .mc-btns { display: flex; gap: 4px; }
-    .mc-mini { min-width: 36px; height: 36px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--color-border); background: transparent; color: inherit; cursor: pointer; }
-    .mc-mini:hover { border-color: #2563eb; }
-
-
-    .mc-panel { background: var(--color-surface, #fff); border: 1px solid var(--color-border); border-radius: 18px; padding: 22px; margin-top: 16px; box-sizing: border-box; }
-    .mc-panel h2 { font-size: 1.05rem; margin: 0 0 12px; }
-    .mc-panel p { font-size: 14px; line-height: 1.75; color: var(--color-text-secondary); }
-    .mc-steps { padding-left: 20px; line-height: 1.8; margin: 0; }
-
-    /* Options: compact row on desktop, wraps on smaller screens */
-    .mc-options { border: 1px solid var(--color-border); border-radius: 14px; padding: 14px 16px 16px; margin: 18px 0 0; }
-    .mc-options legend { font-weight: 700; padding: 0 6px; }
-    .mc-opts { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 14px; }
-    .mc-options [hidden] { display: none !important; }
-    .mc-options label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; flex: 0 1 180px; min-width: 150px; }
-    .mc-options label.mc-check { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; min-width: 0; height: 40px; }
-    .mc-options output { font-weight: 400; color: var(--color-text-secondary); margin-left: 4px; }
-    .mc-options select, .mc-options input[type=color] { width: 100%; min-height: 40px; box-sizing: border-box; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--color-border); background: transparent; color: inherit; font: inherit; font-size: 16px; }
-    .mc-options input[type=range] { width: 100%; margin: 6px 0 0; }
-    .mc-options .mc-reset { margin-left: auto; height: 40px; font-size: 13px; }
-    @media (max-width: 480px) {
-      .mc-options label { flex: 1 1 calc(50% - 8px); min-width: 0; }
-      .mc-options label.mc-check { flex: 1 1 calc(50% - 8px); }
-      .mc-options .mc-reset { margin-left: 0; width: 100%; }
-    }
-
-    /* FAQ: accordion with clear question and answer rows */
-    .mc-faq-intro { margin: -4px 0 14px; font-size: 14px; color: var(--color-text-secondary); }
-    .mc-faq-list { display: grid; gap: 10px; }
-    .mc-faq { border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; transition: border-color .2s ease; }
-    .mc-faq[open] { border-color: #2563eb; }
-    .mc-faq summary { list-style: none; cursor: pointer; position: relative; padding: 14px 44px 14px 16px; font-weight: 600; font-size: 15px; line-height: 1.4; }
-    .mc-faq summary::-webkit-details-marker { display: none; }
-    .mc-faq summary::after { content: "+"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 20px; line-height: 1; color: #2563eb; }
-    .mc-faq[open] summary::after { content: "\2212"; }
-    .mc-faq summary:focus-visible { outline: 2px solid #2563eb; outline-offset: -2px; }
-    .mc-faq p { margin: 0; padding: 0 16px 16px; font-size: 14px; line-height: 1.7; color: var(--color-text-secondary); }
-    @media (max-width: 480px) {
-      .mc-card, .mc-panel { padding: 14px; border-radius: 14px; }
-      .mc-row .mc-btn { flex: 1 1 auto; font-size: 15px; }
-    }
-    @media (prefers-reduced-motion: reduce) { .mc-drop, .mc-progress span { transition: none; } }
-
-    /* cards v4: equal cards, demo, suggested tools */
-    .mc-stack { display: grid; gap: 16px; margin-top: 16px; }
-    .mc-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
-    .mc-card-box { display: flex; flex-direction: column; gap: 10px; min-width: 0; height: 100%; box-sizing: border-box; background: var(--color-surface, #fff); border: 1px solid var(--color-border); border-radius: 18px; padding: 22px; }
-    .mc-card-box h2 { font-size: 1.05rem; margin: 0; }
-    .mc-card-box p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--color-text-secondary); }
-    .mc-steps { margin: 0; padding-left: 20px; line-height: 1.8; font-size: 14px; color: var(--color-text-secondary); }
-    .mc-faq-list { display: grid; gap: 10px; }
-    .mc-faq { border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; }
-    .mc-faq[open] { border-color: #2563eb; }
-    .mc-faq summary { list-style: none; cursor: pointer; position: relative; padding: 14px 44px 14px 16px; font-weight: 600; font-size: 15px; line-height: 1.4; }
-    .mc-faq summary::-webkit-details-marker { display: none; }
-    .mc-faq summary::after { content: "+"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 20px; line-height: 1; color: #2563eb; }
-    .mc-faq[open] summary::after { content: "\2212"; }
-    .mc-faq summary:focus-visible { outline: 2px solid #2563eb; outline-offset: -2px; }
-    .mc-faq p { margin: 0; padding: 0 16px 16px; font-size: 14px; line-height: 1.7; color: var(--color-text-secondary); }
-    .mc-suggest { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
-    .mc-tool-card { display: flex; flex-direction: column; gap: 6px; min-height: 116px; padding: 16px; box-sizing: border-box; border: 1px solid var(--color-border); border-radius: 14px; color: inherit; text-decoration: none; transition: border-color .2s ease; }
-    .mc-tool-card:hover, .mc-tool-card:focus-visible { border-color: #2563eb; outline: none; }
-    .mc-tool-card strong { font-size: 15px; }
-    .mc-tool-card span { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
-  </style>
+<link rel="icon" type="image/png" href="/favicon-96x96.png?v=20261225" sizes="96x96">
+<link rel="shortcut icon" href="/favicon.ico?v=20261225">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261225">
+<link href="https://fonts.googleapis.com/css2?family=Caveat&family=Kalam&family=Dancing+Script&family=Homemade+Apple&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/tools-registry.js" defer></script>
+<script src="/assets/js/header.js" defer></script>
+<script src="/assets/js/footer.js" defer></script>
+<style>.mc{width:min(1080px,calc(100% - 32px));margin:auto;padding:24px 0 56px;color:var(--color-text)}.mc h1{margin:8px 0;font-size:clamp(1.6rem,4vw,2.3rem)}.mc nav{font-size:14px}.mc a{color:inherit}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:20px;margin:20px 0;align-items:start}.panel{background:var(--color-surface);border:1px solid var(--color-border);border-radius:16px;padding:16px;min-width:0}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}label{display:grid;gap:5px;font-size:13px;font-weight:600}.full{grid-column:1/-1}.stage{order:-1}details.g{grid-column:1/-1;border-top:1px solid var(--color-border);padding-top:10px}details.g>summary{cursor:pointer;font-weight:700;min-height:32px}details.g>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;padding:8px 0}
+.mc input,.mc select,.mc textarea{width:100%;min-width:0;box-sizing:border-box;min-height:42px;padding:8px;font:inherit;color:var(--color-text);background:var(--color-input-bg);border:1px solid var(--color-input-border);border-radius:8px}.mc input[type=range]{padding:0;border:0}
+.mc button{min-height:44px;border-radius:8px;border:1px solid var(--color-border);font:600 14px inherit;cursor:pointer;background:var(--color-surface-secondary);color:var(--color-text)}.mc button.main{background:var(--color-primary);color:var(--color-primary-text)}
+.stage{position:sticky;top:80px;display:grid;gap:10px;justify-items:center}canvas{display:block;max-width:100%;max-height:68vh;border-radius:10px}.info p,.info details{line-height:1.7;margin:0 0 10px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.stage{position:static;order:-1}canvas{max-height:56vh}}
+.mc{max-width:1160px;padding-top:14px}.mc h1{font-size:clamp(1.4rem,3vw,1.9rem)}.grid{grid-template-columns:minmax(0,1fr) minmax(0,400px);margin-top:12px}
+.stage{top:76px;background:var(--color-surface-secondary);border:1px solid var(--color-border);border-radius:16px;padding:14px;box-sizing:border-box}
+canvas{max-height:max(280px,calc(100vh - 310px));box-shadow:0 8px 28px #0003}#bar{accent-color:var(--color-primary);min-height:24px!important}
+.acts{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;width:100%}.acts button.main{grid-column:auto}
+#controls details.g:first-of-type{border-top:0;padding-top:0}
+@media(min-width:761px){.grid>.panel{max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.stage{position:static;padding:10px}canvas{max-height:52vh}fieldset,details.g>div{gap:10px}}</style>
 </head>
-<body>
-  <script src="/assets/js/tools-registry.js" defer></script>
-  <div id="site-header"></div>
-
-  <main class="time-tool-page">
-    <nav class="time-breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">/</span>
-      <a href="/tools/?category=match-cut">Match Cut</a><span aria-hidden="true">/</span>
-      <span aria-current="page">Polaroid Photo Drop</span>
-    </nav>
-
-    <header class="time-intro">
-      <h1>Polaroid Photo Drop</h1>
-      <p>Drop your photos onto a table one at a time, add captions, and download a video ready for Reels or Shorts.</p>
-    </header>
-
-    <section class="mc-card" aria-labelledby="tool-heading">
-      <h2 id="tool-heading" class="visually-hidden">Make your polaroid video</h2>
-      <div class="mc-grid">
-        <div>
-          <div id="drop" class="mc-drop" tabindex="0" role="button" aria-describedby="msg">
-            Drop photos here or click to choose (up to 15)
-          </div>
-          <input id="file" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
-          <ul id="list" class="mc-list" aria-label="Your photos"></ul>
-          <p id="msg" class="mc-msg" role="status"></p>
-        </div>
-        <div>
-          <canvas id="stage" class="mc-stage" aria-label="Video preview"></canvas>
-          <div class="mc-row">
-            <button id="demo" class="mc-btn" type="button">Load demo</button>
-            <button id="play" class="mc-btn pri" type="button">Play</button>
-            <button id="replay" class="mc-btn" type="button">Replay</button>
-            <button id="export" class="mc-btn pri" type="button">Export video</button>
-            <button id="cancel" class="mc-btn" type="button" hidden>Cancel export</button>
-          </div>
-          <div id="progress" class="mc-progress" hidden><span id="bar"></span></div>
-        </div>
-      </div>
-
-      <fieldset class="mc-options">
-        <legend>Options</legend>
-        <div class="mc-opts">
-        <label>Drop speed <output id="ival">1.2s</output>
-          <input id="interval" type="range" min="0.5" max="3" step="0.1" value="1.2">
-        </label>
-        <label>Table style
-          <select id="table">
-            <option value="wood">Wood</option>
-            <option value="paper">Paper</option>
-            <option value="custom">Custom color</option>
-          </select>
-        </label>
-        <label id="colorWrap" hidden>Table color
-          <input id="color" type="color" value="#e9e4d8">
-        </label>
-        <label>Video shape
-          <select id="ratio">
-            <option value="9:16">9:16 (Reels and Shorts)</option>
-            <option value="1:1">1:1 (Square post)</option>
-            <option value="16:9">16:9 (YouTube)</option>
-          </select>
-        </label>
-        <label>Video size
-          <select id="quality">
-            <option value="720">720p (faster)</option>
-            <option value="1080">1080p (sharper)</option>
-          </select>
-        </label>
-        <label class="mc-check"><input id="tilt" type="checkbox"> Random tilt</label>
-        <label class="mc-check"><input id="shadow" type="checkbox"> Soft shadow</label>
-        <button id="reset" class="mc-btn mc-reset" type="button">Reset settings</button>
-        </div>
-      </fieldset>
-    </section>
-
-    <section class="mc-stack" aria-label="Guide and FAQ">
-      <div class="mc-cards">
-        <article class="mc-card-box" aria-labelledby="how-heading">
-          <h2 id="how-heading">How it works</h2>
-          <ol class="mc-steps">
-          <li>Add up to 15 photos by clicking the box or dragging files into it.</li>
-          <li>Write a short caption for each photo, or keep the file name.</li>
-          <li>Pick the drop speed, table style and video shape. The preview updates as you change them.</li>
-          <li>Press Export video and wait for the progress bar to finish, then the file downloads.</li>
-          </ol>
-        </article>
-        <article class="mc-card-box" aria-labelledby="seo-heading">
-          <h2 id="seo-heading">Polaroid Photo Drop: free online</h2>
-          <p>Polaroid Photo Drop is a free online tool that turns your photos into a short scrapbook-style clip. Each photo drops onto a table, tilts slightly and shows a caption underneath. It works well for trips, birthdays, memories and behind-the-scenes posts. Everything runs in your browser, so you do not need an account or an app. Choose 9:16 for Reels and Shorts, 1:1 for feed posts, or 16:9 for YouTube, then download the video in one click.</p>
-        </article>
-        <article class="mc-card-box" aria-labelledby="about-heading">
-          <h2 id="about-heading">About Polaroid Photo Drop</h2>
-          <p>Polaroid Photo Drop is a browser tool for making simple photo montage videos. It suits creators posting to Instagram Reels, YouTube Shorts or WhatsApp status, and anyone who wants a quick memory video without installing editing software.</p>
-          <p>You control the drop speed, the table background, the shadow and the tilt. Settings are remembered in this browser, and the export is a clean video that is ready to upload.</p>
-        </article>
-      </div>
-      <section class="mc-card-box" aria-labelledby="faq-heading">
-        <h2 id="faq-heading">Common questions</h2>
-        <div class="mc-faq-list">
-          <details class="mc-faq" open>
-            <summary>Are my photos uploaded anywhere?</summary>
-            <p>No. Photos stay in your browser. The video is built on your device and downloaded to you.</p>
-          </details>
-          <details class="mc-faq">
-            <summary>Which photo formats work?</summary>
-            <p>JPG, PNG and WebP images up to 8 MB each, with up to 15 photos per video.</p>
-          </details>
-          <details class="mc-faq">
-            <summary>Why did my video download as WebM?</summary>
-            <p>Your browser cannot record MP4 video, so the tool saves a WebM file instead. WebM plays on most phones and works in most editing apps.</p>
-          </details>
-          <details class="mc-faq">
-            <summary>Can I change the photo order after adding them?</summary>
-            <p>Yes. Use the up and down arrows next to each photo. You can also remove any photo and add new ones.</p>
-          </details>
-          <details class="mc-faq">
-            <summary>Can I add music?</summary>
-            <p>The export is a silent video. Add music in your phone's editing app or in Canva after you download the file.</p>
-          </details>
-        </div>
-      </section>
-      <section class="mc-card-box" aria-labelledby="suggest-heading">
-        <h2 id="suggest-heading">Suggested tools</h2>
-        <div class="mc-suggest">
-          <a class="mc-tool-card" href="/tools/split-flap-text-reveal/"><strong>Split-Flap Text Reveal</strong><span>Type lines onto a flip board and download the clack video.</span></a>
-          <a class="mc-tool-card" href="/tools/stamp-reveal-video/"><strong>Stamp Reveal Video</strong><span>Press a rubber stamp onto a page with real ink texture.</span></a>
-          <a class="mc-tool-card" href="/tools/handwriting-video-maker/"><strong>Handwriting Video Maker</strong><span>Turn text into a handwriting video, ready to download.</span></a>
-        </div>
-      </section>
-    </section>
-  </main>
-
-  <div id="site-footer"></div>
-
-  <script src="/assets/js/theme.js" defer></script>
-  <script src="/assets/js/header.js" defer></script>
-  <script src="/assets/js/footer.js" defer></script>
-  <script>
-  (function () {
-    const $ = id => document.getElementById(id);
-    const MAX_FILES = 15, MAX_BYTES = 8 * 1024 * 1024;
-    const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
-    const DEFAULTS = { interval: 1.2, tilt: true, shadow: true, table: 'wood', color: '#e9e4d8', ratio: '9:16', quality: '720' };
-    const KEY = 'polaroid-photo-drop-settings';
-    const DROP = 0.7, HOLD = 2;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const FORMATS = [['video/mp4', 'mp4'], ['video/webm;codecs=vp9', 'webm'], ['video/webm', 'webm']];
-    const canvas = $('stage'), ctx = canvas.getContext('2d');
-    let opts = Object.assign({}, DEFAULTS, parse(localStorage.getItem(KEY)));
-    let photos = [], t0 = 0, playing = false, startAt = 0, raf = 0, busy = false, cancelled = false;
-
-    function parse(s) { try { return JSON.parse(s) || {}; } catch (e) { return {}; } }
-    function say(text, bad) { const m = $('msg'); m.textContent = text; m.classList.toggle('bad', !!bad); }
-    function save() { localStorage.setItem(KEY, JSON.stringify(opts)); }
-    function size() {
-      const s = +opts.quality;
-      if (opts.ratio === '9:16') return { w: s, h: Math.round(s * 16 / 9) };
-      if (opts.ratio === '16:9') return { w: Math.round(s * 16 / 9), h: s };
-      return { w: s, h: s };
-    }
-    function seeded(n) { let s = n * 9301 + 49297; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
-    function duration() { return photos.length ? (photos.length - 1) * opts.interval + DROP + HOLD : 0; }
-    function ease(k) { return 1 - Math.pow(1 - k, 3); }
-    function rr(x, y, w, h, r) {
-      ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
-    }
-
-    function layout() {
-      const { w, h } = size(), fw = Math.min(w, h) * 0.46, fh = fw * 1.2;
-      photos.forEach((p, i) => {
-        const r = seeded(i + 1);
-        p.x = w * (0.28 + 0.44 * r());
-        p.y = h * (0.3 + 0.4 * r());
-        p.rot = opts.tilt ? (r() - 0.5) * 0.35 : 0;
-        p.fw = fw; p.fh = fh;
-      });
-    }
-
-    function paintTable(w, h) {
-      if (opts.table === 'wood') {
-        const g = ctx.createLinearGradient(0, 0, w, h);
-        g.addColorStop(0, '#9a6a3a'); g.addColorStop(1, '#6b4420');
-        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = 'rgba(0,0,0,.08)';
-        for (let y = 0; y < h; y += h / 40) ctx.fillRect(0, y, w, 2);
-      } else {
-        ctx.fillStyle = opts.table === 'paper' ? '#f3ecdc' : opts.color;
-        ctx.fillRect(0, 0, w, h);
-      }
-    }
-
-    function drawPolaroid(p, x, y, rot, s) {
-      const { fw, fh } = p, pad = fw * 0.06, ph = fw - pad * 2;
-      ctx.save();
-      ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
-      if (opts.shadow) { ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = fw * 0.08; ctx.shadowOffsetY = fw * 0.03; }
-      ctx.fillStyle = '#fbfbf7';
-      rr(-fw / 2, -fh / 2, fw, fh, fw * 0.03); ctx.fill();
-      ctx.shadowColor = 'transparent';
-      ctx.save();
-      rr(-fw / 2 + pad, -fh / 2 + pad, ph, ph, fw * 0.01); ctx.clip();
-      const sc = Math.max(ph / p.img.width, ph / p.img.height), iw = p.img.width * sc, ih = p.img.height * sc;
-      ctx.drawImage(p.img, -fw / 2 + pad + (ph - iw) / 2, -fh / 2 + pad + (ph - ih) / 2, iw, ih);
-      ctx.restore();
-      ctx.fillStyle = '#222'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = `${fw * 0.085}px "Segoe Print", "Comic Sans MS", "Bradley Hand", cursive`;
-      let cap = p.caption;
-      while (ctx.measureText(cap).width > fw * 0.88 && cap.length > 1) cap = cap.slice(0, -1);
-      if (cap !== p.caption) cap = cap.slice(0, -1) + '…';
-      const top = -fh / 2 + pad + ph;
-      ctx.fillText(cap, 0, (top + fh / 2) / 2);
-      ctx.restore();
-    }
-
-    function frame(t) {
-      const { w, h } = size();
-      paintTable(w, h);
-      if (!photos.length) {
-        ctx.fillStyle = 'rgba(255,255,255,.85)';
-        ctx.font = `600 ${w * 0.045}px system-ui, sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.fillText('Add photos to preview', w / 2, h / 2);
-        return;
-      }
-      photos.forEach((p, i) => {
-        const start = i * opts.interval;
-        const k = reduce ? (t >= start ? 1 : 0) : Math.min(1, Math.max(0, (t - start) / DROP));
-        if (k <= 0) return;
-        const d = 1 - ease(k);
-        drawPolaroid(p, p.x, p.y - d * h * 0.45, p.rot * (1 + d * 0.8), 1 + d * 0.12);
-      });
-    }
-
-    function play() {
-      if (!photos.length) return say('Add at least one photo first.', true);
-      if (t0 >= duration()) t0 = 0;
-      playing = true;
-      startAt = performance.now() - t0 * 1000;
-      $('play').textContent = 'Pause';
-      loop();
-    }
-    function pause() {
-      if (playing) t0 = (performance.now() - startAt) / 1000;
-      playing = false;
-      cancelAnimationFrame(raf);
-      $('play').textContent = 'Play';
-    }
-    function loop() {
-      const t = (performance.now() - startAt) / 1000, d = duration();
-      if (t >= d) { t0 = d; pause(); frame(d); return; }
-      frame(t);
-      raf = requestAnimationFrame(loop);
-    }
-    function replay() { pause(); t0 = 0; play(); }
-    function changed() {
-      pause();
-      const { w, h } = size();
-      canvas.width = w; canvas.height = h;
-      layout();
-      frame(t0);
-    }
-
-    function pickFormat() {
-      return FORMATS.map(([mime, ext]) => ({ mime, ext })).find(f => window.MediaRecorder && MediaRecorder.isTypeSupported(f.mime)) || null;
-    }
-    function download(blob, name) {
-      const url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-    }
-    async function exportVideo() {
-      if (busy) return;
-      if (!photos.length) return say('Add at least one photo before exporting.', true);
-      const fmt = pickFormat();
-      if (!fmt) return say('Your browser cannot record video. Try Chrome, Edge or Safari.', true);
-      pause();
-      busy = true; cancelled = false;
-      $('export').disabled = true; $('cancel').hidden = false; $('progress').hidden = false;
-      say(`Exporting as ${fmt.ext.toUpperCase()}...`);
-      const d = duration(), stream = canvas.captureStream(30), chunks = [];
-      const rec = new MediaRecorder(stream, { mimeType: fmt.mime, videoBitsPerSecond: 6000000 });
-      rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-      const stopped = new Promise(res => { rec.onstop = res; });
-      rec.start(250);
-      const begin = performance.now();
-      await new Promise(res => {
-        (function tick() {
-          const t = (performance.now() - begin) / 1000;
-          if (cancelled || t >= d) return res();
-          frame(t);
-          $('bar').style.width = (t / d * 100) + '%';
-          requestAnimationFrame(tick);
-        })();
-      });
-      rec.stop();
-      await stopped;
-      stream.getTracks().forEach(tr => tr.stop());
-      if (cancelled) say('Export cancelled.');
-      else {
-        download(new Blob(chunks, { type: fmt.mime.split(';')[0] }), `polaroid-photo-drop.${fmt.ext}`);
-        say(`Done. Your video downloaded as ${fmt.ext.toUpperCase()}.`);
-      }
-      busy = false;
-      $('export').disabled = false; $('cancel').hidden = true; $('progress').hidden = true; $('bar').style.width = '0%';
-      frame(t0);
-    }
-
-    const loadImg = url => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
-    async function addFiles(files) {
-      let added = 0;
-      for (const f of files) {
-        if (photos.length >= MAX_FILES) { say(`Limit is ${MAX_FILES} photos. Remove one to add more.`, true); break; }
-        if (!TYPES.includes(f.type)) { say(`${f.name} is not a JPG, PNG or WebP image.`, true); continue; }
-        if (f.size > MAX_BYTES) { say(`${f.name} is larger than 8 MB.`, true); continue; }
-        const url = URL.createObjectURL(f);
-        try {
-          const img = await loadImg(url);
-          photos.push({ img, url, caption: f.name.replace(/\.[^.]+$/, '').slice(0, 40) });
-          added++;
-        } catch (e) {
-          URL.revokeObjectURL(url);
-          say(`${f.name} could not be read.`, true);
-        }
-      }
-      if (added) say(`${added} photo${added > 1 ? 's' : ''} added.`);
-      renderList();
-      changed();
-    }
-
-    function move(i, dir) {
-      if (dir === 0) {
-        URL.revokeObjectURL(photos[i].url);
-        photos.splice(i, 1);
-        say('Photo removed.');
-      } else {
-        const j = i + dir;
-        if (j < 0 || j >= photos.length) return;
-        [photos[i], photos[j]] = [photos[j], photos[i]];
-      }
-      renderList();
-      changed();
-    }
-
-    function renderList() {
-      const ul = $('list');
-      ul.textContent = '';
-      photos.forEach((p, i) => {
-        const li = document.createElement('li');
-        li.className = 'mc-item';
-        const img = document.createElement('img');
-        img.src = p.url; img.alt = '';
-        const input = document.createElement('input');
-        input.type = 'text'; input.maxLength = 40; input.value = p.caption;
-        input.setAttribute('aria-label', `Caption for photo ${i + 1}`);
-        const count = document.createElement('small');
-        count.textContent = `${p.caption.length}/40`;
-        input.addEventListener('input', () => {
-          p.caption = input.value;
-          count.textContent = `${input.value.length}/40`;
-          if (!playing) frame(t0);
-        });
-        const box = document.createElement('div');
-        box.className = 'mc-btns';
-        [['↑', 'Move up', -1], ['↓', 'Move down', 1], ['✕', 'Remove', 0]].forEach(([label, aria, dir]) => {
-          const b = document.createElement('button');
-          b.type = 'button'; b.className = 'mc-mini'; b.textContent = label;
-          b.setAttribute('aria-label', `${aria} photo ${i + 1}`);
-          b.addEventListener('click', () => move(i, dir));
-          box.appendChild(b);
-        });
-        const cell = document.createElement('div');
-        cell.append(input, count);
-        li.append(img, cell, box);
-        ul.appendChild(li);
-      });
-    }
-
-    function applyUI() {
-      $('interval').value = opts.interval;
-      $('ival').textContent = opts.interval.toFixed(1) + 's';
-      $('tilt').checked = opts.tilt;
-      $('shadow').checked = opts.shadow;
-      $('table').value = opts.table;
-      $('color').value = opts.color;
-      $('colorWrap').hidden = opts.table !== 'custom';
-      $('ratio').value = opts.ratio;
-      $('quality').value = opts.quality;
-    }
-    function commit() { save(); $('colorWrap').hidden = opts.table !== 'custom'; changed(); }
-
-    const drop = $('drop');
-    drop.addEventListener('click', () => $('file').click());
-    drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
-    drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
-    drop.addEventListener('dragleave', () => drop.classList.remove('over'));
-    drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); addFiles(e.dataTransfer.files); });
-    $('file').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
-
-    $('play').addEventListener('click', () => (playing ? pause() : play()));
-    $('replay').addEventListener('click', replay);
-    $('export').addEventListener('click', exportVideo);
-    $('cancel').addEventListener('click', () => { cancelled = true; });
-    $('interval').addEventListener('input', e => { opts.interval = +e.target.value; $('ival').textContent = opts.interval.toFixed(1) + 's'; commit(); });
-    $('tilt').addEventListener('change', e => { opts.tilt = e.target.checked; commit(); });
-    $('shadow').addEventListener('change', e => { opts.shadow = e.target.checked; commit(); });
-    $('table').addEventListener('change', e => { opts.table = e.target.value; commit(); });
-    $('color').addEventListener('input', e => { opts.color = e.target.value; commit(); });
-    $('ratio').addEventListener('change', e => { opts.ratio = e.target.value; commit(); });
-    $('quality').addEventListener('change', e => { opts.quality = e.target.value; commit(); });
-    $('reset').addEventListener('click', () => {
-      opts = Object.assign({}, DEFAULTS);
-      save(); applyUI(); changed();
-      say('Settings reset to defaults.');
-    });
-    document.addEventListener('keydown', e => {
-      if (e.code === 'Space' && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) { e.preventDefault(); $('play').click(); }
-    });
-
-    applyUI();
-    renderList();
-    changed();
-
-    $('demo').addEventListener('click', () => {
-      const cols = ['#e76f51', '#2a9d8f', '#e9c46a', '#264653'];
-      const names = ['Sunrise', 'Market', 'Night walk', 'Chai break'];
-      photos = cols.map((c, i) => {
-        const cv = document.createElement('canvas'); cv.width = 600; cv.height = 600;
-        const g = cv.getContext('2d'), gr = g.createLinearGradient(0, 0, 600, 600);
-        gr.addColorStop(0, c); gr.addColorStop(1, '#111');
-        g.fillStyle = gr; g.fillRect(0, 0, 600, 600);
-        g.fillStyle = 'rgba(255,255,255,.9)'; g.font = 'bold 72px sans-serif';
-        g.textAlign = 'center'; g.textBaseline = 'middle';
-        g.fillText(`Demo ${i + 1}`, 300, 300);
-        return { img: cv, url: cv.toDataURL('image/png'), caption: names[i] };
-      });
-      renderList(); changed(); say('Demo loaded. Press Play to preview.'); play();
-    });
-    $('demo').click(); // load the demo on every page open
-  })();
-  </script>
+<body data-tool="polaroid-photo-drop">
+<div id="site-header"></div>
+<main class="mc">
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#match-cut">Match Cut</a> / Polaroid Photo Drop</nav>
+<h1>Polaroid Photo Drop</h1>
+<div class="grid">
+<section class="panel"><fieldset id="controls">
+<details class="g" open><summary>Content</summary><div><label class="full">Captions, one per photo<textarea id="t" rows="3" maxlength="240">Summer memories</textarea></label><label class="full">Bottom line (optional)<input id="s" maxlength="60"></label><label class="full">Photos (up to 8)<input id="img" type="file" accept="image/*" multiple></label></div></details>
+<details class="g" open><summary>Style</summary><div><label>Layout<select data-x="layout"><option value="Stack" selected>Stack</option><option value="Scatter">Scatter</option><option value="Grid">Grid</option></select></label><label>Frame<select data-x="frame"><option value="White" selected>White</option><option value="Cream">Cream</option><option value="Black">Black</option></select></label><label>Table<select data-x="table"><option value="wood" selected>wood</option><option value="linen">linen</option><option value="cork">cork</option><option value="plain">plain</option></select></label><label>Tilt<select data-x="tilt"><option value="Light" selected>Light</option><option value="None">None</option><option value="Messy">Messy</option></select></label><label>Photo filter<select data-x="filter"><option value="None" selected>None</option><option value="Vintage">Vintage</option><option value="Black and white">Black and white</option><option value="Faded">Faded</option></select></label><label>Tape<select data-x="tape"><option value="Yes" selected>Yes</option><option value="No">No</option></select></label></div></details>
+<details class="g"><summary>Text and colours</summary><div><label>Text colour<input id="c" type="color" value="#101014"></label><label>Background<input id="b" type="color" value="#c9b8a3"></label><label>Accent<input id="a" type="color" value="#7aa6c2"></label><label>Font<select id="f"><option value="system-ui,sans-serif">Clean</option><option value="Georgia,serif">Serif</option><option value="'Courier New',monospace">Typewriter</option><option value="Impact,sans-serif">Poster</option></select></label><label>Text size<input id="z" type="range" min="40" max="160" value="100"></label><label>Position<select id="pos"><option value=".3">Top</option><option value=".5" selected>Middle</option><option value=".68">Bottom</option></select></label></div></details>
+<details class="g"><summary>Motion and sound</summary><div><label>Animation seconds<select id="d"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7" selected>7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></label><label>Hold at end<select id="hold"><option value="0">None</option><option value="1" selected>1 second</option><option value="2">2 seconds</option><option value="3">3 seconds</option></select></label><label class="full"><span><input id="snd" type="checkbox" checked style="width:auto;min-height:0"> Sound effects</span></label><label class="full">Volume<input id="vol" type="range" min="0" max="1" step="0.05" value="0.6"></label></div></details>
+<details class="g"><summary>Export</summary><div><label>Size<select id="r"><option value="9:16" selected>9:16</option><option value="16:9">16:9</option><option value="1:1">1:1</option><option value="4:5">4:5</option></select></label><label>Quality<select id="q"><option value="1" selected>Standard</option><option value="1.5">High</option></select></label><label>Frame rate<select id="fps"><option value="30" selected>30 fps</option><option value="60">60 fps</option></select></label><label><span><input id="grain" type="checkbox" style="width:auto;min-height:0"> Film grain</span></label></div></details>
+</fieldset><p id="msg" role="status"></p></section>
+<div class="stage"><canvas id="cv" width="720" height="1280" aria-label="Animation preview"></canvas><input id="bar" type="range" min="0" max="1" step="0.001" value="1" aria-label="Timeline"><div class="acts"><button type="button" id="play">Play preview</button><button type="button" id="png">Save PNG</button><button type="button" id="rec" class="main full">Record video</button></div></div>
+</div>
+<section class="panel info"><h2>About this tool</h2><p>Polaroid Photo Drop is a browser tool for making simple photo montage videos. It suits creators posting to Instagram Reels, YouTube Shorts or WhatsApp status, and anyone who wants a quick memory video without installing editing software. You control the drop speed, the table background, the shadow and the tilt. Settings are remembered in this browser, and the export is a clean video that is ready to upload.</p><h2>Common questions</h2><details><summary>Are my photos uploaded anywhere?</summary><p>No. Photos stay in your browser. The video is built on your device and downloaded to you.</p></details><details><summary>Which photo formats work?</summary><p>JPG, PNG and WebP images up to 8 MB each, with up to 15 photos per video.</p></details><details><summary>Why did my video download as WebM?</summary><p>Your browser cannot record MP4 video, so the tool saves a WebM file instead. WebM plays on most phones and works in most editing apps.</p></details><details><summary>Can I change the photo order after adding them?</summary><p>Yes. Use the up and down arrows next to each photo. You can also remove any photo and add new ones.</p></details><details><summary>Can I add music?</summary><p>The export is a silent video. Add music in your phone&#x27;s editing app or in Canva after you download the file.</p></details></section>
+</main>
+<div id="site-footer"></div>
+<script>
+window.FX={k:"polaroid-photo-drop",cue:["shutter", 4, 0, 0.7],draw({x,clamp,ease,rnd,font,fit,text,typed,box,cover,wrap,paper},{p,t,W,H,o,f,imgs}){
+const v=o.fx;paper(v.table,o.bg);const n=imgs.length||3,cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols),grid=v.layout==='Grid',s=grid?Math.min(W*.92/cols,H*.8/rows/1.2)*.92:Math.min(W,H/1.3)*.68,caps=o.text.split('\n'),tl={None:0,Light:.22,Messy:.6}[v.tilt];for(let i=0;i<n;i++){const k=ease(p*(n+.6)-i);if(!k)continue;let X=W/2,Y=H*o.pos;if(grid){X+=(i%cols-(cols-1)/2)*s*1.08;Y+=(Math.floor(i/cols)-(rows-1)/2)*s*1.28}else if(v.layout==='Scatter'){X+=(rnd(i)-.5)*W*.3;Y+=(rnd(i+9)-.5)*H*.25}x.save();x.translate(X,Y-(1-k)*H);x.rotate((rnd(i+3)-.5)*tl);x.shadowColor='#0007';x.shadowBlur=30;x.shadowOffsetY=12;box(-s/2,-s*.6,s,s*1.2,{White:'#fff',Cream:'#f6edd8',Black:'#181818'}[v.frame]);x.shadowColor='transparent';x.filter={None:'none',Vintage:'sepia(.55) contrast(.9)','Black and white':'grayscale(1)',Faded:'saturate(.6) brightness(1.1)'}[v.filter];if(imgs[i])cover(imgs[i],-s*.44,-s*.54,s*.88,s*.88);else box(-s*.44,-s*.54,s*.88,s*.88,o.accent);x.filter='none';x.fillStyle=v.frame==='Black'?'#fff':o.color;x.font=`${s*.09}px 'Caveat',cursive`;x.textAlign='center';x.textBaseline='middle';x.fillText(caps[i%caps.length],0,s*.47,s*.86);if(v.tape==='Yes')box(-s*.16,-s*.66,s*.32,s*.11,'#f3e3a5bb');x.restore()}
+}};
+(()=>{"use strict";
+const $=i=>document.getElementById(i),cv=$("cv"),x=cv.getContext("2d"),F=window.FX,K=F.k;
+let Q=1,cue=0,ac,out,dest;
+const SIZES={"9:16":[720,1280],"16:9":[1280,720],"1:1":[1080,1080],"4:5":[864,1080]};
+let W,H,o={},imgs=[],start=0,raf=0,rec=null;
+const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>1-Math.pow(1-clamp(v),3),rnd=i=>{const s=Math.sin(i*127.1)*43758.5;return s-Math.floor(s)};
+function font(s){x.font=`800 ${s}px ${o.font}`}
+function wrap(t,max){const out=[];for(const para of t.split("\n")){let l="";for(const w of para.split(/\s+/)){const n=l?l+" "+w:w;if(l&&x.measureText(n).width>max){out.push(l);l=w}else l=n}out.push(l)}return out}
+function fit(t,mw=W*.84,mh=H*.55){let s=Math.round(Math.min(W,H)*.15*o.size),L;for(;s>12;s-=2){font(s);L=wrap(t,mw);if(L.length*s*1.2<=mh&&L.every(l=>x.measureText(l).width<=mw))break}font(s);return{s,L,lh:s*1.2,y:H*o.pos-(L.length-1)*s*.6}}
+function text(f,c=o.color,dx=0,dy=0){x.fillStyle=c;x.textAlign="center";x.textBaseline="middle";f.L.forEach((l,i)=>x.fillText(l,W/2+dx,f.y+i*f.lh+dy))}
+function typed(f,n,c=o.color,cursor=true){x.textAlign="left";x.textBaseline="middle";x.fillStyle=c;let left=n,cx=0,cy=f.y;for(let i=0;i<f.L.length;i++){const l=f.L[i],part=l.slice(0,Math.max(0,left)),sx=W/2-x.measureText(l).width/2;x.fillText(part,sx,f.y+i*f.lh);if(left>=0){cx=sx+x.measureText(part).width;cy=f.y+i*f.lh}left-=l.length+1}if(cursor){x.fillStyle=o.accent;x.fillRect(cx+4,cy-f.s/2,Math.max(3,f.s*.08),f.s)}}
+function box(X,Y,w,h,c,r=0){x.fillStyle=c;x.beginPath();x.roundRect(X,Y,w,h,r);x.fill()}
+function cover(im,X,Y,w,h){const k=Math.max(w/im.width,h/im.height),sw=w/k,sh=h/k;x.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,X,Y,w,h)}
+function paper(k,c){box(0,0,W,H,c);const g=Math.round(W/22);x.lineWidth=2;
+if(k==="ruled"||k==="grid"){x.strokeStyle="#5b7fb544";for(let y=g*3;y<H;y+=g){x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}}
+if(k==="grid")for(let X=g;X<W;X+=g){x.beginPath();x.moveTo(X,0);x.lineTo(X,H);x.stroke()}
+if(k==="ruled"){box(g*2,0,3,H,"#d9534f99");for(let i=1;i<4;i++){x.fillStyle="#0003";x.beginPath();x.arc(g,H*i/4,g*.3,0,7);x.fill()}}
+if(k==="wood")for(let i=0;i<90;i++)box(0,rnd(i)*H,W,1+rnd(i+1)*5,i%2?"#3a1f0c33":"#fff1");
+if(k!=="plain"){for(let i=0;i<2600;i++)box(rnd(i)*W,rnd(i+.5)*H,2+rnd(i+2)*(k==="cork"?7:1),2,i%3?"#0000001c":"#ffffff55");const v=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.hypot(W,H)*.6);v.addColorStop(0,"#0000");v.addColorStop(1,"#4a2e1033");box(0,0,W,H,v)}}
+function sound(type){if(!$("snd").checked)return;if(!ac){ac=new AudioContext;out=ac.createGain();out.connect(ac.destination);dest=ac.createMediaStreamDestination();out.connect(dest)}ac.resume();out.gain.value=+$("vol").value;
+const t=ac.currentTime,g=ac.createGain(),len={click:.04,shutter:.14,thud:.28,whoosh:.5,pop:.12,ding:.6,scratch:.12}[type];g.gain.setValueAtTime(.8,t);g.gain.exponentialRampToValueAtTime(.001,t+len);g.connect(out);
+if(type==="thud"||type==="pop"||type==="ding"){const s=ac.createOscillator();s.frequency.setValueAtTime({thud:140,pop:600,ding:1320}[type],t);if(type!=="ding")s.frequency.exponentialRampToValueAtTime(40,t+len);s.connect(g);s.start(t);s.stop(t+len)}
+else{const n=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=n;f.type="bandpass";f.frequency.value={click:2500,shutter:4000,whoosh:600,scratch:1800}[type];s.connect(f);f.connect(g);s.start(t)}}
+const A={paper,x,clamp,ease,rnd,font,fit,text,typed,box,cover,wrap};
+function read(){o={text:$("t").value.trim()||" ",sub:$("s").value.trim(),color:$("c").value,bg:$("b").value,accent:$("a").value,dur:+$("d").value,font:$("f").value,month:$("m")?.value,size:$("z").value/100,pos:+$("pos").value,hold:+$("hold").value,fx:{}};document.querySelectorAll("[data-x]").forEach(e=>o.fx[e.dataset.x]=e.value);Q=+$("q").value;window.Q=Q;[W,H]=SIZES[$("r").value];if(cv.width!==W*Q||cv.height!==H*Q){cv.width=W*Q;cv.height=H*Q}}
+function draw(p){x.save();x.setTransform(Q,0,0,Q,0,0);x.fillStyle=o.bg;x.fillRect(0,0,W,H);if(imgs.length&&K!=="polaroid-photo-drop"){cover(imgs[0],0,0,W,H);x.fillStyle=o.bg+"88";x.fillRect(0,0,W,H)}
+const f=fit(o.text);x.save();F.draw(A,{p,t:p*o.dur,W,H,o,f,imgs});x.restore();
+if(o.sub){x.globalAlpha=ease(p*3);const g=fit(o.sub,W*.8,H*.1),s=Math.min(g.s,W*.045);font(s);x.fillStyle=o.color;x.textAlign="center";x.fillText(o.sub,W/2,H*.9,W*.84)}if($("grain").checked)for(let i=0;i<1800;i++)box(rnd(i+p*99)*W,rnd(i*3+p*77)*H,2,2,i%2?"#ffffff22":"#00000022");x.restore()}
+function stop(){cancelAnimationFrame(raf)}
+function play(done){stop();read();start=performance.now();cue=0;const[type,n,a,b]=F.cue,N=n||Math.min(60,o.text.replace(/\s/g,"").length),step=n=>{const e=(n-start)/1000,p=clamp(e/o.dur);draw(p);$("bar").value=p;const c=p<a?0:Math.min(N,1+Math.floor((p-a)/((b-a)||1)*(N-1)));if(c>cue){cue=c;sound(type)}if(e<o.dur+(done?o.hold:0))raf=requestAnimationFrame(step);else done&&done()};raf=requestAnimationFrame(step)}
+function still(){if(rec)return;stop();read();draw(1);$("bar").value=1}
+function save(blob,ext){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=K+"."+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const say=m=>$("msg").textContent=m;
+$("play").onclick=()=>{if(!rec)play()};
+$("png").onclick=()=>{if(rec)return;still();cv.toBlob(b=>save(b,"png"))};
+$("rec").onclick=()=>{if(rec)return;if(!window.MediaRecorder||!cv.captureStream)return say("This browser can’t record video. Try Chrome, Edge or Safari, or save a PNG.");
+const type=["video/mp4;codecs=avc1.42E01F","video/mp4","video/webm;codecs=vp9","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));
+const parts=[];read();const stream=cv.captureStream(+$("fps").value);if($("snd").checked){sound("click");dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:8e6*Q});rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
+rec.onstop=()=>{const ext=type.includes("mp4")?"mp4":"webm";save(new Blob(parts,{type}),ext);rec=null;$("controls").disabled=false;say(`Video saved as ${ext.toUpperCase()}.`)};
+$("controls").disabled=true;say("Recording. Keep this tab open.");read();draw(0);rec.start();play(()=>rec.stop())};
+$("bar").oninput=e=>{if(rec)return;stop();read();draw(+e.target.value)};
+$("controls").addEventListener("input",e=>{if(e.target.type!=="file")still()});
+$("img").onchange=async e=>{try{imgs=await Promise.all([...e.target.files].slice(0,8).map(f=>createImageBitmap(f)));say("")}catch{say("That file isn’t a readable image.");imgs=[]}still()};
+still();["Caveat","Kalam","Dancing Script","Homemade Apple","Oswald"].forEach(f=>document.fonts.load(`40px "${f}"`).then(still,()=>{}));
+})();
+</script>
 </body>
 </html>
